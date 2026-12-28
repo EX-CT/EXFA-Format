@@ -8,4 +8,5 @@ export * from './history.js';
 export * from './migrate.js';
 export * from './package.js';
 export * from './resolve.js';
+export * from './series.js';
 export * from './share.js';

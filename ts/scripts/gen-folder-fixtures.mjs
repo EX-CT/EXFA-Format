@@ -6,6 +6,7 @@ import { writeFile } from 'node:fs/promises';
 const T = (n) => `2026-12-0${n}T00:00:00.000Z`;
 const fit = (id, name, more = {}) => ({ format: 'exfa/fit@1', id, name, modified: T(1), fit: { ship: { type_id: 587 } }, ...more });
 const group = (id, name) => ({ format: 'exfa/group@1', id, name, actors: [], relations: [] });
+const series = (id, name, more = {}) => ({ format: 'exfa/series@1', id, name, members: [{ fit_id: 'a' }, { fit_id: 'b', from: 'a', note: 'slower' }], relations: [], ...more });
 const character = (id, name) => ({ id, name, default_level: 4, levels: {} });
 const index = (more = {}) => ({ format: 'exfa/library-index@1', folders: [], characters: {}, damage_patterns: {}, target_profiles: {}, scenarios: {}, fleets: {}, ...more });
 const I = 'library.exfa.json';
@@ -88,6 +89,19 @@ const cases = [
   { name: 'a deleted group stays deleted', start: { ...start, 'groups/g.json': group('g', 'Gang') }, edits: [del('groups', 'g')], files: same, removed: ['groups/g.json'] },
   { name: 'fits may be in a folder called groups', start, edits: [set('a', { folder: 'groups' }), put('groups', group('a', 'Gang'))],
     files: { [I]: null, 'groups/Rifter.a.exfa.json': 'Rifter', 'groups/a.json': 'Gang', 'Merlin.b.exfa.json': 'Merlin' }, folders: { a: 'groups' } },
+
+  { name: 'a series has a file of its own', start, edits: [put('series', series('s', 'Kiting'))], files: { ...same, 'series/s.json': 'Kiting' }, written: ['series/s.json'], removed: [] },
+  { name: 'a deleted series stays deleted, its fits stay', start: { ...start, 'series/s.json': series('s', 'Kiting') }, edits: [del('series', 's')], files: same, written: [], removed: ['series/s.json'] },
+  { name: 'both edited a series: the disk is not overwritten', start: { ...start, 'series/s.json': series('s', 'Kiting') },
+    outside: { write: { 'series/s.json': series('s', 'Outside') } }, edits: [put('series', series('s', 'Mine'))],
+    files: { ...same, 'series/s.json': 'Outside' }, conflicts: [['series', 's', 'disk']], written: [] },
+  { name: 'relations and unknown fields of a series are kept', start: { ...start, 'series/s.json': series('s', 'Kiting', { color: 'red', relations: [{ id: 'r', kind: 'annoys', target: { kind: 'series', id: 'gone' }, x: 1 }] }) },
+    edits: [set('a', { notes: 'x' })], files: { ...same, 'series/s.json': 'Kiting' }, written: ['PvP/Rifter.a.exfa.json'] },
+  { name: 'damaged and later series are reported and left alone', start: { ...start, 'series/s.json': '{', 'series/t.json': { ...series('t', 'Next'), format: 'exfa/series@2' }, 'series/u.json': { ...series('', 'None') }, 'series/notes.json': {} },
+    files: { ...same, 'series/s.json': null, 'series/t.json': null, 'series/u.json': null, 'series/notes.json': null },
+    problems: [['series/s.json', 'INVALID_SERIES'], ['series/t.json', 'UNSUPPORTED_VERSION'], ['series/u.json', 'MISSING_SERIES_ID']], written: [], raw: { 'series/s.json': '{' } },
+  { name: 'a series whose file gets damaged is not lost', start: { ...start, 'series/s.json': series('s', 'Kiting') }, outside: { write: { 'series/s.json': '<<<<<<< HEAD' } },
+    edits: [put('series', series('s', 'Mine'))], files: { ...same, 'series/s.json': null, 'series/s~2.json': 'Mine' }, problems: [['series/s.json', 'INVALID_SERIES']] },
 ];
 await writeFile(new URL('../../fixtures/folder.json', import.meta.url), `${JSON.stringify(cases, null, 1)}\n`);
 console.log(`${cases.length} cases`);

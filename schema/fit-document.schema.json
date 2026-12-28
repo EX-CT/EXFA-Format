@@ -131,7 +131,7 @@
     }, "additionalProperties": true } },
     "active_branch": { "type": ["string", "null"] },
     "history": { "type": "array", "maxItems": 50, "items": { "type": "object", "required": ["at", "fit"], "properties": {
-      "at": { "type": "string" }, "fit": { "$ref": "#/properties/fit" }, "note": { "type": "string" }
+      "at": { "type": "string" }, "by": { "type": "string" }, "fit": { "$ref": "#/properties/fit" }, "note": { "type": "string" }
     }, "additionalProperties": true } },
     "ui": { "type": "object", "additionalProperties": true }
   },

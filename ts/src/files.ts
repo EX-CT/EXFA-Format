@@ -1,10 +1,11 @@
-import { FormatError, type FitDocument, type Group, type Library } from './types.js';
+import { FormatError, type FitDocument, type Group, type Library, type Series } from './types.js';
 import { readFolder } from './folder.js';
 
 export interface FormatFile { path: string; text: string }
 
 export const INDEX_PATH = 'library.exfa.json';
 export const GROUP_DIR = 'groups';
+export const SERIES_DIR = 'series';
 const DOC_ORDER = ['format', 'id', 'name', 'notes', 'tags', 'created', 'modified', 'sde', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'history', 'ui'];
 const FIELD_ORDER: Record<string, string[]> = {
   libraryIndex: ['format', 'folders', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'],
@@ -18,7 +19,7 @@ const FIELD_ORDER: Record<string, string[]> = {
   alternatives: ['id', 'options'],
   alternativeOptions: ['type_id', 'charge_type_id', 'quantity'],
   branches: ['id', 'name', 'note', 'picks'],
-  history: ['at', 'fit', 'note'],
+  history: ['at', 'by', 'fit', 'note'],
   fitOptions: ['factor_reload', 'spool', 'rah'],
   character: ['id', 'name', 'default_level', 'levels', 'security_status', 'alpha_clone', 'builtin', 'esi'],
   damagePattern: ['id', 'name', 'em', 'thermal', 'kinetic', 'explosive', 'builtin'],
@@ -26,6 +27,10 @@ const FIELD_ORDER: Record<string, string[]> = {
   scenario: ['id', 'name', 'builtin', 'target', 'params', 'settings'],
   fleet: ['id', 'name', 'folder', 'notes', 'members'],
   group: ['format', 'id', 'name', 'folder', 'notes', 'actors', 'relations'],
+  series: ['format', 'id', 'name', 'notes', 'tags', 'created', 'modified', 'members', 'relations'],
+  seriesMembers: ['fit_id', 'from', 'note'],
+  seriesRelations: ['id', 'kind', 'target', 'note'],
+  target: ['kind', 'id'],
   actors: ['id', 'fit_id', 'label', 'role'],
   relations: ['id', 'kind', 'source', 'targets', 'source_item_ids', 'amount', 'distance_m', 'enabled', 'notes'],
   modules: ['id', 'type_id', 'slot', 'state', 'charge_type_id', 'mutation', 'spool', 'group', 'alt_id'],
@@ -51,6 +56,7 @@ function stable(value: unknown, key = ''): unknown {
   const rest = Object.keys(source).filter((item) => !preferred.includes(item)).sort();
   const childKey = (item: string) => {
     if (key === 'libraryIndex' && ['characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'].includes(item)) return item;
+    if (key === 'series' && (item === 'members' || item === 'relations')) return item === 'members' ? 'seriesMembers' : 'seriesRelations';
     if (key === 'fitDocument' && item === 'fit') return 'fit';
     if (key === 'fitDocument' && item === 'refs') return 'refs';
     if (key === 'fit' && item === 'options') return 'fitOptions';
@@ -105,9 +111,9 @@ function json(value: unknown, key: string): string {
 
 const SHARED = ['characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets'] as const;
 
-/** Text of `library.exfa.json`: everything that is not a fit or a group. */
+/** Text of `library.exfa.json`: everything that has no file of its own. */
 export function indexText(library: Library): string {
-  const known = ['format', 'folders', 'fits', 'groups', ...SHARED] as string[];
+  const known = ['format', 'folders', 'fits', 'groups', 'series', ...SHARED] as string[];
   return json({
     format: 'exfa/library-index@1',
     folders: [...new Set((library.folders ?? []).map((folder) => safeFolder(folder)).filter(Boolean))],
@@ -123,6 +129,7 @@ export function fitText(document: FitDocument): string {
 }
 
 export const groupText = (group: Group): string => json(group, 'group');
+export const seriesText = (series: Series): string => json(series, 'series');
 
 /** Hands out paths that do not collide on file systems that ignore case. */
 export class PathTable {
@@ -164,6 +171,10 @@ export class PathTable {
   group(id: string): string {
     return this.take(`${GROUP_DIR}/${safeId(id)}`, '.json');
   }
+
+  series(id: string): string {
+    return this.take(`${SERIES_DIR}/${safeId(id)}`, '.json');
+  }
 }
 
 /** A whole library as a new set of files (zip export, first export into an empty folder). To write into a folder that
@@ -178,6 +189,9 @@ export function toFiles(library: Library): FormatFile[] {
   }
   for (const group of Object.values(library.groups ?? {}).sort((a, b) => a.id.localeCompare(b.id))) {
     files.push({ path: paths.group(group.id), text: groupText(group) });
+  }
+  for (const series of Object.values(library.series ?? {}).sort((a, b) => a.id.localeCompare(b.id))) {
+    files.push({ path: paths.series(series.id), text: seriesText(series) });
   }
   return files;
 }

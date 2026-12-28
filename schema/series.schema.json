@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EX-CT/EXFA-Format/schema/series.schema.json",
+  "title": "EXFA Series v1",
+  "type": "object",
+  "required": ["format", "id", "name", "members", "relations"],
+  "properties": {
+    "format": { "const": "exfa/series@1" },
+    "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
+    "name": { "type": "string" },
+    "notes": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "created": { "type": "string" },
+    "modified": { "type": "string" },
+    "members": { "type": "array", "items": { "type": "object", "required": ["fit_id"], "properties": {
+      "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
+      "from": { "$ref": "common.schema.json#/$defs/opaqueId" },
+      "note": { "type": "string" }
+    }, "additionalProperties": true } },
+    "relations": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "target"], "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
+      "kind": { "type": "string", "minLength": 1 },
+      "target": { "type": "object", "required": ["kind", "id"], "properties": {
+        "kind": { "enum": ["series", "fit", "group"] },
+        "id": { "$ref": "common.schema.json#/$defs/opaqueId" }
+      }, "additionalProperties": true },
+      "note": { "type": "string" }
+    }, "additionalProperties": true } }
+  },
+  "additionalProperties": true
+}

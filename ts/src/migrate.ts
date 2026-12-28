@@ -157,6 +157,7 @@ function normalizeLibrary(source: Obj): Library {
     scenarios: record(source.scenarios),
     fleets: record(source.fleets),
     groups: record(source.groups),
+    ...(source.series === undefined ? {} : { series: record(source.series) }),
   } as Library;
 }
 
@@ -165,7 +166,7 @@ export function migrateLegacyLibrary(value: unknown): Library {
   if (!source.fits || typeof source.fits !== 'object' || Array.isArray(source.fits)) {
     throw new FormatError('INVALID_LIBRARY', 'Legacy library must contain a fits map');
   }
-  const known = ['format', 'fits', 'characters', 'damagePatterns', 'damage_patterns', 'targetProfiles', 'target_profiles', 'folders', 'scenarios', 'fleets', 'groups'];
+  const known = ['format', 'fits', 'characters', 'damagePatterns', 'damage_patterns', 'targetProfiles', 'target_profiles', 'folders', 'scenarios', 'fleets', 'groups', 'series'];
   const library = normalizeLibrary({
     ...(source.ui !== undefined ? { ui: source.ui } : {}),
     format: 'exfa/library@1',
@@ -177,6 +178,7 @@ export function migrateLegacyLibrary(value: unknown): Library {
     scenarios: source.scenarios ?? {},
     fleets: source.fleets ?? {},
     groups: source.groups ?? {},
+    ...(source.series === undefined ? {} : { series: source.series }),
   });
   const unknown = omit(source, known);
   if (Object.keys(unknown).length) {

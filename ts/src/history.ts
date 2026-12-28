@@ -15,22 +15,24 @@ function deepEqual(a: unknown, b: unknown): boolean {
   return leftKeys.length === rightKeys.length && leftKeys.every((key, index) => key === rightKeys[index] && deepEqual(left[key], right[key]));
 }
 
-export function recordHistory(prevDoc: FitDocument, nextDoc: FitDocument, now = new Date()): FitDocument {
+/** Keeps the previous fit when a new round of changes starts: the last one began over ten minutes ago, or somebody else
+ *  is at work now. `by` names who that is; leave it out for the user. */
+export function recordHistory(prevDoc: FitDocument, nextDoc: FitDocument, now = new Date(), by?: string): FitDocument {
   if (deepEqual(prevDoc.fit, nextDoc.fit)) return clone(nextDoc);
   const result = clone(nextDoc);
   const last = result.history.at(-1);
-  if (!last || now.getTime() - Date.parse(last.at) > GROUP_WINDOW_MS) {
-    result.history.push({ at: now.toISOString(), fit: clone(prevDoc.fit) });
+  if (!last || last.by !== by || now.getTime() - Date.parse(last.at) > GROUP_WINDOW_MS) {
+    result.history.push({ at: now.toISOString(), ...(by === undefined ? {} : { by }), fit: clone(prevDoc.fit) });
     if (result.history.length > MAX_HISTORY) result.history.splice(0, result.history.length - MAX_HISTORY);
   }
   return result;
 }
 
-export function restoreHistory(doc: FitDocument, index: number, now = new Date()): FitDocument {
+export function restoreHistory(doc: FitDocument, index: number, now = new Date(), by?: string): FitDocument {
   const entry: HistoryEntry | undefined = doc.history[index];
   if (!entry) return clone(doc);
   const result = clone(doc);
-  result.history.push({ at: now.toISOString(), fit: clone(doc.fit) });
+  result.history.push({ at: now.toISOString(), ...(by === undefined ? {} : { by }), fit: clone(doc.fit) });
   if (result.history.length > MAX_HISTORY) result.history.splice(0, result.history.length - MAX_HISTORY);
   result.fit = clone(entry.fit);
   return result;

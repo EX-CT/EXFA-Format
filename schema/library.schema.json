@@ -13,7 +13,8 @@
     "target_profiles": { "type": "object", "additionalProperties": { "$ref": "#/$defs/targetProfile" } },
     "scenarios": { "type": "object", "additionalProperties": { "$ref": "scenario.schema.json" } },
     "fleets": { "type": "object", "additionalProperties": { "$ref": "#/$defs/fleet" } },
-    "groups": { "type": "object", "additionalProperties": { "$ref": "group.schema.json" } }
+    "groups": { "type": "object", "additionalProperties": { "$ref": "group.schema.json" } },
+    "series": { "type": "object", "additionalProperties": { "$ref": "series.schema.json" } }
   },
   "$defs": {
     "character": { "type": "object", "required": ["id", "name", "default_level", "levels"], "properties": {

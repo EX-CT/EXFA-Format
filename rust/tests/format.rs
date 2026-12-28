@@ -1,6 +1,6 @@
 use exfa_format::{
     compile_group, summarize_group, from_files, merge_package, migrate, package_fit, package_group,
-    read_directory, resolve, resolve_with_options, to_files, write_directory,
+    read_directory, record_history, resolve, resolve_with_options, restore_history, to_files, write_directory,
     Group, Library, MergePolicy, Package, ResolveOptions,
 };
 use serde_json::{json, Value};
@@ -289,4 +289,30 @@ fn groups_compile_and_summarize_like_the_shared_fixtures() {
             assert_json_equivalent(&json!(summarize_group(&compiled.actors, &compiled.attacks, response)), &case["summary"]);
         }
     }
+}
+
+#[test]
+fn history_groups_ten_minutes_of_one_author() {
+    let mut document = library().fits["app-basic"].clone();
+    document.history.clear();
+    let at = |minute: u32| format!("2026-01-01T{:02}:{:02}:00.000Z", minute / 60, minute % 60);
+    let mut change = |ship: u64, minute: u32, by: Option<&str>| {
+        let before = document.fit.clone();
+        document.fit.ship.type_id = ship;
+        record_history(&before, &mut document, &at(minute), by);
+        document.history.iter().map(|entry| (entry.fit.ship.type_id, entry.by.clone())).collect::<Vec<_>>()
+    };
+    let claude = Some("Claude".to_owned());
+    assert_eq!(change(603, 0, None), [(587, None)]);
+    assert_eq!(change(604, 5, None).len(), 1);
+    assert_eq!(change(604, 60, None).len(), 1, "nothing changed");
+    assert_eq!(change(605, 11, None), [(587, None), (604, None)]);
+    assert_eq!(change(606, 12, Some("Claude")), [(587, None), (604, None), (605, claude.clone())]);
+    assert_eq!(change(607, 13, Some("Claude")).len(), 3);
+    for round in 0..60 {
+        change(700 + round, 100 + 11 * round as u32, None);
+    }
+    assert_eq!(document.history.len(), 50);
+    assert!(restore_history(&mut document, 0, &at(2000), None) && !restore_history(&mut document, 50, &at(2001), None));
+    assert_eq!((document.history.len(), document.history[49].fit.ship.type_id), (50, 759));
 }

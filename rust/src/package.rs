@@ -83,6 +83,7 @@ fn closure_library(library: &Library, out: Closure) -> Library {
         scenarios: out.scenarios,
         fleets: BTreeMap::new(),
         groups: out.groups,
+        series: BTreeMap::new(),
         extra: BTreeMap::new(),
     }
 }

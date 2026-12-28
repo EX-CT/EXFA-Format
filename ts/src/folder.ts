@@ -1,12 +1,12 @@
 // A library stored as a folder: read it without losing anything, and write back only what changed.
 // The rules are in docs/library-folder.md; rust/src/folder.rs implements the same ones.
-import { cleanPath, fitText, groupText, GROUP_DIR, INDEX_PATH, indexText, PathTable, safeFolder, safeSegment, type FormatFile } from './files.js';
+import { cleanPath, fitText, groupText, GROUP_DIR, INDEX_PATH, indexText, PathTable, safeFolder, safeSegment, SERIES_DIR, seriesText, type FormatFile } from './files.js';
 import { migrateFitDocument } from './migrate.js';
-import { FormatError, type FitDocument, type Group, type Library } from './types.js';
+import { FormatError, type FitDocument, type Group, type Library, type Series } from './types.js';
 
 export type FolderProblemCode =
-  | 'UNSAFE_PATH' | 'INVALID_LIBRARY_INDEX' | 'INVALID_FIT_DOCUMENT' | 'INVALID_GROUP' | 'MISSING_FIT_ID'
-  | 'MISSING_GROUP_ID' | 'UNSUPPORTED_VERSION' | 'NOT_A_FIT' | 'DUPLICATE_ID';
+  | 'UNSAFE_PATH' | 'INVALID_LIBRARY_INDEX' | 'INVALID_FIT_DOCUMENT' | 'INVALID_GROUP' | 'INVALID_SERIES' | 'MISSING_FIT_ID'
+  | 'MISSING_GROUP_ID' | 'MISSING_SERIES_ID' | 'UNSUPPORTED_VERSION' | 'NOT_A_FIT' | 'DUPLICATE_ID';
 /** A file that is not part of the loaded library. It is never written or removed. */
 export interface FolderProblem { path: string; code: FolderProblemCode; message: string; id?: string }
 
@@ -17,6 +17,7 @@ export interface LibraryFolder {
   texts: Record<string, string>;
   fitPaths: Record<string, string>;
   groupPaths: Record<string, string>;
+  seriesPaths: Record<string, string>;
   problems: FolderProblem[];
 }
 
@@ -25,15 +26,22 @@ export type FolderChange =
   | { op: 'write'; path: string; text: string; expect: string | null }
   | { op: 'remove'; path: string; expect: string };
 
-export type RecordKind = 'fits' | 'groups' | 'characters' | 'damage_patterns' | 'target_profiles' | 'scenarios' | 'fleets' | 'library';
+export type RecordKind = 'fits' | 'groups' | 'series' | 'characters' | 'damage_patterns' | 'target_profiles' | 'scenarios' | 'fleets' | 'library';
 /** A record changed both on disk and in memory. `kept` says which one the merged library has; the other one is here. */
 export interface LibraryConflict { kind: RecordKind; id: string; kept: 'disk' | 'mine'; disk: unknown; mine: unknown }
 /** Which side wins when both changed: the disk (default), memory, or the later `modified`. */
 export type Prefer = 'disk' | 'mine' | 'newer';
 
-const MAPS = ['fits', 'groups', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets'] as const;
+const MAPS = ['fits', 'groups', 'series', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets'] as const;
 const LIBRARY_KEYS: string[] = ['format', 'folders', ...MAPS];
 type Obj = Record<string, unknown>;
+/** Documents with a directory of their own, named after their id. files.ts and this file import each other, so `dir` is read late. */
+const FILED = [
+  { map: 'groups', paths: 'groupPaths', dir: () => GROUP_DIR, format: 'exfa/group', code: 'GROUP', lists: ['actors', 'relations'],
+    path: (paths: PathTable, id: string) => paths.group(id), text: (value: unknown) => groupText(value as Group) },
+  { map: 'series', paths: 'seriesPaths', dir: () => SERIES_DIR, format: 'exfa/series', code: 'SERIES', lists: ['members', 'relations'],
+    path: (paths: PathTable, id: string) => paths.series(id), text: (value: unknown) => seriesText(value as Series) },
+] as const;
 const isObject = (value: unknown): value is Obj => value !== null && typeof value === 'object' && !Array.isArray(value);
 const record = <T>(value: unknown): Record<string, T> => (isObject(value) ? value : {}) as Record<string, T>;
 const own = <T>(map: Record<string, T>, key: string): T | undefined => (Object.hasOwn(map, key) ? map[key] : undefined);
@@ -43,8 +51,8 @@ export const sameText = (a: string | null, b: string | null): boolean => (a === 
 
 export function emptyLibraryFolder(): LibraryFolder {
   return {
-    library: { format: 'exfa/library@1', folders: [], fits: {}, characters: {}, damage_patterns: {}, target_profiles: {}, scenarios: {}, fleets: {}, groups: {} },
-    texts: {}, fitPaths: {}, groupPaths: {}, problems: [],
+    library: { format: 'exfa/library@1', folders: [], fits: {}, characters: {}, damage_patterns: {}, target_profiles: {}, scenarios: {}, fleets: {}, groups: {}, series: {} },
+    texts: {}, fitPaths: {}, groupPaths: {}, seriesPaths: {}, problems: [],
   };
 }
 
@@ -92,7 +100,7 @@ export function readFolder(files: FormatFile[]): LibraryFolder {
       }
       library.folders = [...new Set((Array.isArray(value.folders) ? value.folders : []).filter((item): item is string => typeof item === 'string')
         .map((item) => item.split('/').map((part) => part.trim()).filter(Boolean).join('/')).filter(Boolean))];
-      for (const name of MAPS) if (name !== 'fits') (library as Obj)[name] = record(value[name]);
+      for (const name of MAPS) if (name !== 'fits' && name !== 'series') (library as Obj)[name] = record(value[name]);
       for (const [name, item] of Object.entries(value)) if (!LIBRARY_KEYS.includes(name)) library[name] = item;
       folder.texts[INDEX_PATH] = index.text;
     } catch (error) { report(INDEX_PATH, error); }
@@ -101,8 +109,8 @@ export function readFolder(files: FormatFile[]): LibraryFolder {
   const duplicate = (path: string, id: string, winner: string) =>
     report(path, new FormatError('DUPLICATE_ID', `${path} has the same id as ${winner}`), id);
   /** Later `modified` wins, then the file name that matches the document, then the first path. */
-  const beats = (path: string, next: FitDocument | Group, wanted: string, heldPath: string, held: FitDocument | Group, heldWanted: string) => {
-    const [a, b] = [next, held].map((item) => (typeof (item as Obj).modified === 'string' ? (item as Obj).modified as string : '')) as [string, string];
+  const beats = (path: string, next: Obj, wanted: string, heldPath: string, held: Obj, heldWanted: string) => {
+    const [a, b] = [next, held].map((item) => (typeof item.modified === 'string' ? item.modified : '')) as [string, string];
     if (a !== b) return a > b;
     return path === wanted && heldPath !== heldWanted;
   };
@@ -110,28 +118,29 @@ export function readFolder(files: FormatFile[]): LibraryFolder {
     const parts = path.split('/');
     if (path === INDEX_PATH || parts.slice(0, -1).some((part) => part.startsWith('.'))) continue;
     try {
-      if (parts[0]!.toLowerCase() === GROUP_DIR && path.endsWith('.json') && !path.endsWith('.exfa.json')) {
-        const value = parse(text, 'INVALID_GROUP', path);
-        if (value.format !== 'exfa/group@1') {
-          if (typeof value.format === 'string' && /^exfa\/group@\d+$/.test(value.format)) throw new FormatError('UNSUPPORTED_VERSION', `${path}: unsupported format ${value.format}`);
+      const filed = FILED.find(({ dir }) => parts[0]!.toLowerCase() === dir());
+      if (filed && path.endsWith('.json') && !path.endsWith('.exfa.json')) {
+        const value = parse(text, `INVALID_${filed.code}`, path);
+        if (value.format !== `${filed.format}@1`) {
+          if (typeof value.format === 'string' && value.format.startsWith(`${filed.format}@`) && /@\d+$/.test(value.format)) {
+            throw new FormatError('UNSUPPORTED_VERSION', `${path}: unsupported format ${value.format}`);
+          }
           continue;
         }
-        if (typeof value.id !== 'string' || !value.id) throw new FormatError('MISSING_GROUP_ID', `Group document in ${path} has no id`);
-        const group = {
-          ...value,
-          name: typeof value.name === 'string' ? value.name : value.id,
-          actors: Array.isArray(value.actors) ? value.actors : [],
-          relations: Array.isArray(value.relations) ? value.relations : [],
-        } as unknown as Group;
-        const heldPath = own(folder.groupPaths, group.id);
+        const id = value.id;
+        if (typeof id !== 'string' || !id) throw new FormatError(`MISSING_${filed.code}_ID`, `The document in ${path} has no id`);
+        const document: Obj = { ...value, name: typeof value.name === 'string' ? value.name : id };
+        for (const list of filed.lists) document[list] = Array.isArray(value[list]) ? value[list] : [];
+        const records = library[filed.map] as Record<string, Obj>, paths = folder[filed.paths];
+        const heldPath = own(paths, id);
         if (heldPath) {
-          const wanted = new PathTable().group(group.id);
-          if (!beats(path, group, wanted, heldPath, library.groups[group.id]!, wanted)) { duplicate(path, group.id, heldPath); continue; }
-          duplicate(heldPath, group.id, path);
+          const wanted = filed.path(new PathTable(), id);
+          if (!beats(path, document, wanted, heldPath, records[id]!, wanted)) { duplicate(path, id, heldPath); continue; }
+          duplicate(heldPath, id, path);
           delete folder.texts[heldPath];
         }
-        library.groups[group.id] = group;
-        folder.groupPaths[group.id] = path;
+        records[id] = document;
+        paths[id] = path;
         folder.texts[path] = text;
         continue;
       }
@@ -202,7 +211,7 @@ export function mergeLibraries(base: Library | null, disk: Library, mine: Librar
 function userLibrary(library: Library): Library {
   const result: Obj = { ...library };
   for (const name of MAPS) {
-    if (name === 'fits' || name === 'groups') { result[name] = library[name] ?? {}; continue; }
+    if (name === 'fits' || name === 'groups' || name === 'series') { result[name] = library[name] ?? {}; continue; }
     result[name] = Object.fromEntries(Object.entries(record<Obj>(library[name])).filter(([, value]) => value?.builtin !== true));
   }
   return result as Library;
@@ -231,13 +240,15 @@ export function planFolder(disk: LibraryFolder, next: Library): FolderChange[] {
   }
   for (const id of Object.keys(disk.library.fits)) if (!own(next.fits, id)) drop(own(disk.fitPaths, id));
 
-  const groups = next.groups ?? {};
-  for (const id of Object.keys(groups).sort()) {
-    const held = own(disk.library.groups, id), path = own(disk.groupPaths, id);
-    if (held && path && same('groups', held, groups[id])) continue;
-    put(path && !taken.has(path) ? path : paths.group(id), groupText(groups[id]!));
+  for (const filed of FILED) {
+    const records = record<unknown>(next[filed.map]), held = record<unknown>(disk.library[filed.map]);
+    for (const id of Object.keys(records).sort()) {
+      const path = own(disk[filed.paths], id);
+      if (path && own(held, id) && same(filed.map, held[id], records[id])) continue;
+      put(path && !taken.has(path) ? path : filed.path(paths, id), filed.text(records[id]));
+    }
+    for (const id of Object.keys(held)) if (!own(records, id)) drop(own(disk[filed.paths], id));
   }
-  for (const id of Object.keys(disk.library.groups)) if (!own(groups, id)) drop(own(disk.groupPaths, id));
 
   if (!taken.has(INDEX_PATH)) {
     const held = disk.texts[INDEX_PATH];
@@ -271,14 +282,14 @@ export async function openFolder(io: Pick<FolderIO, 'list'>): Promise<LibraryFol
 function keepUnreadable(disk: LibraryFolder, base: LibraryFolder | null): void {
   if (!base) return;
   if (disk.texts[INDEX_PATH] === undefined) {
-    for (const [name, value] of Object.entries(base.library)) if (name !== 'format' && name !== 'fits' && name !== 'groups') disk.library[name] = value;
+    for (const [name, value] of Object.entries(base.library)) if (!['format', 'fits', 'groups', 'series'].includes(name)) disk.library[name] = value;
   }
   for (const { path, code } of disk.problems) {
     if (code === 'DUPLICATE_ID' || path === INDEX_PATH) continue;
-    for (const [kind, held, now] of [['fits', base.fitPaths, disk.fitPaths], ['groups', base.groupPaths, disk.groupPaths]] as const) {
+    for (const [kind, held, now] of [['fits', base.fitPaths, disk.fitPaths], ['groups', base.groupPaths, disk.groupPaths], ['series', base.seriesPaths, disk.seriesPaths]] as const) {
       const id = Object.keys(held).find((item) => held[item] === path);
       if (id === undefined || own(now, id)) continue;
-      (disk.library[kind] as Obj)[id] = base.library[kind][id];
+      (disk.library[kind] as Obj)[id] = base.library[kind]![id];
       now[id] = path;
     }
   }

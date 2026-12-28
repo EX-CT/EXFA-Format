@@ -1,5 +1,5 @@
 use crate::folder::{open_directory, read_folder, sync_directory, LibraryFolder, Prefer};
-use crate::types::{Character, DamagePattern, FitDocument, Fleet, Group, Library, Scenario, TargetProfile};
+use crate::types::{Character, DamagePattern, FitDocument, Fleet, Group, Library, Scenario, Series, TargetProfile};
 use crate::FormatError;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -8,6 +8,7 @@ use std::path::Path;
 
 pub(crate) const INDEX_PATH: &str = "library.exfa.json";
 pub(crate) const GROUP_DIR: &str = "groups";
+pub(crate) const SERIES_DIR: &str = "series";
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 pub(crate) struct LibraryIndex {
@@ -113,7 +114,7 @@ fn pretty_json<T: Serialize>(value: &T) -> Result<String, FormatError> {
     Ok(text)
 }
 
-/// Text of `library.exfa.json`: everything that is not a fit or a group.
+/// Text of `library.exfa.json`: everything that has no file of its own.
 pub(crate) fn index_text(library: &Library) -> Result<String, FormatError> {
     pretty_json(&LibraryIndex::from(library))
 }
@@ -127,6 +128,10 @@ pub(crate) fn fit_text(document: &FitDocument) -> Result<String, FormatError> {
 
 pub(crate) fn group_text(group: &Group) -> Result<String, FormatError> {
     pretty_json(group)
+}
+
+pub(crate) fn series_text(series: &Series) -> Result<String, FormatError> {
+    pretty_json(series)
 }
 
 /// Hands out paths that do not collide on file systems that ignore case.
@@ -172,6 +177,10 @@ impl PathTable {
     pub(crate) fn group(&mut self, id: &str) -> String {
         self.take(&format!("{GROUP_DIR}/{}", safe_id(id)), ".json")
     }
+
+    pub(crate) fn series(&mut self, id: &str) -> String {
+        self.take(&format!("{SERIES_DIR}/{}", safe_id(id)), ".json")
+    }
 }
 
 /// A whole library as a new set of files. To write into a folder that already holds a library use `sync_directory`.
@@ -193,6 +202,9 @@ pub fn to_files(library: &Library) -> Result<Vec<FormatFile>, FormatError> {
     groups.sort_by(|left, right| left.id.cmp(&right.id));
     for group in groups {
         files.push(FormatFile { path: paths.group(&group.id), text: group_text(group)? });
+    }
+    for series in library.series.values() {
+        files.push(FormatFile { path: paths.series(&series.id), text: series_text(series)? });
     }
     Ok(files)
 }
