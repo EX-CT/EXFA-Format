@@ -5,6 +5,16 @@
     "opaqueId": { "type": "string" },
     "typeId": { "type": "integer", "minimum": 0 },
     "unknownObject": { "type": "object", "additionalProperties": true },
+    "origin": {
+      "description": "Where an installed record came from (docs/sharing.md §5).",
+      "type": "object",
+      "required": ["publication", "revision", "record", "digest"],
+      "properties": {
+        "publication": { "type": "string" }, "revision": { "type": "integer", "minimum": 1 }, "record": { "$ref": "#/$defs/opaqueId" },
+        "url": { "type": "string" }, "package_url": { "type": "string" }, "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      },
+      "additionalProperties": true
+    },
     "mutation": {
       "type": "object",
       "required": ["base_type_id", "mutaplasmid_type_id", "attributes"],

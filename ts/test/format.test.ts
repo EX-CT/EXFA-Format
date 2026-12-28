@@ -143,10 +143,10 @@ describe('migration, history, and files', () => {
     );
   });
 
-  it('round-trips groups via the index map and groups/<id>.json files', () => {
+  it('stores groups in groups/<id>.json files only', () => {
     const files = toFiles(library);
     const index = JSON.parse(files[0].text);
-    expect(index.groups['group-alpha']).toEqual(library.groups['group-alpha']);
+    expect('groups' in index).toBe(false);
     const groupFile = files.find((file) => file.path === 'groups/group-alpha.json');
     expect(groupFile).toBeDefined();
     expect(JSON.parse(groupFile!.text)).toEqual(library.groups['group-alpha']);

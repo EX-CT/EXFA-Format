@@ -8,7 +8,8 @@ The TypeScript package is `@exfa/format` (ES modules); the Rust crate is `exfa-f
 
 1. **Fit document — `exfa/fit@1`.** One saved fit. `fit` is the calculable ship and its fitted items. `refs` points to library characters, damage patterns, target profiles, and scenarios. `links` points to booster and projected fits. Alternatives, named branches, bounded history, and app-private `ui` data travel with the document.
 2. **Library — `exfa/library@1`.** A collection of fit documents plus shared characters, damage patterns, target profiles, scenarios, fleets, and explicit folders. References use IDs so records can be renamed without changing their identity.
-3. **Directory export.** `library.exfa.json` is the library index; each fit is a separate `<folder>/<safe name>.<id>.exfa.json` document. The folder is represented by its directory and is omitted from the document file. `toFiles` and `fromFiles` support the same layout for folder export, zip export, and desktop storage.
+3. **Library folder.** A library on disk: one file per fit, one per group, and `library.exfa.json` for the shared records. [`docs/library-folder.md`](docs/library-folder.md) has the rules for reading and saving it safely, including changes made outside the program. `openFolder`/`syncFolder` (TypeScript) and `open_directory`/`sync_directory` (Rust) implement them; `toFiles`/`fromFiles` use the same layout for zip archives.
+4. **Shared package.** One fit or group with everything it needs, for other people and for fit sites. [`docs/sharing.md`](docs/sharing.md) says what is left out, how publications, updates and duplicates work, and what a site checks. `sharePackage`/`checkPackage`/`installPackage` (TypeScript) and `share_package`/`check_package`/`install_package` (Rust) implement it.
 
 For example, a library with a fit in `PvP/Frigates` is stored as:
 
@@ -19,11 +20,15 @@ PvP/
     Rifter.fit-rifter.exfa.json
 Scenarios/
   Command T3D.command-fit.exfa.json
+groups/
+  home-defence.json
 ```
 
 ## Repository layout
 
 ```text
+docs/library-folder.md          how a library is stored on a computer
+docs/sharing.md                 how fits are shared, published and installed
 schema/                         JSON Schema draft 2020-12
   common.schema.json
   fit-document.schema.json
@@ -109,8 +114,9 @@ The package also exports `applyBranch`, `captureBranch`, `addAlternative`, `remo
 
 - **EXFA App** stores `FitDocument` objects and shared records as a `Library`; `migrate` imports its legacy library and backup JSON. The App calls `resolve` before calculating with the Engine.
 - **EXFA Engine** consumes the resolved `FitRequest` defined by contract 1.5. The format itself does not call the Engine or depend on an SDE.
-- **Desktop and file-based clients** use `toFiles`/`fromFiles` for directory or archive export and import. The same stable paths are suitable for syncing and version control.
-- **Rust clients** use the `exfa-format` crate for serde types, resolution, and directory read/write.
+- **Local and file-based clients** keep the library in a [library folder](docs/library-folder.md) with `syncFolder` / `sync_directory`, which is safe with synced drives, version control and other programs.
+- **Sites and everything that sends fits to other people** follow [`docs/sharing.md`](docs/sharing.md): `sharePackage` before sending, `checkPackage` and `cleanPackage` on receipt.
+- **Rust clients** use the `exfa-format` crate for serde types, resolution, and the library folder.
 
 ### Engine schema compatibility
 
@@ -135,7 +141,7 @@ use exfa_format::{read_directory, resolve, write_directory};
 
 let library = read_directory("./fits")?;
 let request = resolve(&library, "fit-rifter")?;
-write_directory("./fits-export", &library)?;
+write_directory("./fits-export", &library)?; // keeps fits that are only in that folder
 ```
 
 For an App git dependency, the repository-root npm manifest delegates its `prepare` step to the TypeScript package and exposes the generated declarations and ESM entry point:
@@ -171,7 +177,7 @@ cargo test
 
 `migrate` accepts v1 libraries, legacy EXFA web libraries, and `eve-fit-web-library` backup wrappers. Missing v1 maps/arrays are normalized to empty collections. Legacy fits are converted to fit documents; unrecognized legacy fit fields are preserved under `doc.ui.legacy`. Unknown fields in current documents and library records are retained during read/write. History snapshots contain prior fit cores only, are grouped within ten minutes, and retain at most the newest 50 entries.
 
-Safe file names replace `/\\:*?"<>|` and control characters with `_`, trim whitespace, and are capped at 80 characters; empty names become `fit`. Folder segments follow the same rule. IDs remain opaque in data and are percent-encoded only when a file name needs path-safe escaping.
+File names are for people and carry no meaning; how they are made is in [`docs/library-folder.md`](docs/library-folder.md).
 
 ## License
 

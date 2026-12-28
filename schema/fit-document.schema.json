@@ -11,6 +11,7 @@
     "notes": { "type": "string" },
     "tags": { "type": "array", "items": { "type": "string" } },
     "folder": { "type": "string" },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" },
     "created": { "type": "string" },
     "modified": { "type": "string" },
     "sde": {

@@ -82,7 +82,12 @@ fn file_layout_round_trips_and_reads_and_writes_directories() {
     let nonce = SystemTime::now().duration_since(UNIX_EPOCH).expect("clock should be valid").as_nanos();
     let directory = std::env::temp_dir().join(format!("exfa-format-{}-{nonce}", std::process::id()));
     write_directory(&directory, &library).expect("directory should be written");
-    assert_eq!(read_directory(&directory).expect("directory should be read"), library);
+    // Built-in records belong to the program and are not written into the user's folder.
+    let mut user_records = library.clone();
+    user_records.characters.retain(|_, item| item.builtin != Some(true));
+    user_records.damage_patterns.retain(|_, item| item.builtin != Some(true));
+    user_records.target_profiles.retain(|_, item| item.builtin != Some(true));
+    assert_eq!(read_directory(&directory).expect("directory should be read"), user_records);
     fs::remove_dir_all(directory).expect("temporary directory should be removed");
 }
 
@@ -128,7 +133,7 @@ fn group_documents_round_trip() {
     let group_file = files.iter().find(|file| file.path == "groups/group-alpha.json")
         .expect("a group file should be emitted");
     let index: Value = serde_json::from_str(&files[0].text).expect("index should parse");
-    assert!(index["groups"]["group-alpha"].is_object());
+    assert!(index.get("groups").is_none(), "groups have their own files");
     let from_file_only = from_files(&[group_file.clone()]).expect("group file should restore alone");
     assert_eq!(from_file_only.groups.get("group-alpha"), Some(group));
     let restored = from_files(&files).expect("file list should restore a library");

@@ -36,6 +36,13 @@ export interface Alternative extends JsonObject { id: string; options: Alternati
 export interface Branch extends JsonObject { id: string; name: string; note?: string; picks: Record<string, number> }
 export interface HistoryEntry extends JsonObject { at: string; fit: Fit; note?: string }
 
+/** Where an installed fit or group came from (docs/sharing.md §5). */
+export interface Origin extends JsonObject {
+  publication: string; revision: number;
+  record: string;             // its id inside the package
+  url?: string; package_url?: string;
+  digest: string;             // recordDigest right after the installation
+}
 export interface FitDocument extends JsonObject {
   format: 'exfa/fit@1';
   id: string;
@@ -53,6 +60,7 @@ export interface FitDocument extends JsonObject {
   branches: Branch[];
   active_branch?: string | null;
   history: HistoryEntry[];
+  origin?: Origin;
   ui?: Record<string, unknown>;
 }
 
@@ -106,13 +114,20 @@ export interface GroupRelation extends JsonObject {
 }
 export interface Group extends JsonObject {
   format: 'exfa/group@1'; id: string; name: string;
-  folder?: string; notes?: string;
+  folder?: string; notes?: string; tags?: string[];
+  created?: string; modified?: string; origin?: Origin;
   actors: GroupActor[]; relations: GroupRelation[];
+}
+/** Written by the site that publishes a package (docs/sharing.md §4). */
+export interface Publication extends JsonObject {
+  id: string; revision: number; url?: string; package_url?: string;
+  author?: { name: string; [key: string]: unknown }; license?: string; published_at?: string;
 }
 export interface Package extends JsonObject {
   format: 'exfa/package@1';
   root: { kind: 'fit' | 'group'; id: string };
   library: Library;          // dependency closure only
+  publication?: Publication;
 }
 export interface Workspace extends JsonObject {
   format: 'exfa/workspace@1'; id: string; name: string; notes?: string;

@@ -1,10 +1,10 @@
-import { FormatError, type FitDocument, type Library } from './types.js';
-import { migrateFitDocument } from './migrate.js';
+import { FormatError, type FitDocument, type Group, type Library } from './types.js';
+import { readFolder } from './folder.js';
 
 export interface FormatFile { path: string; text: string }
 
-const INDEX_PATH = 'library.exfa.json';
-const GROUP_DIR = 'groups';
+export const INDEX_PATH = 'library.exfa.json';
+export const GROUP_DIR = 'groups';
 const DOC_ORDER = ['format', 'id', 'name', 'notes', 'tags', 'created', 'modified', 'sde', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'history', 'ui'];
 const FIELD_ORDER: Record<string, string[]> = {
   libraryIndex: ['format', 'folders', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'],
@@ -74,114 +74,126 @@ function stable(value: unknown, key = ''): unknown {
   }));
 }
 
-function safeSegment(value: string, empty = 'fit'): string {
-  const replaced = value.replace(/[\\/:\*?"<>|\u0000-\u001f\u007f]/g, '_').trim().slice(0, 80).trim();
-  if (!replaced) return empty;
-  if (replaced === '.' || replaced === '..') return replaced.replace(/\./g, '_');
-  return replaced;
+const RESERVED = /^(con|prn|aux|nul|com[0-9]|lpt[0-9])(\.|$)/i;
+const utf8 = new TextEncoder();
+
+/** One path segment that Windows, macOS and Linux all accept: at most 80 characters and 120 UTF-8 bytes, no reserved
+ *  device name, no leading dot (hidden) and no trailing dot (dropped by Windows). */
+export function safeSegment(value: string, empty = 'fit'): string {
+  let result = '', bytes = 0, count = 0;
+  for (const character of value.replace(/[\\/:\*?"<>|\u0000-\u001f\u007f-\u009f]/g, '_').trim()) {
+    bytes += utf8.encode(character).length;
+    if (++count > 80 || bytes > 120) break;
+    result += character;
+  }
+  result = result.trim().replace(/^\.+|\.+$/g, (dots) => '_'.repeat(dots.length));
+  if (!result) return empty;
+  return RESERVED.test(result) ? `_${result}` : result;
 }
 
-function safeFolder(folder: string | undefined): string {
+export function safeFolder(folder: string | undefined): string {
   return (folder ?? '').split('/').map((part) => part.trim()).filter(Boolean).map((part) => safeSegment(part, '_')).join('/');
 }
 
 function safeId(id: string): string {
-  return encodeURIComponent(id);
+  return encodeURIComponent(id).replace(/\*/g, '%2A');
 }
 
 function json(value: unknown, key: string): string {
   return `${JSON.stringify(stable(value, key), null, 2)}\n`;
 }
 
-export function toFiles(library: Library): FormatFile[] {
-  const known = ['format', 'folders', 'fits', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'];
-  const index = {
+const SHARED = ['characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets'] as const;
+
+/** Text of `library.exfa.json`: everything that is not a fit or a group. */
+export function indexText(library: Library): string {
+  const known = ['format', 'folders', 'fits', 'groups', ...SHARED] as string[];
+  return json({
     format: 'exfa/library-index@1',
-    folders: [...new Set(library.folders.map((folder) => safeFolder(folder)).filter(Boolean))],
-    characters: library.characters,
-    damage_patterns: library.damage_patterns,
-    target_profiles: library.target_profiles,
-    scenarios: library.scenarios,
-    fleets: library.fleets,
-    groups: library.groups ?? {},
-    ...Object.fromEntries(Object.entries(library).filter(([key]) => !known.includes(key)).sort(([a], [b]) => a.localeCompare(b))),
-  };
-  const files: FormatFile[] = [{ path: INDEX_PATH, text: json(index, 'libraryIndex') }];
-  for (const document of Object.values(library.fits).sort((a, b) => {
-    const left = `${safeFolder(a.folder)}/${safeSegment(a.name)}.${safeId(a.id)}.exfa.json`;
-    const right = `${safeFolder(b.folder)}/${safeSegment(b.name)}.${safeId(b.id)}.exfa.json`;
-    return left.localeCompare(right);
-  })) {
-    const folder = safeFolder(document.folder);
-    const path = `${folder ? `${folder}/` : ''}${safeSegment(document.name)}.${safeId(document.id)}.exfa.json`;
-    const { folder: _folder, ...onDisk } = document;
-    files.push({ path, text: json(onDisk, 'fitDocument') });
+    folders: [...new Set((library.folders ?? []).map((folder) => safeFolder(folder)).filter(Boolean))],
+    ...Object.fromEntries(SHARED.map((key) => [key, library[key] ?? {}])),
+    ...Object.fromEntries(Object.entries(library).filter(([key]) => !known.includes(key)).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))),
+  }, 'libraryIndex');
+}
+
+/** Text of a fit file. The folder is the directory, so it is not repeated in the file. */
+export function fitText(document: FitDocument): string {
+  const { folder: _folder, ...onDisk } = document;
+  return json(onDisk, 'fitDocument');
+}
+
+export const groupText = (group: Group): string => json(group, 'group');
+
+/** Hands out paths that do not collide on file systems that ignore case. */
+export class PathTable {
+  private readonly used = new Set<string>();
+  private readonly spelling = new Map<string, string>();
+
+  /** Marks an existing file (and the spelling of its directories) as taken. */
+  reserve(path: string): void {
+    this.used.add(path.toLowerCase());
+    this.folder(path.includes('/') ? path.slice(0, path.lastIndexOf('/')) : '');
+  }
+
+  /** The folder with the spelling first seen for each level (`pvp` and `PvP` are one directory on Windows). */
+  folder(path: string): string {
+    let result = '';
+    for (const part of path.split('/').filter(Boolean)) {
+      const next = result ? `${result}/${part}` : part;
+      const key = next.toLowerCase();
+      if (!this.spelling.has(key)) this.spelling.set(key, next);
+      result = this.spelling.get(key)!;
+    }
+    return result;
+  }
+
+  private take(stem: string, extension: string): string {
+    for (let n = 1; ; n++) {
+      const path = `${stem}${n > 1 ? `~${n}` : ''}${extension}`;
+      if (this.used.has(path.toLowerCase())) continue;
+      this.used.add(path.toLowerCase());
+      return path;
+    }
+  }
+
+  fit(document: FitDocument): string {
+    const folder = this.folder(safeFolder(document.folder));
+    return this.take(`${folder ? `${folder}/` : ''}${safeSegment(document.name)}.${safeId(document.id)}`, '.exfa.json');
+  }
+
+  group(id: string): string {
+    return this.take(`${GROUP_DIR}/${safeId(id)}`, '.json');
+  }
+}
+
+/** A whole library as a new set of files (zip export, first export into an empty folder). To write into a folder that
+ *  already holds a library use `syncFolder`. */
+export function toFiles(library: Library): FormatFile[] {
+  const paths = new PathTable();
+  for (const folder of library.folders ?? []) paths.folder(safeFolder(folder));
+  const files: FormatFile[] = [{ path: INDEX_PATH, text: indexText(library) }];
+  const sortKey = (document: FitDocument) => `${safeFolder(document.folder)}/${safeSegment(document.name)}.${safeId(document.id)}.exfa.json`;
+  for (const document of Object.values(library.fits).sort((a, b) => sortKey(a).localeCompare(sortKey(b)))) {
+    files.push({ path: paths.fit(document), text: fitText(document) });
   }
   for (const group of Object.values(library.groups ?? {}).sort((a, b) => a.id.localeCompare(b.id))) {
-    files.push({ path: `${GROUP_DIR}/${safeId(group.id)}.json`, text: json(group, 'group') });
+    files.push({ path: paths.group(group.id), text: groupText(group) });
   }
   return files;
 }
 
-function cleanPath(path: string): string {
-  const normalized = path.replaceAll('\\', '/').replace(/^\.\/+/, '');
-  if (normalized.startsWith('/') || normalized.split('/').some((part) => part === '..')) {
+export function cleanPath(path: string): string {
+  const normalized = path.replaceAll('\\', '/').replace(/^(\.\/+)+/, '');
+  if (normalized.startsWith('/') || /^[a-z]:/i.test(normalized) || normalized.split('/').some((part) => part === '..')) {
     throw new FormatError('UNSAFE_PATH', `Unsafe format path: ${path}`);
   }
   return normalized;
 }
 
+/** Strict reader: throws on the first file that cannot be read. `readFolder` reports such files instead. */
 export function fromFiles(files: FormatFile[]): Library {
-  const result: Library = {
-    format: 'exfa/library@1',
-    folders: [],
-    fits: {},
-    characters: {},
-    damage_patterns: {},
-    target_profiles: {},
-    scenarios: {},
-    fleets: {},
-    groups: {},
-  };
-  const cleaned = files.map((file) => ({ ...file, path: cleanPath(file.path) }));
-  const indexFile = cleaned.find((file) => file.path === INDEX_PATH);
-  if (indexFile) {
-    const index = JSON.parse(indexFile.text) as Record<string, unknown>;
-    if (index.format !== 'exfa/library-index@1') throw new FormatError('INVALID_LIBRARY_INDEX', 'Invalid library index format');
-    result.folders = [...new Set((Array.isArray(index.folders) ? index.folders : []).filter((x): x is string => typeof x === 'string')
-      .map((folder) => folder.split('/').map((part) => part.trim()).filter(Boolean).join('/')).filter(Boolean))];
-    result.characters = (index.characters && typeof index.characters === 'object' ? index.characters : {}) as Library['characters'];
-    result.damage_patterns = (index.damage_patterns && typeof index.damage_patterns === 'object' ? index.damage_patterns : {}) as Library['damage_patterns'];
-    result.target_profiles = (index.target_profiles && typeof index.target_profiles === 'object' ? index.target_profiles : {}) as Library['target_profiles'];
-    result.scenarios = (index.scenarios && typeof index.scenarios === 'object' ? index.scenarios : {}) as Library['scenarios'];
-    result.fleets = (index.fleets && typeof index.fleets === 'object' ? index.fleets : {}) as Library['fleets'];
-    result.groups = (index.groups && typeof index.groups === 'object' ? index.groups : {}) as Library['groups'];
-    for (const [key, value] of Object.entries(index)) {
-      if (!['format', 'folders', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'].includes(key)) result[key] = value;
-    }
-  }
-  for (const file of cleaned) {
-    if (file.path === INDEX_PATH) continue;
-    if (file.path.startsWith(`${GROUP_DIR}/`) && file.path.endsWith('.json') && !file.path.endsWith('.exfa.json')) {
-      const raw = JSON.parse(file.text) as Record<string, unknown>;
-      if (raw?.format !== 'exfa/group@1') continue;
-      if (typeof raw.id !== 'string' || !raw.id) throw new FormatError('MISSING_GROUP_ID', `Group document in ${file.path} has no id`);
-      result.groups[raw.id] = {
-        ...raw,
-        name: typeof raw.name === 'string' ? raw.name : raw.id,
-        actors: Array.isArray(raw.actors) ? raw.actors : [],
-        relations: Array.isArray(raw.relations) ? raw.relations : [],
-      } as Library['groups'][string];
-      continue;
-    }
-    if (!file.path.endsWith('.exfa.json')) continue;
-    const raw = JSON.parse(file.text);
-    const document = migrateFitDocument(raw) as FitDocument;
-    if (!document.id) throw new FormatError('MISSING_FIT_ID', `Fit document in ${file.path} has no id`);
-    const parent = file.path.includes('/') ? file.path.slice(0, file.path.lastIndexOf('/')) : '';
-    if (parent) document.folder = parent.split('/').map((part) => part.trim()).filter(Boolean).join('/');
-    else delete document.folder;
-    result.fits[document.id] = document;
-  }
-  return result;
+  const folder = readFolder(files);
+  const problem = folder.problems.find((item) => item.code !== 'DUPLICATE_ID');
+  if (problem) throw new FormatError(problem.code, problem.message);
+  return folder.library;
 }
