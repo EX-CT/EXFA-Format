@@ -467,14 +467,26 @@ pub struct Fleet {
 #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 #[serde(rename_all = "snake_case")]
 pub enum GroupRelationKind {
+    /// Items act on the target.
     Project,
+    /// Fleet boosts.
     Command,
+    /// Weapons fire at the target.
+    Attack,
 }
 
 impl Default for GroupRelationKind {
     fn default() -> Self {
         Self::Project
     }
+}
+
+#[derive(Clone, Copy, Debug, Default, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum GroupSide {
+    #[default]
+    Friendly,
+    Hostile,
 }
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
@@ -485,8 +497,21 @@ pub struct GroupActor {
     pub label: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub role: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side: Option<GroupSide>,
+    /// Identical ships, default 1. Kept as a number so an invalid count is reported, not a parse error.
+    #[serde(default, skip_serializing_if = "Option::is_none", serialize_with = "whole_number")]
+    pub count: Option<f64>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
+}
+
+/// Writes 5.0 as `5`, the way it was read.
+fn whole_number<S: Serializer>(value: &Option<f64>, serializer: S) -> Result<S::Ok, S::Error> {
+    match value {
+        Some(count) if count.fract() == 0.0 && count.abs() < 1e15 => serializer.serialize_i64(*count as i64),
+        other => other.serialize(serializer),
+    }
 }
 
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
@@ -501,12 +526,23 @@ pub struct GroupRelation {
     /// Ids of modules/drones/fighters inside the source fit document.
     #[serde(default)]
     pub source_item_ids: Vec<String>,
+    /// Source ships per target ship; default: every ship of the source actor.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub amount: Option<f64>,
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub distance_m: Presence<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
+    /// `project`: the items hit every target at once (burst projectors, smartbombs).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub area: Option<bool>,
+    /// `attack` only: engine damage-scenario inputs.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub params: Option<serde_json::Map<String, Value>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub settings: Option<serde_json::Map<String, Value>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub resist_mode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
     #[serde(flatten)]

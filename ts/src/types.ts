@@ -85,14 +85,24 @@ export interface Fleet extends JsonObject {
   id: string; name: string; folder?: string; notes?: string;
   members: { fit_id: string; role: 'command' | 'member'; [key: string]: unknown }[];
 }
-export type GroupRelationKind = 'project' | 'command';
-export interface GroupActor extends JsonObject { id: string; fit_id: string; label?: string; role?: string }
+/** `project`: items act on the target; `command`: fleet boosts; `attack`: weapons fire at the target. */
+export type GroupRelationKind = 'project' | 'command' | 'attack';
+export type GroupSide = 'friendly' | 'hostile';
+export interface GroupActor extends JsonObject {
+  id: string; fit_id: string; label?: string; role?: string;
+  side?: GroupSide;           // default 'friendly'
+  count?: number;             // identical ships, default 1
+}
 export interface GroupRelation extends JsonObject {
   id: string; kind: GroupRelationKind;
   source: string;             // actor id
   targets: string[];          // actor ids
   source_item_ids?: string[]; // ids of modules/drones/fighters inside the source fit document
-  amount?: number; distance_m?: number | null; enabled?: boolean; notes?: string;
+  amount?: number;            // source ships per target ship; default: every ship of the source actor
+  distance_m?: number | null; enabled?: boolean; notes?: string;
+  area?: boolean;             // project: the items hit every target at once (burst projectors, smartbombs)
+  // attack only: engine damage-scenario inputs
+  params?: JsonObject; settings?: JsonObject; resist_mode?: string;
 }
 export interface Group extends JsonObject {
   format: 'exfa/group@1'; id: string; name: string;

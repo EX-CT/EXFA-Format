@@ -1,5 +1,5 @@
 use exfa_format::{
-    compile_group, from_files, merge_package, migrate, package_fit, package_group,
+    compile_group, summarize_group, from_files, merge_package, migrate, package_fit, package_group,
     read_directory, resolve, resolve_with_options, to_files, write_directory,
     Group, Library, MergePolicy, Package, ResolveOptions,
 };
@@ -260,4 +260,27 @@ fn package_fit_collects_the_transitive_closure_and_merges() {
     })).expect("package should deserialize");
     let issues = merge_package(&mut target, &empty, MergePolicy::default());
     assert!(issues.iter().any(|issue| issue.contains("ghost")), "issues: {issues:?}");
+}
+
+#[test]
+fn groups_compile_and_summarize_like_the_shared_fixtures() {
+    let fixture = fixture("fixtures/groups.json");
+    let mut document = fixture["library"].clone();
+    document["format"] = json!("exfa/library@1");
+    let library: Library = serde_json::from_value(document).expect("fixture library should deserialize");
+    for case in fixture["cases"].as_array().expect("cases") {
+        println!("case: {}", case["name"]);
+        let group: Group = serde_json::from_value(case["group"].clone()).expect("group should deserialize");
+        assert_json_equivalent(&serde_json::to_value(&group).unwrap()["actors"], &case["group"]["actors"]);
+        let compiled = compile_group(&library, &group, &ResolveOptions::default()).expect("group should compile");
+        let expected = &case["expected"];
+        assert_eq!(json!(compiled.issues), expected["issues"]);
+        assert_json_equivalent(&json!(compiled.diagnostics), &expected["diagnostics"]);
+        assert_json_equivalent(&json!(compiled.actors), &expected["actors"]);
+        assert_json_equivalent(&json!(compiled.attacks), &expected["attacks"]);
+        assert_json_equivalent(&compiled.request, &expected["request"]);
+        if let Some(response) = case.get("response") {
+            assert_json_equivalent(&json!(summarize_group(&compiled.actors, &compiled.attacks, response)), &case["summary"]);
+        }
+    }
 }

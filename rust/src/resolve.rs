@@ -43,7 +43,7 @@ fn scenario_profile_value(profile: &crate::types::TargetProfile) -> Value {
     })
 }
 
-fn scenario_target(library: &Library, scenario: &Scenario, depth: usize) -> Result<Value, FormatError> {
+fn scenario_target(library: &Library, scenario: &Scenario) -> Result<Value, FormatError> {
     let target = &scenario.target;
     if let Some(profile_id) = target.get("profile_id").and_then(Value::as_str) {
         let profile = library.target_profiles.get(profile_id).ok_or_else(|| {
@@ -55,7 +55,10 @@ fn scenario_target(library: &Library, scenario: &Scenario, depth: usize) -> Resu
         let document = library.fits.get(fit_id).ok_or_else(|| {
             FormatError::new("FIT_NOT_FOUND", format!("Scenario target fit not found: {fit_id}"))
         })?;
-        let fit = resolve_fit(document, library, depth + 1)?;
+        // a scenario target keeps what is projected on it and its boosters: a webbed target is a different target
+        let mut document = document.clone();
+        document.refs.scenario_ids.clear();
+        let fit = resolve_fit(&document, library, 0, true)?;
         let resist_mode = target.get("resist_mode").filter(|value| !value.is_null()).cloned().unwrap_or(json!("auto"));
         return Ok(json!({ "fit": fit, "resist_mode": resist_mode }));
     }
@@ -68,7 +71,7 @@ fn scenario_target(library: &Library, scenario: &Scenario, depth: usize) -> Resu
 pub fn scenario_request(library: &Library, scenario: &Scenario) -> Result<Value, FormatError> {
     let mut request = Map::new();
     request.insert("id".to_owned(), json!(scenario.id));
-    request.insert("target".to_owned(), scenario_target(library, scenario, 0)?);
+    request.insert("target".to_owned(), scenario_target(library, scenario)?);
     let params = scenario.params.as_object().map(|values| {
         values.iter().filter(|(_, value)| !value.is_null()).map(|(key, value)| (key.clone(), value.clone())).collect::<Map<_, _>>()
     }).unwrap_or_default();
@@ -121,7 +124,8 @@ pub(crate) fn apply_branch(document: &FitDocument, branch_id: &str) -> Result<Fi
     Ok(result)
 }
 
-fn resolve_fit(document: &FitDocument, library: &Library, depth: usize) -> Result<Value, FormatError> {
+/// `links`: follow the document's booster / projected-fit links and its library fleets (top level only).
+pub(crate) fn resolve_fit(document: &FitDocument, library: &Library, depth: usize, links: bool) -> Result<Value, FormatError> {
     let fit = &document.fit;
     let character_id = if document.refs.character_id.is_empty() { "all5" } else { &document.refs.character_id };
     let character = library.characters.get(character_id).or_else(|| library.characters.get("all5"));
@@ -184,7 +188,7 @@ fn resolve_fit(document: &FitDocument, library: &Library, depth: usize) -> Resul
 
     let mut booster_ids = Vec::new();
     let mut seen = BTreeSet::new();
-    if depth == 0 {
+    if depth == 0 && links {
         {
             for id in &document.links.booster_fit_ids {
                 if id != &document.id && library.fits.contains_key(id) && seen.insert(id.to_owned()) {
@@ -204,7 +208,7 @@ fn resolve_fit(document: &FitDocument, library: &Library, depth: usize) -> Resul
         }
     }
     let booster_fits = booster_ids.iter().filter_map(|id| library.fits.get(id))
-        .map(|nested| resolve_fit(nested, library, depth + 1)).collect::<Result<Vec<_>, _>>()?;
+        .map(|nested| resolve_fit(nested, library, depth + 1, links)).collect::<Result<Vec<_>, _>>()?;
 
     let mut projected = Vec::new();
     if depth == 0 {
@@ -227,12 +231,12 @@ fn resolve_fit(document: &FitDocument, library: &Library, depth: usize) -> Resul
             };
             if let Some(value) = result { projected.push(value); }
         }
-        for link in &document.links.projected_fits {
+        for link in document.links.projected_fits.iter().filter(|_| links) {
                 let id = &link.fit_id;
                 let Some(nested) = library.fits.get(id) else { continue };
                 projected.push(json!({
                     "kind": "fit",
-                    "fit": resolve_fit(nested, library, depth + 1)?,
+                    "fit": resolve_fit(nested, library, depth + 1, links)?,
                     "amount": link.amount,
                     "distance_m": link.distance_m,
                 }));
@@ -291,9 +295,9 @@ pub fn resolve_with_options(library: &Library, fit_id: &str, options: ResolveOpt
         Some(branch) => apply_branch(original, &branch)?,
         None => original.clone(),
     };
-    resolve_fit(&document, library, 0)
+    resolve_fit(&document, library, 0, true)
 }
 
 pub fn resolve_fit_document(document: &FitDocument, library: &Library, depth: usize) -> Result<Value, FormatError> {
-    resolve_fit(document, library, depth)
+    resolve_fit(document, library, depth, true)
 }

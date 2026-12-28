@@ -29,14 +29,18 @@ impl Display for FormatError {
 impl std::error::Error for FormatError {}
 
 pub use files::{from_files, read_directory, to_files, write_directory, FormatFile};
-pub use group::{compile_group, new_group, CompiledGroup};
+pub use group::{
+    compile_group, lower_group, new_group, summarize_group, CompiledGroup, CompiledGroupActor, CompiledGroupAttack,
+    GroupActorRequest, GroupDiagnostic, GroupDiagnosticSeverity, GroupEngagement, GroupEngagementAttacker,
+    GroupSideSummary, GroupSummary,
+};
 pub use migrate::{migrate, migrate_fit_document};
 pub use package::{merge_package, package_fit, package_group, ConflictPolicy, MergePolicy};
 pub use resolve::{resolve, resolve_fit_document, resolve_with_options, scenario_request, ResolveOptions};
 pub use types::{
     Alternative, AlternativeOption, Branch, Character, DamagePattern, Environment, Fit,
     FitCargo, FitDocument, FitDrone, FitFighter, FitLinks, FitModule, FitOptions, FitRefs,
-    Fleet, FleetBuff, FleetMember, Group, GroupActor, GroupRelation, GroupRelationKind,
+    Fleet, FleetBuff, FleetMember, Group, GroupActor, GroupRelation, GroupRelationKind, GroupSide,
     HistoryEntry, Library, ModState, Mutation, Override, Package, PackageRoot, PackageRootKind,
     Presence, ProjectedFitLink, ProjectedItem, Scenario, Security, Ship, Slot, SdeRef,
     TargetProfile, Workspace,

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0 — fleets, opponents and correct group results
+
+- Group actors take `side` (`friendly` / `hostile`) and `count` (N identical ships in one batch entry).
+- New relation kind `attack`: the target, with everything projected on it and its boosters, becomes a damage scenario of the attacker. `params`, `settings` and `resist_mode` are the engine's scenario inputs; `apply_projected` defaults to `false` because webs and painters are `project` relations.
+- `summarizeGroup` / `summarize_group` add up an engine BatchResponse: totals per side, and incoming damage, sustained repair and an estimated time to kill per attacked ship. `lowerGroup` / `lower_group` do the same lowering as `compileGroup` for hosts that already hold FitRequests.
+- `compileGroup` also returns `actors`, `attacks` and structured `diagnostics`; `issues` stays (error and warning messages).
+- Fixed: the result depended on the order of `command` and `project` relations. Commands now always apply first.
+- Fixed: mutual projections nested without limit (12 ships projecting on each other: 45 MB request, now 0.15 MB).
+- Fixed: a fit used as a scenario target lost what is projected on it and its boosters.
+- Now reported: items or attackers assigned to more targets than there are ships (`area: true` marks items that hit every target), fields without effect on a relation, commands across sides, self targets, bad counts and amounts.
+- **Behaviour change:** inside a group only the group's relations connect ships. A fit document's own booster / projected-fit links and its library fleets are no longer pulled in (reported as `LINKS_IGNORED`). A relation without `amount` uses every ship of its source.
+- `fixtures/groups.json` holds the group cases both implementations are tested against (`ts/scripts/gen-group-fixtures.mjs`).
+
 ## 1.2.0 — remove the compute envelope
 
 - Remove the `exfa/compute@1` / `exfa/compute-result@1` envelope: the `computeRequest` / `compute_request` helpers, the `Compute*` TypeScript types and `schema/compute.schema.json`. The engine no longer has a `compute` entry; use `resolve` (a fully resolved FitRequest) with the engine's `calc`, or `batch`.

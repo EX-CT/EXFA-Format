@@ -71,7 +71,7 @@ fixtures/                       shared TypeScript and Rust vectors
 
 ## Resolve a fit for the Engine
 
-`resolve(library, fitId, { branch })` produces the Engine contract 1.5 request for that fit. It follows character/profile/scenario references, resolves depth-one booster and projected fits, and applies a named branch without changing the library. Missing characters fall back to `all5`; dangling optional profile, scenario, booster, or projected-fit references are omitted. An unknown root fit, selected branch, or explicit scenario target is reported as a `FormatError`. Nested fits do not recursively include their own projected fits or scenarios.
+`resolve(library, fitId, { branch })` produces the Engine contract 1.5 request for that fit. It follows character/profile/scenario references, resolves depth-one booster and projected fits, and applies a named branch without changing the library. Missing characters fall back to `all5`; dangling optional profile, scenario, booster, or projected-fit references are omitted. An unknown root fit, selected branch, or explicit scenario target is reported as a `FormatError`. Nested fits do not recursively include their own projected fits or scenarios; a scenario's target fit keeps its boosters and what is projected on it.
 
 ```ts
 import { fromFiles, resolve } from '@exfa/format';
@@ -84,6 +84,26 @@ const request = resolve(library, 'fit-rifter', { branch: 'budget' });
 Scenario requests use the Engine's `scenarios[]` contract, including the attacker-speed and angle parameters. `scenarioRequest(library, scenario)` is also available for ad-hoc scenarios that are not saved in the library.
 
 The package also exports `applyBranch`, `captureBranch`, `addAlternative`, `removeAlternative`, and `branchDiverged`; `recordHistory` and `restoreHistory`; `migrate` and `migrateFitDocument`; and the `toFiles`/`fromFiles` layout helpers. The Rust crate exposes typed serde models, `resolve`/`resolve_with_options`, `migrate`, and `read_directory`/`write_directory`.
+
+## Groups
+
+`exfa/group@1` describes a fleet and its opponents. `actors` are fits from the library with an optional `side` (`friendly`, the default, or `hostile`) and `count` (identical ships). `relations` connect them, always from `source` to `targets`:
+
+| kind | meaning | fields |
+|---|---|---|
+| `command` | the source's bursts boost the targets | none |
+| `project` | remote modules, drones and fighters of the source act on the targets | `source_item_ids` (default: all), `amount`, `distance_m`, `area` |
+| `attack` | the source's weapons fire at the targets | `amount`, `distance_m`, `params`, `settings`, `resist_mode` |
+
+`compileGroup(library, group)` lowers this into one Engine BatchRequest with one entry per actor; `summarizeGroup(compiled, response)` adds up the results per side and per attacked ship. Rules worth knowing:
+
+- Order does not matter: commands apply first, then projections, then attacks. An attack sees the target with its boosters and everything projected on it.
+- `amount` is the number of source ships acting on **one** ship of each target actor (default: the whole stack). The entry of a target stack describes that ship. A stack may project on itself; the ship does not act on itself.
+- An item can only act on one ship at a time, so assigning it to more targets than there are source ships is reported. Set `area: true` for burst projectors and smartbombs.
+- Effects do not chain: what is projected on a logistics ship does not change what it projects on others. This is an Engine rule and is noted as `SOURCE_EFFECTS_NOT_CHAINED`.
+- Inside a group a fit's own booster / projected-fit links and library fleets are not used (`LINKS_IGNORED`).
+- `time_to_kill_s` is an estimate: raw hit points divided by damage after one resist layer minus sustained repair.
+- Problems never throw. `diagnostics` has code, severity and message; `issues` lists the error and warning messages.
 
 ## Use from the App, Engine, and desktop
 
