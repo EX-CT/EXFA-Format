@@ -1,6 +1,7 @@
 export * from './types.js';
 export * from './branches.js';
-export * from './files.js';
+export { fromFiles, toFiles, type FormatFile } from './files.js';
+export * from './folder.js';
 export * from './group.js';
 export * from './history.js';
 export * from './migrate.js';

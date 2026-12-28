@@ -1,4 +1,5 @@
 pub mod files;
+pub mod folder;
 pub mod group;
 pub mod migrate;
 pub mod package;
@@ -29,6 +30,10 @@ impl Display for FormatError {
 impl std::error::Error for FormatError {}
 
 pub use files::{from_files, read_directory, to_files, write_directory, FormatFile};
+pub use folder::{
+    merge_libraries, open_directory, plan_folder, read_folder, same_text, sync_directory, FolderChange, FolderProblem,
+    LibraryConflict, LibraryFolder, Prefer, Side, SyncReport,
+};
 pub use group::{
     compile_group, lower_group, new_group, summarize_group, CompiledGroup, CompiledGroupActor, CompiledGroupAttack,
     GroupActorRequest, GroupDiagnostic, GroupDiagnosticSeverity, GroupEngagement, GroupEngagementAttacker,
