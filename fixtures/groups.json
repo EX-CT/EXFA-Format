@@ -1,0 +1,5453 @@
+{
+ "library": {
+  "characters": {
+   "all5": {
+    "id": "all5",
+    "name": "All 5",
+    "default_level": 5,
+    "levels": {}
+   }
+  },
+  "fits": {
+   "dps": {
+    "format": "exfa/fit@1",
+    "id": "dps",
+    "name": "Doc dps",
+    "fit": {
+     "ship": {
+      "type_id": 587,
+      "mode_type_id": null
+     },
+     "modules": [
+      {
+       "id": "gun-1",
+       "type_id": 2889,
+       "slot": "high",
+       "state": "active",
+       "charge_type_id": 185
+      }
+     ],
+     "drones": [],
+     "fighters": [],
+     "implants": [],
+     "boosters": [],
+     "cargo": [],
+     "projected": [],
+     "fleet_buffs": [],
+     "environment": {
+      "effect_type_ids": [],
+      "system_security": null
+     },
+     "options": {
+      "factor_reload": false,
+      "spool": 1,
+      "rah": "adapt"
+     }
+    },
+    "refs": {
+     "character_id": "all5",
+     "damage_pattern_id": "uniform",
+     "target_profile_id": "none",
+     "scenario_ids": []
+    },
+    "links": {
+     "booster_fit_ids": [],
+     "projected_fits": []
+    },
+    "alternatives": [],
+    "branches": [],
+    "history": []
+   },
+   "logi": {
+    "format": "exfa/fit@1",
+    "id": "logi",
+    "name": "Doc logi",
+    "fit": {
+     "ship": {
+      "type_id": 634,
+      "mode_type_id": null
+     },
+     "modules": [
+      {
+       "id": "rep-1",
+       "type_id": 26913,
+       "slot": "high",
+       "state": "active",
+       "charge_type_id": null
+      },
+      {
+       "id": "rep-2",
+       "type_id": 26913,
+       "slot": "high",
+       "state": "active",
+       "charge_type_id": null
+      }
+     ],
+     "drones": [
+      {
+       "id": "drone-1",
+       "type_id": 2488,
+       "quantity": 2,
+       "active": 2
+      }
+     ],
+     "fighters": [],
+     "implants": [],
+     "boosters": [],
+     "cargo": [],
+     "projected": [],
+     "fleet_buffs": [],
+     "environment": {
+      "effect_type_ids": [],
+      "system_security": null
+     },
+     "options": {
+      "factor_reload": false,
+      "spool": 1,
+      "rah": "adapt"
+     }
+    },
+    "refs": {
+     "character_id": "all5",
+     "damage_pattern_id": "uniform",
+     "target_profile_id": "none",
+     "scenario_ids": []
+    },
+    "links": {
+     "booster_fit_ids": [],
+     "projected_fits": []
+    },
+    "alternatives": [],
+    "branches": [],
+    "history": []
+   },
+   "boost": {
+    "format": "exfa/fit@1",
+    "id": "boost",
+    "name": "Doc boost",
+    "fit": {
+     "ship": {
+      "type_id": 16231,
+      "mode_type_id": null
+     },
+     "modules": [
+      {
+       "id": "burst-1",
+       "type_id": 43552,
+       "slot": "high",
+       "state": "active",
+       "charge_type_id": 42833
+      }
+     ],
+     "drones": [],
+     "fighters": [],
+     "implants": [],
+     "boosters": [],
+     "cargo": [],
+     "projected": [],
+     "fleet_buffs": [],
+     "environment": {
+      "effect_type_ids": [],
+      "system_security": null
+     },
+     "options": {
+      "factor_reload": false,
+      "spool": 1,
+      "rah": "adapt"
+     }
+    },
+    "refs": {
+     "character_id": "all5",
+     "damage_pattern_id": "uniform",
+     "target_profile_id": "none",
+     "scenario_ids": []
+    },
+    "links": {
+     "booster_fit_ids": [],
+     "projected_fits": []
+    },
+    "alternatives": [],
+    "branches": [],
+    "history": []
+   },
+   "tackle": {
+    "format": "exfa/fit@1",
+    "id": "tackle",
+    "name": "Doc tackle",
+    "fit": {
+     "ship": {
+      "type_id": 587,
+      "mode_type_id": null
+     },
+     "modules": [
+      {
+       "id": "web-1",
+       "type_id": 527,
+       "slot": "mid",
+       "state": "active",
+       "charge_type_id": null
+      }
+     ],
+     "drones": [],
+     "fighters": [],
+     "implants": [],
+     "boosters": [],
+     "cargo": [],
+     "projected": [],
+     "fleet_buffs": [],
+     "environment": {
+      "effect_type_ids": [],
+      "system_security": null
+     },
+     "options": {
+      "factor_reload": false,
+      "spool": 1,
+      "rah": "adapt"
+     }
+    },
+    "refs": {
+     "character_id": "all5",
+     "damage_pattern_id": "uniform",
+     "target_profile_id": "none",
+     "scenario_ids": []
+    },
+    "links": {
+     "booster_fit_ids": [],
+     "projected_fits": []
+    },
+    "alternatives": [],
+    "branches": [],
+    "history": []
+   },
+   "linked": {
+    "format": "exfa/fit@1",
+    "id": "linked",
+    "name": "Doc linked",
+    "fit": {
+     "ship": {
+      "type_id": 587,
+      "mode_type_id": null
+     },
+     "modules": [],
+     "drones": [],
+     "fighters": [],
+     "implants": [],
+     "boosters": [],
+     "cargo": [],
+     "projected": [],
+     "fleet_buffs": [],
+     "environment": {
+      "effect_type_ids": [],
+      "system_security": null
+     },
+     "options": {
+      "factor_reload": false,
+      "spool": 1,
+      "rah": "adapt"
+     }
+    },
+    "refs": {
+     "character_id": "all5",
+     "damage_pattern_id": "uniform",
+     "target_profile_id": "none",
+     "scenario_ids": []
+    },
+    "links": {
+     "booster_fit_ids": [
+      "boost"
+     ],
+     "projected_fits": [
+      {
+       "fit_id": "logi",
+       "amount": 1,
+       "distance_m": null
+      }
+     ]
+    },
+    "alternatives": [],
+    "branches": [],
+    "history": []
+   }
+  }
+ },
+ "cases": [
+  {
+   "name": "project before command gives the same request as command before project",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "g",
+    "name": "G",
+    "actors": [
+     {
+      "id": "d",
+      "fit_id": "dps"
+     },
+     {
+      "id": "l",
+      "fit_id": "logi"
+     },
+     {
+      "id": "c",
+      "fit_id": "boost"
+     }
+    ],
+    "relations": [
+     {
+      "id": "p",
+      "kind": "project",
+      "source": "l",
+      "targets": [
+       "d"
+      ],
+      "source_item_ids": [
+       "rep-1",
+       "drone-1"
+      ],
+      "distance_m": 8000
+     },
+     {
+      "id": "c1",
+      "kind": "command",
+      "source": "c",
+      "targets": [
+       "l",
+       "d"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "d",
+       "label": "Doc dps",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": [
+          {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 16231,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "burst-1",
+             "type_id": 43552,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 42833,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          }
+         ]
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": [
+             {
+              "schema_version": 1,
+              "ship": {
+               "type_id": 16231,
+               "mode_type_id": null
+              },
+              "character": {
+               "skills": {
+                "default_level": 5,
+                "levels": {}
+               },
+               "security_status": null,
+               "alpha_clone": false
+              },
+              "modules": [
+               {
+                "id": "burst-1",
+                "type_id": 43552,
+                "slot": "high",
+                "state": "active",
+                "charge_type_id": 42833,
+                "mutation": null,
+                "spool": null
+               }
+              ],
+              "drones": [],
+              "fighters": [],
+              "implants": [],
+              "boosters": [],
+              "cargo": [],
+              "fleet": {
+               "buffs": [],
+               "booster_fits": []
+              },
+              "projected": [],
+              "environment": {
+               "effect_type_ids": [],
+               "system_security": null
+              },
+              "damage_pattern": null,
+              "target_profile": null,
+              "overrides": [],
+              "options": {
+               "factor_reload": false,
+               "default_spool": {
+                "type": "spool_scale",
+                "amount": 1
+               },
+               "rah": "adapt",
+               "include_attributes": "none",
+               "sources": false,
+               "validate": true,
+               "cap_sim": {
+                "reload": false,
+                "stagger": false,
+                "max_time_s": null
+               }
+              }
+             }
+            ]
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": 8000,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [
+            "drone-1"
+           ],
+           "fighter_ids": []
+          }
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "l",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": [
+          {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 16231,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "burst-1",
+             "type_id": 43552,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 42833,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          }
+         ]
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "c",
+       "label": "Doc boost",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 16231,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "burst-1",
+          "type_id": 43552,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 42833,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "d",
+      "label": "Doc dps",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "l",
+      "label": "Doc logi",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "c",
+      "label": "Doc boost",
+      "side": "friendly",
+      "count": 1
+     }
+    ],
+    "attacks": [],
+    "diagnostics": [],
+    "issues": []
+   }
+  },
+  {
+   "name": "fleet against an enemy, attack listed first",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "g",
+    "name": "G",
+    "actors": [
+     {
+      "id": "d",
+      "fit_id": "dps",
+      "count": 5,
+      "label": "DPS"
+     },
+     {
+      "id": "l",
+      "fit_id": "logi",
+      "count": 2
+     },
+     {
+      "id": "c",
+      "fit_id": "boost"
+     },
+     {
+      "id": "t",
+      "fit_id": "tackle"
+     },
+     {
+      "id": "boss",
+      "fit_id": "boost",
+      "side": "hostile"
+     },
+     {
+      "id": "el",
+      "fit_id": "logi",
+      "side": "hostile"
+     }
+    ],
+    "relations": [
+     {
+      "id": "a",
+      "kind": "attack",
+      "source": "d",
+      "targets": [
+       "boss"
+      ],
+      "distance_m": 1500,
+      "params": {
+       "tgt_speed_pct": 100
+      }
+     },
+     {
+      "id": "w",
+      "kind": "project",
+      "source": "t",
+      "targets": [
+       "boss"
+      ],
+      "source_item_ids": [
+       "web-1"
+      ],
+      "distance_m": 9000
+     },
+     {
+      "id": "er",
+      "kind": "project",
+      "source": "el",
+      "targets": [
+       "boss"
+      ]
+     },
+     {
+      "id": "c1",
+      "kind": "command",
+      "source": "c",
+      "targets": [
+       "d",
+       "l"
+      ]
+     },
+     {
+      "id": "r",
+      "kind": "project",
+      "source": "l",
+      "targets": [
+       "d"
+      ],
+      "amount": 1
+     }
+    ]
+   },
+   "response": {
+    "results": [
+     {
+      "id": "d",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 100
+         },
+         "volley": {
+          "total": 200
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 5000
+        },
+        "hp": {
+         "total": 3000
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 0,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 400,
+        "align_time_s": 3.5
+       },
+       "scenario_results": [
+        {
+         "id": "attack:a:boss",
+         "dps": 80,
+         "volley": 160
+        }
+       ]
+      }
+     },
+     {
+      "id": "l",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 0
+         },
+         "volley": {
+          "total": 0
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 20000
+        },
+        "hp": {
+         "total": 9000
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 10,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 250,
+        "align_time_s": 8
+       }
+      }
+     },
+     {
+      "id": "c",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 50
+         },
+         "volley": {
+          "total": 300
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 60000
+        },
+        "hp": {
+         "total": 30000
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 40,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 180,
+        "align_time_s": 9
+       }
+      }
+     },
+     {
+      "id": "t",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 10
+         },
+         "volley": {
+          "total": 20
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 4000
+        },
+        "hp": {
+         "total": 2500
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 0,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 900,
+        "align_time_s": 2.5
+       }
+      }
+     },
+     {
+      "id": "boss",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 70
+         },
+         "volley": {
+          "total": 90
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 50000
+        },
+        "hp": {
+         "total": 20000
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 150,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 150,
+        "align_time_s": 10
+       }
+      }
+     },
+     {
+      "id": "el",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 0
+         },
+         "volley": {
+          "total": 0
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 1000
+        },
+        "hp": {
+         "total": 900
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 0,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 250,
+        "align_time_s": 8
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "d",
+       "label": "DPS",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": [
+          {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 16231,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "burst-1",
+             "type_id": 43552,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 42833,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          }
+         ]
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": [
+             {
+              "schema_version": 1,
+              "ship": {
+               "type_id": 16231,
+               "mode_type_id": null
+              },
+              "character": {
+               "skills": {
+                "default_level": 5,
+                "levels": {}
+               },
+               "security_status": null,
+               "alpha_clone": false
+              },
+              "modules": [
+               {
+                "id": "burst-1",
+                "type_id": 43552,
+                "slot": "high",
+                "state": "active",
+                "charge_type_id": 42833,
+                "mutation": null,
+                "spool": null
+               }
+              ],
+              "drones": [],
+              "fighters": [],
+              "implants": [],
+              "boosters": [],
+              "cargo": [],
+              "fleet": {
+               "buffs": [],
+               "booster_fits": []
+              },
+              "projected": [],
+              "environment": {
+               "effect_type_ids": [],
+               "system_security": null
+              },
+              "damage_pattern": null,
+              "target_profile": null,
+              "overrides": [],
+              "options": {
+               "factor_reload": false,
+               "default_spool": {
+                "type": "spool_scale",
+                "amount": 1
+               },
+               "rah": "adapt",
+               "include_attributes": "none",
+               "sources": false,
+               "validate": true,
+               "cap_sim": {
+                "reload": false,
+                "stagger": false,
+                "max_time_s": null
+               }
+              }
+             }
+            ]
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        },
+        "scenarios": [
+         {
+          "id": "attack:a:boss",
+          "target": {
+           "fit": {
+            "schema_version": 1,
+            "ship": {
+             "type_id": 16231,
+             "mode_type_id": null
+            },
+            "character": {
+             "skills": {
+              "default_level": 5,
+              "levels": {}
+             },
+             "security_status": null,
+             "alpha_clone": false
+            },
+            "modules": [
+             {
+              "id": "burst-1",
+              "type_id": 43552,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 42833,
+              "mutation": null,
+              "spool": null
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "fleet": {
+             "buffs": [],
+             "booster_fits": []
+            },
+            "projected": [
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 587,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "web-1",
+                 "type_id": 527,
+                 "slot": "mid",
+                 "state": "active",
+                 "charge_type_id": null,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": []
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": 9000,
+              "select": {
+               "module_ids": [
+                "web-1"
+               ],
+               "drone_ids": [],
+               "fighter_ids": []
+              }
+             },
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 634,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "rep-1",
+                 "type_id": 26913,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": null,
+                 "mutation": null,
+                 "spool": null
+                },
+                {
+                 "id": "rep-2",
+                 "type_id": 26913,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": null,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [
+                {
+                 "id": "drone-1",
+                 "type_id": 2488,
+                 "quantity": 2,
+                 "active": 2
+                }
+               ],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": []
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": null
+             }
+            ],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "damage_pattern": null,
+            "target_profile": null,
+            "overrides": [],
+            "options": {
+             "factor_reload": false,
+             "default_spool": {
+              "type": "spool_scale",
+              "amount": 1
+             },
+             "rah": "adapt",
+             "include_attributes": "none",
+             "sources": false,
+             "validate": true,
+             "cap_sim": {
+              "reload": false,
+              "stagger": false,
+              "max_time_s": null
+             }
+            }
+           },
+           "resist_mode": "auto"
+          },
+          "params": {
+           "tgt_speed_pct": 100,
+           "distance_m": 1500
+          },
+          "settings": {
+           "apply_projected": false
+          }
+         }
+        ]
+       }
+      },
+      {
+       "id": "l",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": [
+          {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 16231,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "burst-1",
+             "type_id": 43552,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 42833,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          }
+         ]
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "c",
+       "label": "Doc boost",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 16231,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "burst-1",
+          "type_id": 43552,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 42833,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "t",
+       "label": "Doc tackle",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "web-1",
+          "type_id": 527,
+          "slot": "mid",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "boss",
+       "label": "Doc boost",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 16231,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "burst-1",
+          "type_id": 43552,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 42833,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 587,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "web-1",
+             "type_id": 527,
+             "slot": "mid",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": 9000,
+          "select": {
+           "module_ids": [
+            "web-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         },
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "el",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "d",
+      "label": "DPS",
+      "side": "friendly",
+      "count": 5
+     },
+     {
+      "id": "l",
+      "label": "Doc logi",
+      "side": "friendly",
+      "count": 2
+     },
+     {
+      "id": "c",
+      "label": "Doc boost",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "t",
+      "label": "Doc tackle",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "boss",
+      "label": "Doc boost",
+      "side": "hostile",
+      "count": 1
+     },
+     {
+      "id": "el",
+      "label": "Doc logi",
+      "side": "hostile",
+      "count": 1
+     }
+    ],
+    "attacks": [
+     {
+      "scenario_id": "attack:a:boss",
+      "relation_id": "a",
+      "source": "d",
+      "target": "boss",
+      "amount": 5
+     }
+    ],
+    "diagnostics": [],
+    "issues": []
+   },
+   "summary": {
+    "sides": [
+     {
+      "side": "friendly",
+      "ships": 9,
+      "dps": 560,
+      "volley": 1320,
+      "ehp": 129000,
+      "min_speed": 180,
+      "max_align_s": 9,
+      "complete": true
+     },
+     {
+      "side": "hostile",
+      "ships": 2,
+      "dps": 70,
+      "volley": 90,
+      "ehp": 51000,
+      "min_speed": 150,
+      "max_align_s": 10,
+      "complete": true
+     }
+    ],
+    "engagements": [
+     {
+      "target": "boss",
+      "attackers": [
+       {
+        "source": "d",
+        "relation_id": "a",
+        "amount": 5,
+        "dps": 80,
+        "volley": 160
+       }
+      ],
+      "dps": 400,
+      "volley": 800,
+      "repair": 150,
+      "hp": 20000,
+      "time_to_kill_s": 80,
+      "holds": false,
+      "complete": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "mutual projections stay flat; ships of one stack project on each other",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "g",
+    "name": "G",
+    "actors": [
+     {
+      "id": "a",
+      "fit_id": "logi",
+      "count": 3
+     },
+     {
+      "id": "b",
+      "fit_id": "logi",
+      "label": "B"
+     }
+    ],
+    "relations": [
+     {
+      "id": "1",
+      "kind": "project",
+      "source": "a",
+      "targets": [
+       "a",
+       "b"
+      ],
+      "source_item_ids": [
+       "rep-1"
+      ]
+     },
+     {
+      "id": "2",
+      "kind": "project",
+      "source": "b",
+      "targets": [
+       "a"
+      ],
+      "source_item_ids": [
+       "rep-1"
+      ]
+     },
+     {
+      "id": "3",
+      "kind": "project",
+      "source": "a",
+      "targets": [
+       "b"
+      ],
+      "area": true
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "a",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 2,
+          "distance_m": null,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         },
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "b",
+       "label": "B",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 3,
+          "distance_m": null,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         },
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 3,
+          "distance_m": null
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "a",
+      "label": "Doc logi",
+      "side": "friendly",
+      "count": 3
+     },
+     {
+      "id": "b",
+      "label": "B",
+      "side": "friendly",
+      "count": 1
+     }
+    ],
+    "attacks": [],
+    "diagnostics": [
+     {
+      "code": "ITEM_OVER_ASSIGNED",
+      "severity": "warning",
+      "message": "actor 'Doc logi': the same items are assigned to targets 5 times, but there are 3 ships",
+      "actor_id": "a",
+      "item_ids": [
+       "rep-1"
+      ]
+     },
+     {
+      "code": "SOURCE_EFFECTS_NOT_CHAINED",
+      "severity": "info",
+      "message": "actor 'Doc logi': effects projected on it do not change what it projects on others",
+      "actor_id": "a"
+     },
+     {
+      "code": "SOURCE_EFFECTS_NOT_CHAINED",
+      "severity": "info",
+      "message": "actor 'B': effects projected on it do not change what it projects on others",
+      "actor_id": "b"
+     }
+    ],
+    "issues": [
+     "actor 'Doc logi': the same items are assigned to targets 5 times, but there are 3 ships"
+    ]
+   }
+  },
+  {
+   "name": "over-assignment, ignored fields and wrong sides are reported",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "g",
+    "name": "G",
+    "actors": [
+     {
+      "id": "l",
+      "fit_id": "logi"
+     },
+     {
+      "id": "x",
+      "fit_id": "dps"
+     },
+     {
+      "id": "y",
+      "fit_id": "dps"
+     },
+     {
+      "id": "e",
+      "fit_id": "boost",
+      "side": "hostile"
+     },
+     {
+      "id": "n",
+      "fit_id": "linked"
+     }
+    ],
+    "relations": [
+     {
+      "id": "p",
+      "kind": "project",
+      "source": "l",
+      "targets": [
+       "x",
+       "y"
+      ],
+      "source_item_ids": [
+       "rep-1"
+      ]
+     },
+     {
+      "id": "c1",
+      "kind": "command",
+      "source": "e",
+      "targets": [
+       "x"
+      ],
+      "amount": 5,
+      "distance_m": 999000
+     },
+     {
+      "id": "a",
+      "kind": "attack",
+      "source": "x",
+      "targets": [
+       "y",
+       "e"
+      ],
+      "source_item_ids": [
+       "gun-1"
+      ]
+     },
+     {
+      "id": "p2",
+      "kind": "project",
+      "source": "x",
+      "targets": [
+       "e"
+      ]
+     },
+     {
+      "id": "a2",
+      "kind": "attack",
+      "source": "y",
+      "targets": [
+       "e"
+      ],
+      "settings": {
+       "apply_projected": true
+      }
+     },
+     {
+      "id": "p3",
+      "kind": "project",
+      "source": "y",
+      "targets": [
+       "e"
+      ]
+     }
+    ]
+   },
+   "response": {
+    "results": [
+     {
+      "id": "x",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 100
+         },
+         "volley": {
+          "total": 200
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 5000
+        },
+        "hp": {
+         "total": 3000
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 0,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 400,
+        "align_time_s": 3.5
+       },
+       "scenario_results": [
+        {
+         "id": "attack:a:y",
+         "dps": 20,
+         "volley": 160
+        },
+        {
+         "id": "attack:a:e",
+         "error": {
+          "code": "BAD_REQUEST",
+          "message": "x"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "id": "y",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 100
+         },
+         "volley": {
+          "total": 200
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 5000
+        },
+        "hp": {
+         "total": 3000
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 25,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 400,
+        "align_time_s": 3.5
+       },
+       "scenario_results": [
+        {
+         "id": "attack:a2:e",
+         "dps": 5,
+         "volley": 10
+        }
+       ]
+      }
+     },
+     {
+      "id": "l",
+      "error": {
+       "code": "UNKNOWN_TYPE",
+       "message": "x"
+      }
+     },
+     {
+      "id": "e",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 1
+         },
+         "volley": {
+          "total": 1
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 1
+        },
+        "hp": {
+         "total": 1
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 1,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 1,
+        "align_time_s": 1
+       }
+      }
+     },
+     {
+      "id": "n",
+      "stats": {
+       "offense": {
+        "total": {
+         "dps": {
+          "total": 1
+         },
+         "volley": {
+          "total": 1
+         }
+        }
+       },
+       "defense": {
+        "ehp": {
+         "total": 1
+        },
+        "hp": {
+         "total": 1
+        },
+        "tank": {
+         "sustained": {
+          "passive_shield": 0,
+          "shield_repair": 0,
+          "armor_repair": 1,
+          "hull_repair": 0
+         }
+        }
+       },
+       "navigation": {
+        "max_velocity": 1,
+        "align_time_s": 1
+       }
+      }
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "l",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "x",
+       "label": "Doc dps",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": [
+          {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 16231,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "burst-1",
+             "type_id": 43552,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 42833,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          }
+         ]
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        },
+        "scenarios": [
+         {
+          "id": "attack:a:y",
+          "target": {
+           "fit": {
+            "schema_version": 1,
+            "ship": {
+             "type_id": 587,
+             "mode_type_id": null
+            },
+            "character": {
+             "skills": {
+              "default_level": 5,
+              "levels": {}
+             },
+             "security_status": null,
+             "alpha_clone": false
+            },
+            "modules": [
+             {
+              "id": "gun-1",
+              "type_id": 2889,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 185,
+              "mutation": null,
+              "spool": null
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "fleet": {
+             "buffs": [],
+             "booster_fits": []
+            },
+            "projected": [
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 634,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "rep-1",
+                 "type_id": 26913,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": null,
+                 "mutation": null,
+                 "spool": null
+                },
+                {
+                 "id": "rep-2",
+                 "type_id": 26913,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": null,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [
+                {
+                 "id": "drone-1",
+                 "type_id": 2488,
+                 "quantity": 2,
+                 "active": 2
+                }
+               ],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": []
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": null,
+              "select": {
+               "module_ids": [
+                "rep-1"
+               ],
+               "drone_ids": [],
+               "fighter_ids": []
+              }
+             }
+            ],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "damage_pattern": null,
+            "target_profile": null,
+            "overrides": [],
+            "options": {
+             "factor_reload": false,
+             "default_spool": {
+              "type": "spool_scale",
+              "amount": 1
+             },
+             "rah": "adapt",
+             "include_attributes": "none",
+             "sources": false,
+             "validate": true,
+             "cap_sim": {
+              "reload": false,
+              "stagger": false,
+              "max_time_s": null
+             }
+            }
+           },
+           "resist_mode": "auto"
+          },
+          "settings": {
+           "apply_projected": false
+          }
+         },
+         {
+          "id": "attack:a:e",
+          "target": {
+           "fit": {
+            "schema_version": 1,
+            "ship": {
+             "type_id": 16231,
+             "mode_type_id": null
+            },
+            "character": {
+             "skills": {
+              "default_level": 5,
+              "levels": {}
+             },
+             "security_status": null,
+             "alpha_clone": false
+            },
+            "modules": [
+             {
+              "id": "burst-1",
+              "type_id": 43552,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 42833,
+              "mutation": null,
+              "spool": null
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "fleet": {
+             "buffs": [],
+             "booster_fits": []
+            },
+            "projected": [
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 587,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "gun-1",
+                 "type_id": 2889,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": 185,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": [
+                 {
+                  "schema_version": 1,
+                  "ship": {
+                   "type_id": 16231,
+                   "mode_type_id": null
+                  },
+                  "character": {
+                   "skills": {
+                    "default_level": 5,
+                    "levels": {}
+                   },
+                   "security_status": null,
+                   "alpha_clone": false
+                  },
+                  "modules": [
+                   {
+                    "id": "burst-1",
+                    "type_id": 43552,
+                    "slot": "high",
+                    "state": "active",
+                    "charge_type_id": 42833,
+                    "mutation": null,
+                    "spool": null
+                   }
+                  ],
+                  "drones": [],
+                  "fighters": [],
+                  "implants": [],
+                  "boosters": [],
+                  "cargo": [],
+                  "fleet": {
+                   "buffs": [],
+                   "booster_fits": []
+                  },
+                  "projected": [],
+                  "environment": {
+                   "effect_type_ids": [],
+                   "system_security": null
+                  },
+                  "damage_pattern": null,
+                  "target_profile": null,
+                  "overrides": [],
+                  "options": {
+                   "factor_reload": false,
+                   "default_spool": {
+                    "type": "spool_scale",
+                    "amount": 1
+                   },
+                   "rah": "adapt",
+                   "include_attributes": "none",
+                   "sources": false,
+                   "validate": true,
+                   "cap_sim": {
+                    "reload": false,
+                    "stagger": false,
+                    "max_time_s": null
+                   }
+                  }
+                 }
+                ]
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": null
+             },
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 587,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "gun-1",
+                 "type_id": 2889,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": 185,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": []
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": null
+             }
+            ],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "damage_pattern": null,
+            "target_profile": null,
+            "overrides": [],
+            "options": {
+             "factor_reload": false,
+             "default_spool": {
+              "type": "spool_scale",
+              "amount": 1
+             },
+             "rah": "adapt",
+             "include_attributes": "none",
+             "sources": false,
+             "validate": true,
+             "cap_sim": {
+              "reload": false,
+              "stagger": false,
+              "max_time_s": null
+             }
+            }
+           },
+           "resist_mode": "auto"
+          },
+          "settings": {
+           "apply_projected": false
+          }
+         }
+        ]
+       }
+      },
+      {
+       "id": "y",
+       "label": "Doc dps",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        },
+        "scenarios": [
+         {
+          "id": "attack:a2:e",
+          "target": {
+           "fit": {
+            "schema_version": 1,
+            "ship": {
+             "type_id": 16231,
+             "mode_type_id": null
+            },
+            "character": {
+             "skills": {
+              "default_level": 5,
+              "levels": {}
+             },
+             "security_status": null,
+             "alpha_clone": false
+            },
+            "modules": [
+             {
+              "id": "burst-1",
+              "type_id": 43552,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 42833,
+              "mutation": null,
+              "spool": null
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "fleet": {
+             "buffs": [],
+             "booster_fits": []
+            },
+            "projected": [
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 587,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "gun-1",
+                 "type_id": 2889,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": 185,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": [
+                 {
+                  "schema_version": 1,
+                  "ship": {
+                   "type_id": 16231,
+                   "mode_type_id": null
+                  },
+                  "character": {
+                   "skills": {
+                    "default_level": 5,
+                    "levels": {}
+                   },
+                   "security_status": null,
+                   "alpha_clone": false
+                  },
+                  "modules": [
+                   {
+                    "id": "burst-1",
+                    "type_id": 43552,
+                    "slot": "high",
+                    "state": "active",
+                    "charge_type_id": 42833,
+                    "mutation": null,
+                    "spool": null
+                   }
+                  ],
+                  "drones": [],
+                  "fighters": [],
+                  "implants": [],
+                  "boosters": [],
+                  "cargo": [],
+                  "fleet": {
+                   "buffs": [],
+                   "booster_fits": []
+                  },
+                  "projected": [],
+                  "environment": {
+                   "effect_type_ids": [],
+                   "system_security": null
+                  },
+                  "damage_pattern": null,
+                  "target_profile": null,
+                  "overrides": [],
+                  "options": {
+                   "factor_reload": false,
+                   "default_spool": {
+                    "type": "spool_scale",
+                    "amount": 1
+                   },
+                   "rah": "adapt",
+                   "include_attributes": "none",
+                   "sources": false,
+                   "validate": true,
+                   "cap_sim": {
+                    "reload": false,
+                    "stagger": false,
+                    "max_time_s": null
+                   }
+                  }
+                 }
+                ]
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": null
+             },
+             {
+              "kind": "fit",
+              "fit": {
+               "schema_version": 1,
+               "ship": {
+                "type_id": 587,
+                "mode_type_id": null
+               },
+               "character": {
+                "skills": {
+                 "default_level": 5,
+                 "levels": {}
+                },
+                "security_status": null,
+                "alpha_clone": false
+               },
+               "modules": [
+                {
+                 "id": "gun-1",
+                 "type_id": 2889,
+                 "slot": "high",
+                 "state": "active",
+                 "charge_type_id": 185,
+                 "mutation": null,
+                 "spool": null
+                }
+               ],
+               "drones": [],
+               "fighters": [],
+               "implants": [],
+               "boosters": [],
+               "cargo": [],
+               "fleet": {
+                "buffs": [],
+                "booster_fits": []
+               },
+               "projected": [],
+               "environment": {
+                "effect_type_ids": [],
+                "system_security": null
+               },
+               "damage_pattern": null,
+               "target_profile": null,
+               "overrides": [],
+               "options": {
+                "factor_reload": false,
+                "default_spool": {
+                 "type": "spool_scale",
+                 "amount": 1
+                },
+                "rah": "adapt",
+                "include_attributes": "none",
+                "sources": false,
+                "validate": true,
+                "cap_sim": {
+                 "reload": false,
+                 "stagger": false,
+                 "max_time_s": null
+                }
+               }
+              },
+              "amount": 1,
+              "distance_m": null
+             }
+            ],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "damage_pattern": null,
+            "target_profile": null,
+            "overrides": [],
+            "options": {
+             "factor_reload": false,
+             "default_spool": {
+              "type": "spool_scale",
+              "amount": 1
+             },
+             "rah": "adapt",
+             "include_attributes": "none",
+             "sources": false,
+             "validate": true,
+             "cap_sim": {
+              "reload": false,
+              "stagger": false,
+              "max_time_s": null
+             }
+            }
+           },
+           "resist_mode": "auto"
+          },
+          "settings": {
+           "apply_projected": true
+          }
+         }
+        ]
+       }
+      },
+      {
+       "id": "e",
+       "label": "Doc boost",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 16231,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "burst-1",
+          "type_id": 43552,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 42833,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 587,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "gun-1",
+             "type_id": 2889,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 185,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": [
+             {
+              "schema_version": 1,
+              "ship": {
+               "type_id": 16231,
+               "mode_type_id": null
+              },
+              "character": {
+               "skills": {
+                "default_level": 5,
+                "levels": {}
+               },
+               "security_status": null,
+               "alpha_clone": false
+              },
+              "modules": [
+               {
+                "id": "burst-1",
+                "type_id": 43552,
+                "slot": "high",
+                "state": "active",
+                "charge_type_id": 42833,
+                "mutation": null,
+                "spool": null
+               }
+              ],
+              "drones": [],
+              "fighters": [],
+              "implants": [],
+              "boosters": [],
+              "cargo": [],
+              "fleet": {
+               "buffs": [],
+               "booster_fits": []
+              },
+              "projected": [],
+              "environment": {
+               "effect_type_ids": [],
+               "system_security": null
+              },
+              "damage_pattern": null,
+              "target_profile": null,
+              "overrides": [],
+              "options": {
+               "factor_reload": false,
+               "default_spool": {
+                "type": "spool_scale",
+                "amount": 1
+               },
+               "rah": "adapt",
+               "include_attributes": "none",
+               "sources": false,
+               "validate": true,
+               "cap_sim": {
+                "reload": false,
+                "stagger": false,
+                "max_time_s": null
+               }
+              }
+             }
+            ]
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null
+         },
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 587,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "gun-1",
+             "type_id": 2889,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": 185,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "n",
+       "label": "Doc linked",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "l",
+      "label": "Doc logi",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "x",
+      "label": "Doc dps",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "y",
+      "label": "Doc dps",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "e",
+      "label": "Doc boost",
+      "side": "hostile",
+      "count": 1
+     },
+     {
+      "id": "n",
+      "label": "Doc linked",
+      "side": "friendly",
+      "count": 1
+     }
+    ],
+    "attacks": [
+     {
+      "scenario_id": "attack:a:y",
+      "relation_id": "a",
+      "source": "x",
+      "target": "y",
+      "amount": 1
+     },
+     {
+      "scenario_id": "attack:a:e",
+      "relation_id": "a",
+      "source": "x",
+      "target": "e",
+      "amount": 1
+     },
+     {
+      "scenario_id": "attack:a2:e",
+      "relation_id": "a2",
+      "source": "y",
+      "target": "e",
+      "amount": 1
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "LINKS_IGNORED",
+      "severity": "info",
+      "actor_id": "n",
+      "message": "actor 'Doc linked': the fit's own boosters and projected fits are not used inside a group"
+     },
+     {
+      "code": "FIELDS_IGNORED",
+      "severity": "warning",
+      "message": "relation 'c1': amount, distance_m have no effect on a command relation",
+      "relation_id": "c1"
+     },
+     {
+      "code": "COMMAND_ACROSS_SIDES",
+      "severity": "warning",
+      "message": "relation 'c1': 'Doc boost' boosts 'Doc dps' on the other side",
+      "relation_id": "c1"
+     },
+     {
+      "code": "ITEM_OVER_ASSIGNED",
+      "severity": "warning",
+      "message": "actor 'Doc logi': the same items are assigned to targets 2 times, but there is 1 ship",
+      "actor_id": "l",
+      "item_ids": [
+       "rep-1"
+      ]
+     },
+     {
+      "code": "SOURCE_EFFECTS_NOT_CHAINED",
+      "severity": "info",
+      "message": "actor 'Doc dps': effects projected on it do not change what it projects on others",
+      "actor_id": "x"
+     },
+     {
+      "code": "SOURCE_EFFECTS_NOT_CHAINED",
+      "severity": "info",
+      "message": "actor 'Doc dps': effects projected on it do not change what it projects on others",
+      "actor_id": "y"
+     },
+     {
+      "code": "FIELDS_IGNORED",
+      "severity": "warning",
+      "message": "relation 'a': source_item_ids have no effect on an attack relation (every weapon fires)",
+      "relation_id": "a"
+     },
+     {
+      "code": "ATTACK_SAME_SIDE",
+      "severity": "warning",
+      "message": "relation 'a': 'Doc dps' attacks 'Doc dps' on its own side",
+      "relation_id": "a"
+     },
+     {
+      "code": "EFFECTS_COUNTED_TWICE",
+      "severity": "warning",
+      "message": "relation 'a2': apply_projected repeats effects 'Doc dps' already projects on 'Doc boost'",
+      "relation_id": "a2"
+     },
+     {
+      "code": "ATTACK_OVER_ASSIGNED",
+      "severity": "warning",
+      "message": "actor 'Doc dps': attacks with 2 ships in total, but there is 1 ship",
+      "actor_id": "x"
+     }
+    ],
+    "issues": [
+     "relation 'c1': amount, distance_m have no effect on a command relation",
+     "relation 'c1': 'Doc boost' boosts 'Doc dps' on the other side",
+     "actor 'Doc logi': the same items are assigned to targets 2 times, but there is 1 ship",
+     "relation 'a': source_item_ids have no effect on an attack relation (every weapon fires)",
+     "relation 'a': 'Doc dps' attacks 'Doc dps' on its own side",
+     "relation 'a2': apply_projected repeats effects 'Doc dps' already projects on 'Doc boost'",
+     "actor 'Doc dps': attacks with 2 ships in total, but there is 1 ship"
+    ]
+   },
+   "summary": {
+    "sides": [
+     {
+      "side": "friendly",
+      "ships": 4,
+      "dps": 201,
+      "volley": 401,
+      "ehp": 10001,
+      "min_speed": 1,
+      "max_align_s": 3.5,
+      "complete": false
+     },
+     {
+      "side": "hostile",
+      "ships": 1,
+      "dps": 1,
+      "volley": 1,
+      "ehp": 1,
+      "min_speed": 1,
+      "max_align_s": 1,
+      "complete": true
+     }
+    ],
+    "engagements": [
+     {
+      "target": "y",
+      "attackers": [
+       {
+        "source": "x",
+        "relation_id": "a",
+        "amount": 1,
+        "dps": 20,
+        "volley": 160
+       }
+      ],
+      "dps": 20,
+      "volley": 160,
+      "repair": 25,
+      "hp": 3000,
+      "time_to_kill_s": null,
+      "holds": true,
+      "complete": true
+     },
+     {
+      "target": "e",
+      "attackers": [
+       {
+        "source": "x",
+        "relation_id": "a",
+        "amount": 1,
+        "dps": null,
+        "volley": null,
+        "error": "BAD_REQUEST"
+       },
+       {
+        "source": "y",
+        "relation_id": "a2",
+        "amount": 1,
+        "dps": 5,
+        "volley": 10
+       }
+      ],
+      "dps": 5,
+      "volley": 10,
+      "repair": 1,
+      "hp": 1,
+      "time_to_kill_s": null,
+      "holds": null,
+      "complete": false
+     }
+    ]
+   }
+  },
+  {
+   "name": "broken documents are reported, the rest still compiles",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "g",
+    "name": "G",
+    "actors": [
+     {
+      "id": "d",
+      "fit_id": "dps"
+     },
+     {
+      "id": "d",
+      "fit_id": "logi"
+     },
+     {
+      "id": "gone",
+      "fit_id": "missing"
+     },
+     {
+      "id": "z",
+      "fit_id": "logi",
+      "count": 0
+     }
+    ],
+    "relations": [
+     {
+      "id": "1",
+      "kind": "project",
+      "source": "z",
+      "targets": [
+       "d",
+       "nobody"
+      ],
+      "source_item_ids": [
+       "rep-1",
+       "nope"
+      ]
+     },
+     {
+      "id": "2",
+      "kind": "command",
+      "source": "gone",
+      "targets": [
+       "d"
+      ]
+     },
+     {
+      "id": "3",
+      "kind": "attack",
+      "source": "d",
+      "targets": [
+       "d"
+      ]
+     },
+     {
+      "id": "4",
+      "kind": "project",
+      "source": "z",
+      "targets": [
+       "d"
+      ],
+      "amount": 0
+     },
+     {
+      "id": "5",
+      "kind": "project",
+      "source": "z",
+      "targets": [
+       "d"
+      ],
+      "enabled": false
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "d",
+       "label": "Doc dps",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 1,
+          "distance_m": null,
+          "select": {
+           "module_ids": [
+            "rep-1"
+           ],
+           "drone_ids": [],
+           "fighter_ids": []
+          }
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "z",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "d",
+      "label": "Doc dps",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "z",
+      "label": "Doc logi",
+      "side": "friendly",
+      "count": 1
+     }
+    ],
+    "attacks": [],
+    "diagnostics": [
+     {
+      "code": "FIT_MISSING",
+      "severity": "error",
+      "message": "actor 'gone': fit not found: 'missing'",
+      "actor_id": "gone"
+     },
+     {
+      "code": "DUPLICATE_ACTOR",
+      "severity": "error",
+      "message": "actor 'd': duplicate actor id",
+      "actor_id": "d"
+     },
+     {
+      "code": "BAD_COUNT",
+      "severity": "error",
+      "message": "actor 'z': count must be a whole number of at least 1",
+      "actor_id": "z"
+     },
+     {
+      "code": "SOURCE_MISSING",
+      "severity": "error",
+      "message": "relation '2': source actor 'gone' is missing or unresolved",
+      "relation_id": "2"
+     },
+     {
+      "code": "BAD_AMOUNT",
+      "severity": "error",
+      "message": "relation '4': amount must be greater than 0",
+      "relation_id": "4"
+     },
+     {
+      "code": "ITEM_MISSING",
+      "severity": "error",
+      "message": "relation '1': unknown source item 'nope' in fit 'logi'",
+      "relation_id": "1",
+      "item_ids": [
+       "nope"
+      ]
+     },
+     {
+      "code": "TARGET_MISSING",
+      "severity": "error",
+      "message": "relation '1': target actor 'nobody' is missing or unresolved",
+      "relation_id": "1"
+     },
+     {
+      "code": "SELF_TARGET",
+      "severity": "error",
+      "message": "relation '3': 'Doc dps' cannot target itself",
+      "relation_id": "3",
+      "actor_id": "d"
+     }
+    ],
+    "issues": [
+     "actor 'gone': fit not found: 'missing'",
+     "actor 'd': duplicate actor id",
+     "actor 'z': count must be a whole number of at least 1",
+     "relation '2': source actor 'gone' is missing or unresolved",
+     "relation '4': amount must be greater than 0",
+     "relation '1': unknown source item 'nope' in fit 'logi'",
+     "relation '1': target actor 'nobody' is missing or unresolved",
+     "relation '3': 'Doc dps' cannot target itself"
+    ]
+   }
+  },
+  {
+   "name": "amount without count keeps its old meaning",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "g",
+    "name": "G",
+    "actors": [
+     {
+      "id": "d",
+      "fit_id": "dps"
+     },
+     {
+      "id": "l",
+      "fit_id": "logi"
+     }
+    ],
+    "relations": [
+     {
+      "id": "p",
+      "kind": "project",
+      "source": "l",
+      "targets": [
+       "d"
+      ],
+      "amount": 2
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "d",
+       "label": "Doc dps",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [
+         {
+          "kind": "fit",
+          "fit": {
+           "schema_version": 1,
+           "ship": {
+            "type_id": 634,
+            "mode_type_id": null
+           },
+           "character": {
+            "skills": {
+             "default_level": 5,
+             "levels": {}
+            },
+            "security_status": null,
+            "alpha_clone": false
+           },
+           "modules": [
+            {
+             "id": "rep-1",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            },
+            {
+             "id": "rep-2",
+             "type_id": 26913,
+             "slot": "high",
+             "state": "active",
+             "charge_type_id": null,
+             "mutation": null,
+             "spool": null
+            }
+           ],
+           "drones": [
+            {
+             "id": "drone-1",
+             "type_id": 2488,
+             "quantity": 2,
+             "active": 2
+            }
+           ],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "fleet": {
+            "buffs": [],
+            "booster_fits": []
+           },
+           "projected": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "damage_pattern": null,
+           "target_profile": null,
+           "overrides": [],
+           "options": {
+            "factor_reload": false,
+            "default_spool": {
+             "type": "spool_scale",
+             "amount": 1
+            },
+            "rah": "adapt",
+            "include_attributes": "none",
+            "sources": false,
+            "validate": true,
+            "cap_sim": {
+             "reload": false,
+             "stagger": false,
+             "max_time_s": null
+            }
+           }
+          },
+          "amount": 2,
+          "distance_m": null
+         }
+        ],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "l",
+       "label": "Doc logi",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 634,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "rep-1",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "id": "rep-2",
+          "type_id": 26913,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": null,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [
+         {
+          "id": "drone-1",
+          "type_id": 2488,
+          "quantity": 2,
+          "active": 2
+         }
+        ],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "d",
+      "label": "Doc dps",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "l",
+      "label": "Doc logi",
+      "side": "friendly",
+      "count": 1
+     }
+    ],
+    "attacks": [],
+    "diagnostics": [],
+    "issues": []
+   }
+  }
+ ]
+}

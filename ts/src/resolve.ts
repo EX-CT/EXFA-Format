@@ -8,6 +8,14 @@ function nestedFit(library: Library, id: string): FitRequest | null {
   return document ? resolveFit(document.fit, { library, depth: 1, document_id: document.id, refs: document.refs, links: document.links }) : null;
 }
 
+/** A scenario target keeps what is projected on it and its boosters: a webbed target is a different target. */
+function scenarioTargetFit(library: Library, id: string): FitRequest | null {
+  const document = library.fits[id];
+  return document
+    ? resolveFit(document.fit, { library, depth: 0, document_id: document.id, refs: { ...document.refs, scenario_ids: [] }, links: document.links })
+    : null;
+}
+
 function scenarioTarget(library: Library, scenario: Scenario): Record<string, unknown> {
   const target = scenario.target;
   if (typeof target.profile_id === 'string') {
@@ -22,7 +30,7 @@ function scenarioTarget(library: Library, scenario: Scenario): Record<string, un
     };
   }
   if (typeof target.fit_id === 'string') {
-    const fit = nestedFit(library, target.fit_id);
+    const fit = scenarioTargetFit(library, target.fit_id);
     if (!fit) throw new FormatError('FIT_NOT_FOUND', `Scenario target fit not found: ${target.fit_id}`);
     return { fit, resist_mode: target.resist_mode ?? 'auto' };
   }

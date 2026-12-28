@@ -14,17 +14,23 @@
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "label": { "type": "string" },
-      "role": { "type": "string" }
+      "role": { "type": "string" },
+      "side": { "enum": ["friendly", "hostile"] },
+      "count": { "type": "integer", "minimum": 1 }
     }, "additionalProperties": true } },
     "relations": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "source", "targets"], "properties": {
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
-      "kind": { "enum": ["project", "command"] },
+      "kind": { "enum": ["project", "command", "attack"] },
       "source": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "targets": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/opaqueId" } },
       "source_item_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/opaqueId" } },
       "amount": { "type": "number" },
       "distance_m": { "type": ["number", "null"] },
       "enabled": { "type": "boolean" },
+      "area": { "type": "boolean" },
+      "params": { "type": "object" },
+      "settings": { "type": "object" },
+      "resist_mode": { "enum": ["auto", "shield", "armor", "hull", "weighted_average"] },
       "notes": { "type": "string" }
     }, "additionalProperties": true } }
   },

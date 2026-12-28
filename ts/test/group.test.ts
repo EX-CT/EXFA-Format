@@ -1,14 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   compileGroup,
   newGroup,
+  resolve,
+  summarizeGroup,
+  type CompiledGroup,
   type Fit,
   type FitDocument,
   type FitRequest,
   type Group,
+  type GroupBatchResponse,
+  type GroupSummary,
   type Library,
 } from '../src';
-import { loadEngineValidators } from '../scripts/engine-schema.mjs';
+import { fixturePath, loadEngineValidators, loadFormatSchemas } from '../scripts/engine-schema.mjs';
 
 const makeDoc = (id: string, name: string, fit?: Partial<Fit>): FitDocument => ({
   format: 'exfa/fit@1',
@@ -198,4 +204,107 @@ describe('compileGroup', () => {
     const source = fits.find((entry) => entry.id === 'logi')!.fit;
     expect(source.modules[0].type_id).toBe(11355);
   });
+});
+
+describe('group relations', () => {
+  const library = makeLibrary();
+  const group = (relations: Group['relations'], actors: Group['actors'] = [
+    { id: 'dps', fit_id: 'dps-a', count: 4 }, { id: 'logi', fit_id: 'logi-fit' }, { id: 'boost', fit_id: 'dps-b' },
+    { id: 'enemy', fit_id: 'dps-b', side: 'hostile' },
+  ]): Group => ({ ...newGroup('Fleet', 'g1'), actors, relations });
+  const codes = (compiled: CompiledGroup) => compiled.diagnostics.map((entry) => entry.code);
+
+  it('gives the same request for every order of the relations', () => {
+    const relations: Group['relations'] = [
+      { id: 'a', kind: 'attack', source: 'dps', targets: ['enemy'] },
+      { id: 'p', kind: 'project', source: 'logi', targets: ['dps'] },
+      { id: 'c', kind: 'command', source: 'boost', targets: ['dps', 'logi'] },
+    ];
+    const base = compileGroup(library, group(relations));
+    for (const order of [[0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]]) {
+      expect(compileGroup(library, group(order.map((index) => relations[index]))).request).toEqual(base.request);
+    }
+    const dps = fitsOf(base.request)[0].fit;
+    expect((dps.projected[0] as { fit: FitRequest }).fit.fleet.booster_fits).toHaveLength(1); // the logi is boosted too
+  });
+
+  it('grows with the number of relations, not exponentially, when ships project on each other', () => {
+    const size = (count: number) => {
+      const ids = Array.from({ length: count }, (_, index) => `s${index}`);
+      return JSON.stringify(compileGroup(library, group(
+        ids.map((id) => ({ id, kind: 'project', source: id, targets: ids.filter((other) => other !== id) })),
+        ids.map((id) => ({ id, fit_id: 'logi-fit' })),
+      )).request).length;
+    };
+    expect(size(12) / size(6)).toBeLessThan(5); // 132 edges against 30
+  });
+
+  it('attacks the target with everything that is on it', () => {
+    const compiled = compileGroup(library, group([
+      { id: 'a', kind: 'attack', source: 'dps', targets: ['enemy'], distance_m: 9000 },
+      { id: 'p', kind: 'project', source: 'logi', targets: ['enemy'] },
+    ]));
+    expect(compiled.issues).toEqual([]);
+    const [scenario] = fitsOf(compiled.request)[0].fit.scenarios!;
+    expect(scenario).toMatchObject({ id: 'attack:a:enemy', params: { distance_m: 9000 }, settings: { apply_projected: false } });
+    expect((scenario.target.fit as FitRequest).projected).toHaveLength(1);
+    expect(compiled.attacks).toEqual([{ scenario_id: 'attack:a:enemy', relation_id: 'a', source: 'dps', target: 'enemy', amount: 4 }]);
+  });
+
+  it('reports items and attackers assigned to more ships than there are', () => {
+    const twice = (extra: object) => compileGroup(library, group([
+      { id: 'p', kind: 'project', source: 'logi', targets: ['dps', 'boost'], source_item_ids: ['rep-1'], ...extra },
+    ]));
+    expect(codes(twice({}))).toEqual(['ITEM_OVER_ASSIGNED']);
+    expect(twice({}).diagnostics[0].item_ids).toEqual(['rep-1']);
+    expect(codes(twice({ area: true }))).toEqual([]);
+    expect(codes(compileGroup(library, group([
+      { id: '1', kind: 'project', source: 'logi', targets: ['dps'], source_item_ids: ['rep-1'] },
+      { id: '2', kind: 'project', source: 'logi', targets: ['boost'], source_item_ids: ['rep-2'] },
+    ])))).toEqual([]);
+    expect(codes(compileGroup(library, group([
+      { id: '1', kind: 'attack', source: 'dps', targets: ['enemy'], amount: 3 },
+      { id: '2', kind: 'attack', source: 'dps', targets: ['enemy'], amount: 2 },
+    ])))).toEqual(['ATTACK_OVER_ASSIGNED']);
+  });
+
+  it('uses only the relations of the group to connect ships', () => {
+    const linked = makeLibrary();
+    linked.fits['dps-a'].links = { booster_fit_ids: ['dps-b'], projected_fits: [{ fit_id: 'logi-fit', amount: 1, distance_m: null }] };
+    linked.fleets.f = { id: 'f', name: 'F', members: [{ fit_id: 'logi-fit', role: 'member' }, { fit_id: 'dps-b', role: 'command' }] };
+    const compiled = compileGroup(linked, group([]));
+    expect(compiled.diagnostics.map((entry) => [entry.code, entry.actor_id])).toEqual([['LINKS_IGNORED', 'dps'], ['LINKS_IGNORED', 'logi']]);
+    expect(compiled.issues).toEqual([]);
+    for (const { fit } of fitsOf(compiled.request)) expect([fit.projected, fit.fleet.booster_fits]).toEqual([[], []]);
+  });
+
+  it('keeps projected effects on a fit used as a scenario target', () => {
+    const own = makeLibrary();
+    own.fits['dps-b'].links.projected_fits = [{ fit_id: 'logi-fit', amount: 2, distance_m: 5000 }];
+    own.fits['dps-b'].refs.scenario_ids = ['s'];
+    own.fits['dps-a'].refs.scenario_ids = ['s'];
+    own.scenarios.s = { id: 's', name: 'S', target: { fit_id: 'dps-b' }, params: {} };
+    const target = resolve(own, 'dps-a').scenarios![0].target.fit as FitRequest;
+    expect(target.projected).toHaveLength(1);
+    expect(target.scenarios).toBeUndefined();
+  });
+});
+
+describe('shared group fixtures', () => {
+  const fixture = JSON.parse(readFileSync(fixturePath('fixtures/groups.json'), 'utf8')) as {
+    library: Partial<Library>;
+    cases: { name: string; group: Group; expected: CompiledGroup; response?: GroupBatchResponse; summary?: GroupSummary }[];
+  };
+  const library = { ...makeLibrary(), ...fixture.library };
+  for (const entry of fixture.cases) {
+    it(entry.name, async () => {
+      const compiled = compileGroup(library, entry.group);
+      expect(compiled).toEqual(entry.expected);
+      if (entry.response) expect(summarizeGroup(compiled, entry.response)).toEqual(entry.summary);
+      const { validateAppCompatible } = await loadEngineValidators();
+      for (const { fit } of compiled.request.fits) expect(validateAppCompatible(fit), JSON.stringify(validateAppCompatible.errors)).toBe(true);
+      const { validateGroup } = await loadFormatSchemas();
+      expect(validateGroup!(entry.group)).toBe(!entry.name.startsWith('broken'));
+    });
+  }
 });
