@@ -10,7 +10,19 @@
       "kind": { "enum": ["fit", "group"] },
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" }
     }, "additionalProperties": true },
-    "library": { "$ref": "library.schema.json" }
+    "library": { "$ref": "library.schema.json" },
+    "publication": {
+      "description": "Written by the site that publishes the package (docs/sharing.md §4).",
+      "type": "object",
+      "required": ["id", "revision"],
+      "properties": {
+        "id": { "type": "string" }, "revision": { "type": "integer", "minimum": 1 },
+        "url": { "type": "string", "pattern": "^https://" }, "package_url": { "type": "string", "pattern": "^https://" },
+        "author": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" } }, "additionalProperties": true },
+        "license": { "type": "string" }, "published_at": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
   },
   "additionalProperties": true
 }

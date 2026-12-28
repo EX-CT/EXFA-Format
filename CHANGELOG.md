@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.4.0 — the library folder
+## 1.4.0 — the library folder and sharing
 
 - New: [`docs/library-folder.md`](docs/library-folder.md), the rules for keeping a library in a folder, with `openFolder` / `syncFolder` / `readFolder` / `planFolder` / `mergeLibraries` and the Rust `open_directory` / `sync_directory` / `read_folder` / `plan_folder` / `merge_libraries`.
 - Saving writes only what changed, takes over changes made outside, reports conflicts instead of overwriting, and never touches files it cannot read.
@@ -10,6 +10,12 @@
 - **Behaviour change:** groups are stored in `groups/<id>.json` only; the index no longer repeats them. Old folders are still read.
 - **Behaviour change:** `write_directory` and `sync*` do not store built-in records, and `write_directory` keeps fits that are only in the folder.
 - **Behaviour change:** `fromFiles` reports broken JSON as a `FormatError`, refuses packages and later versions, and prefers the later `modified` of two files with one id.
+- New: [`docs/sharing.md`](docs/sharing.md), the rules for sharing fits as files, on fit sites and through links: `sharePackage` / `cleanPackage` / `checkPackage` / `parsePackage` / `installPackage` and the same in Rust (`share_package`, …).
+- A shared package holds no folder, edit history, dates, unknown fields or character data; skill levels go along only when asked for.
+- Packages may carry `publication` (id, revision, addresses, author, license); installed fits and groups remember it in `origin`, which allows updates without duplicates and never overwrites what the user changed.
+- New: `packageDigest`, `recordDigest` and `loadoutKey` to compare content, with the same result in TypeScript and Rust. Groups may have `tags`, `created` and `modified`.
+- Rust: new dependency `sha2`; `serde_json` reads numbers exactly (`float_roundtrip`).
+- `fixtures/sharing.json` holds the sharing cases both implementations run (`ts/scripts/gen-sharing-fixtures.mjs`).
 - `fixtures/folder.json` holds the folder cases both implementations run (`ts/scripts/gen-folder-fixtures.mjs`).
 
 ## 1.3.0 — fleets, opponents and correct group results

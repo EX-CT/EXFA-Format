@@ -7,4 +7,6 @@ description = "EXFA fit library and document format"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
-serde_json = "1"
+# float_roundtrip: digests need numbers read exactly
+serde_json = { version = "1", features = ["float_roundtrip"] }
+sha2 = "0.10"

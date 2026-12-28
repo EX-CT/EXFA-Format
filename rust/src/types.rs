@@ -636,3 +636,58 @@ pub struct Library {
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
+
+/// Where an installed fit or group came from (docs/sharing.md §5).
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct Origin {
+    pub publication: String,
+    pub revision: u64,
+    /// Its id inside the package.
+    pub record: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub package_url: Option<String>,
+    /// `record_digest` right after the installation.
+    pub digest: String,
+}
+
+/// Written by the site that publishes a package (docs/sharing.md §4).
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct Publication {
+    pub id: String,
+    pub revision: u64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub package_url: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub author: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub license: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub published_at: Option<String>,
+}
+
+// Both live in `extra`: a damaged one must not keep a whole library from being read.
+fn from_extra<T: serde::de::DeserializeOwned>(extra: &BTreeMap<String, Value>, key: &str) -> Option<T> {
+    serde_json::from_value(extra.get(key)?.clone()).ok()
+}
+
+impl FitDocument {
+    pub fn origin(&self) -> Option<Origin> {
+        from_extra(&self.extra, "origin")
+    }
+}
+
+impl Group {
+    pub fn origin(&self) -> Option<Origin> {
+        from_extra(&self.extra, "origin")
+    }
+}
+
+impl Package {
+    pub fn publication(&self) -> Option<Publication> {
+        from_extra(&self.extra, "publication")
+    }
+}

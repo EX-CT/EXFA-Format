@@ -9,6 +9,7 @@ The TypeScript package is `@exfa/format` (ES modules); the Rust crate is `exfa-f
 1. **Fit document — `exfa/fit@1`.** One saved fit. `fit` is the calculable ship and its fitted items. `refs` points to library characters, damage patterns, target profiles, and scenarios. `links` points to booster and projected fits. Alternatives, named branches, bounded history, and app-private `ui` data travel with the document.
 2. **Library — `exfa/library@1`.** A collection of fit documents plus shared characters, damage patterns, target profiles, scenarios, fleets, and explicit folders. References use IDs so records can be renamed without changing their identity.
 3. **Library folder.** A library on disk: one file per fit, one per group, and `library.exfa.json` for the shared records. [`docs/library-folder.md`](docs/library-folder.md) has the rules for reading and saving it safely, including changes made outside the program. `openFolder`/`syncFolder` (TypeScript) and `open_directory`/`sync_directory` (Rust) implement them; `toFiles`/`fromFiles` use the same layout for zip archives.
+4. **Shared package.** One fit or group with everything it needs, for other people and for fit sites. [`docs/sharing.md`](docs/sharing.md) says what is left out, how publications, updates and duplicates work, and what a site checks. `sharePackage`/`checkPackage`/`installPackage` (TypeScript) and `share_package`/`check_package`/`install_package` (Rust) implement it.
 
 For example, a library with a fit in `PvP/Frigates` is stored as:
 
@@ -27,6 +28,7 @@ groups/
 
 ```text
 docs/library-folder.md          how a library is stored on a computer
+docs/sharing.md                 how fits are shared, published and installed
 schema/                         JSON Schema draft 2020-12
   common.schema.json
   fit-document.schema.json
@@ -113,6 +115,7 @@ The package also exports `applyBranch`, `captureBranch`, `addAlternative`, `remo
 - **EXFA App** stores `FitDocument` objects and shared records as a `Library`; `migrate` imports its legacy library and backup JSON. The App calls `resolve` before calculating with the Engine.
 - **EXFA Engine** consumes the resolved `FitRequest` defined by contract 1.5. The format itself does not call the Engine or depend on an SDE.
 - **Local and file-based clients** keep the library in a [library folder](docs/library-folder.md) with `syncFolder` / `sync_directory`, which is safe with synced drives, version control and other programs.
+- **Sites and everything that sends fits to other people** follow [`docs/sharing.md`](docs/sharing.md): `sharePackage` before sending, `checkPackage` and `cleanPackage` on receipt.
 - **Rust clients** use the `exfa-format` crate for serde types, resolution, and the library folder.
 
 ### Engine schema compatibility

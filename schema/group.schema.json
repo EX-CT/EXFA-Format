@@ -10,6 +10,10 @@
     "name": { "type": "string" },
     "folder": { "type": "string" },
     "notes": { "type": "string" },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "created": { "type": "string" },
+    "modified": { "type": "string" },
+    "origin": { "$ref": "common.schema.json#/$defs/origin" },
     "actors": { "type": "array", "items": { "type": "object", "required": ["id", "fit_id"], "properties": {
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
