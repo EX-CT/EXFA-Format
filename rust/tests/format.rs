@@ -44,7 +44,8 @@ fn resolves_the_shared_request_fixtures() {
     let library = library();
     let expected = fixture("fixtures/requests.json");
     for fit_id in ["app-basic", "app-nested-a", "app-nested-b", "complex", "command"] {
-        assert_json_equivalent(&resolve(&library, fit_id).expect("fit should resolve"), &expected[fit_id]);
+        // Exact: the engine refuses 2.0 where it wants a whole number.
+        assert_eq!(resolve(&library, fit_id).expect("fit should resolve"), expected[fit_id]);
     }
 }
 
@@ -283,7 +284,7 @@ fn groups_compile_and_summarize_like_the_shared_fixtures() {
         assert_json_equivalent(&json!(compiled.diagnostics), &expected["diagnostics"]);
         assert_json_equivalent(&json!(compiled.actors), &expected["actors"]);
         assert_json_equivalent(&json!(compiled.attacks), &expected["attacks"]);
-        assert_json_equivalent(&compiled.request, &expected["request"]);
+        assert_eq!(compiled.request, expected["request"]);
         if let Some(response) = case.get("response") {
             assert_json_equivalent(&json!(summarize_group(&compiled.actors, &compiled.attacks, response)), &case["summary"]);
         }

@@ -1,6 +1,6 @@
 use crate::resolve::{apply_branch, resolve_fit, ResolveOptions};
 use crate::types::{Group, GroupRelation, GroupRelationKind, GroupSide, Library};
-use crate::util::uid;
+use crate::util::{uid, whole_numbers};
 use crate::FormatError;
 use serde::Serialize;
 use serde_json::{json, Map, Value};
@@ -405,8 +405,10 @@ pub fn lower_group(actors: Vec<GroupActorRequest>, relations: &[GroupRelation]) 
         }
         json!({ "id": states[position].actor.id, "label": states[position].actor.label, "fit": fit })
     }).collect::<Vec<_>>();
+    let mut request = json!({ "batch_version": 1, "fits": fits });
+    whole_numbers(&mut request);
     CompiledGroup {
-        request: json!({ "batch_version": 1, "fits": fits }),
+        request,
         actors: states.into_iter().map(|state| state.actor).collect(),
         attacks,
         issues: report.issues(),
