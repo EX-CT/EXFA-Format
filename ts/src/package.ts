@@ -1,4 +1,6 @@
-import type { FitDocument, Group, JsonObject, Library, Package, Scenario } from './types.js';
+import { safeFolder } from './files.js';
+import { folderInfo } from './places.js';
+import type { FitDocument, FolderInfo, Group, JsonObject, Library, Package, Scenario } from './types.js';
 
 const clone = <T>(value: T): T => structuredClone(value);
 const uid = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
@@ -59,9 +61,14 @@ function collectFit(library: Library, doc: FitDocument, out: Closure): void {
 }
 
 function closureLibrary(library: Library, out: Closure): Library {
-  const usedFolders = new Set<string>();
+  const usedFolders = new Set<string>(), infos: Record<string, FolderInfo> = {};
   for (const doc of out.fits.values()) if (doc.folder) usedFolders.add(doc.folder);
   for (const group of out.groups.values()) if (group.folder) usedFolders.add(group.folder);
+  const places = new Set([...usedFolders].map((item) => safeFolder(item).toLowerCase()).flatMap((folder) => [folder.split('/')[0]!, folder]));
+  for (const folder of Object.keys(library.folder_info ?? {}).sort()) {
+    const key = safeFolder(folder);
+    if (places.delete(key.toLowerCase())) infos[key] = clone(library.folder_info![folder]!);
+  }
   return {
     format: 'exfa/library@1',
     folders: library.folders.filter((folder) => usedFolders.has(folder)),
@@ -72,6 +79,7 @@ function closureLibrary(library: Library, out: Closure): Library {
     scenarios: Object.fromEntries(out.scenarios),
     fleets: {},
     groups: Object.fromEntries(out.groups),
+    ...(Object.keys(infos).length ? { folder_info: infos } : {}),
   };
 }
 
@@ -91,6 +99,25 @@ export function packageGroup(library: Library, group: Group): Package {
   }
   out.groups.set(group.id, clone(group));
   return { format: 'exfa/package@1', root: { kind: 'group', id: group.id }, library: closureLibrary(library, out) };
+}
+
+/** Packages a collection or set: the fits and groups in it, with everything they need. */
+export function packageFolder(library: Library, folder: string): Package {
+  const out = emptyClosure(), root = safeFolder(folder);
+  const within = (item: { folder?: string }) => inFolder(item.folder, root);
+  for (const doc of Object.values(library.fits)) if (within(doc)) collectFit(library, doc, out);
+  for (const group of Object.values(library.groups ?? {})) {
+    if (!within(group)) continue;
+    for (const actor of group.actors ?? []) { const doc = library.fits[actor.fit_id]; if (doc) collectFit(library, doc, out); }
+    out.groups.set(group.id, clone(group));
+  }
+  return { format: 'exfa/package@1', root: { kind: 'folder', id: root }, library: closureLibrary(library, out) };
+}
+
+/** Whether a folder is `root` or below it, as the directories they map to. */
+export function inFolder(folder: string | undefined, root: string): boolean {
+  const [own, parent] = [safeFolder(folder).toLowerCase(), safeFolder(root).toLowerCase()];
+  return parent !== '' && (own === parent || own.startsWith(`${parent}/`));
 }
 
 // ---------------------------------------------------------------- merge
@@ -121,6 +148,7 @@ function remapEntity(key: MapKey, entity: JsonObject, renames: Record<MapKey, Ma
     doc.refs.scenario_ids = (doc.refs.scenario_ids ?? []).map((id) => remap('scenarios', id) as string);
     doc.links.booster_fit_ids = (doc.links.booster_fit_ids ?? []).map((id) => remap('fits', id) as string);
     for (const link of doc.links.projected_fits ?? []) link.fit_id = remap('fits', link.fit_id) as string;
+    for (const { target } of doc.relations ?? []) if (target.kind === 'fit' || target.kind === 'group') target.id = remap(`${target.kind}s`, target.id) as string;
   } else if (key === 'scenarios') {
     const target = (entity as unknown as Scenario).target as JsonObject;
     if (typeof target?.profile_id === 'string') target.profile_id = remap('target_profiles', target.profile_id);
@@ -205,6 +233,7 @@ export function mergePackage(target: Library, pkg: Package, policy: MergePolicy 
     merged.push({ key, id, entity });
   }
   target.folders = [...new Set([...target.folders, ...(pkg.library.folders ?? [])])];
+  for (const [folder, info] of Object.entries(pkg.library.folder_info ?? {})) if (!folderInfo(target, folder)) (target.folder_info ??= {})[folder] = clone(info);
 
   for (const { key, id, entity } of merged) danglingIssues(key, id, entity, target, issues);
   return { issues };

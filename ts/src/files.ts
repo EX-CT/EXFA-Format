@@ -1,4 +1,4 @@
-import { FormatError, type FitDocument, type Group, type Library, type Series } from './types.js';
+import { FormatError, type FitDocument, type FolderInfo, type Group, type Library, type Series } from './types.js';
 import { readFolder } from './folder.js';
 
 export interface FormatFile { path: string; text: string }
@@ -6,7 +6,10 @@ export interface FormatFile { path: string; text: string }
 export const INDEX_PATH = 'library.exfa.json';
 export const GROUP_DIR = 'groups';
 export const SERIES_DIR = 'series';
-const DOC_ORDER = ['format', 'id', 'name', 'notes', 'tags', 'created', 'modified', 'sde', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'history', 'ui'];
+/** In the directory it describes. */
+export const FOLDER_FILE = '_folder.json';
+const DOC_ORDER = ['format', 'id', 'name', 'notes', 'warning', 'i18n', 'tags', 'created', 'modified', 'sde', 'main', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'versions', 'variants', 'relations', 'history', 'ui'];
+const TEXTS = ['name', 'notes', 'warning', 'note', 'i18n'];
 const FIELD_ORDER: Record<string, string[]> = {
   libraryIndex: ['format', 'folders', 'characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'],
   fitDocument: DOC_ORDER,
@@ -15,11 +18,15 @@ const FIELD_ORDER: Record<string, string[]> = {
   mutation: ['base_type_id', 'mutaplasmid_type_id', 'attributes'],
   refs: ['character_id', 'damage_pattern_id', 'target_profile_id', 'scenario_ids'],
   links: ['booster_fit_ids', 'projected_fits'],
-  projected_fits: ['fit_id', 'amount', 'distance_m'],
-  alternatives: ['id', 'options'],
-  alternativeOptions: ['type_id', 'charge_type_id', 'quantity'],
+  projected_fits: ['fit_id', 'variant_id', 'amount', 'distance_m'],
+  alternatives: ['id', 'list', 'name', 'note', 'i18n', 'options'],
+  alternativeOptions: ['type_id', 'charge_type_id', 'quantity', 'state', 'mutation', 'side_effects', 'reason', 'note', 'i18n'],
   branches: ['id', 'name', 'note', 'picks'],
   history: ['at', 'by', 'fit', 'note'],
+  main: TEXTS,
+  versions: ['id', 'name', 'at', 'by', 'notes', 'i18n', 'fit', 'alternatives', 'branches'],
+  variants: ['id', 'name', 'notes', 'warning', 'i18n', 'created', 'modified', 'fit', 'alternatives', 'branches', 'active_branch', 'versions', 'history'],
+  folder: ['format', 'name', 'notes', 'order', 'i18n', 'created', 'modified'],
   fitOptions: ['factor_reload', 'spool', 'rah'],
   character: ['id', 'name', 'default_level', 'levels', 'security_status', 'alpha_clone', 'builtin', 'esi'],
   damagePattern: ['id', 'name', 'em', 'thermal', 'kinetic', 'explosive', 'builtin'],
@@ -30,8 +37,8 @@ const FIELD_ORDER: Record<string, string[]> = {
   series: ['format', 'id', 'name', 'notes', 'tags', 'created', 'modified', 'members', 'relations'],
   seriesMembers: ['fit_id', 'from', 'note'],
   seriesRelations: ['id', 'kind', 'target', 'note'],
-  target: ['kind', 'id'],
-  actors: ['id', 'fit_id', 'label', 'role'],
+  target: ['kind', 'id', 'variant_id'],
+  actors: ['id', 'fit_id', 'variant_id', 'label', 'role'],
   relations: ['id', 'kind', 'source', 'targets', 'source_item_ids', 'amount', 'distance_m', 'enabled', 'notes'],
   modules: ['id', 'type_id', 'slot', 'state', 'charge_type_id', 'mutation', 'spool', 'group', 'alt_id'],
   drones: ['id', 'type_id', 'quantity', 'active', 'mutation', 'alt_id'],
@@ -57,8 +64,7 @@ function stable(value: unknown, key = ''): unknown {
   const childKey = (item: string) => {
     if (key === 'libraryIndex' && ['characters', 'damage_patterns', 'target_profiles', 'scenarios', 'fleets', 'groups'].includes(item)) return item;
     if (key === 'series' && (item === 'members' || item === 'relations')) return item === 'members' ? 'seriesMembers' : 'seriesRelations';
-    if (key === 'fitDocument' && item === 'fit') return 'fit';
-    if (key === 'fitDocument' && item === 'refs') return 'refs';
+    if (key === 'fitDocument' && item === 'relations') return 'seriesRelations';
     if (key === 'fit' && item === 'options') return 'fitOptions';
     if (key === 'alternatives' && item === 'options') return 'alternativeOptions';
     return item;
@@ -113,7 +119,7 @@ const SHARED = ['characters', 'damage_patterns', 'target_profiles', 'scenarios',
 
 /** Text of `library.exfa.json`: everything that has no file of its own. */
 export function indexText(library: Library): string {
-  const known = ['format', 'folders', 'fits', 'groups', 'series', ...SHARED] as string[];
+  const known = ['format', 'folders', 'fits', 'groups', 'series', 'folder_info', ...SHARED] as string[];
   return json({
     format: 'exfa/library-index@1',
     folders: [...new Set((library.folders ?? []).map((folder) => safeFolder(folder)).filter(Boolean))],
@@ -130,6 +136,8 @@ export function fitText(document: FitDocument): string {
 
 export const groupText = (group: Group): string => json(group, 'group');
 export const seriesText = (series: Series): string => json(series, 'series');
+export const folderText = (info: FolderInfo): string => json(info, 'folder');
+export const folderFile = (folder: string): string => (folder ? `${folder}/${FOLDER_FILE}` : FOLDER_FILE);
 
 /** Hands out paths that do not collide on file systems that ignore case. */
 export class PathTable {
@@ -182,7 +190,12 @@ export class PathTable {
 export function toFiles(library: Library): FormatFile[] {
   const paths = new PathTable();
   for (const folder of library.folders ?? []) paths.folder(safeFolder(folder));
-  const files: FormatFile[] = [{ path: INDEX_PATH, text: indexText(library) }];
+  const files: FormatFile[] = [{ path: INDEX_PATH, text: indexText(library) }], described = new Set<string>();
+  for (const folder of Object.keys(library.folder_info ?? {}).sort()) {
+    const path = folderFile(paths.folder(safeFolder(folder)));
+    if (!described.has(path)) files.push({ path, text: folderText(library.folder_info![folder]!) });
+    described.add(path);
+  }
   const sortKey = (document: FitDocument) => `${safeFolder(document.folder)}/${safeSegment(document.name)}.${safeId(document.id)}.exfa.json`;
   for (const document of Object.values(library.fits).sort((a, b) => sortKey(a).localeCompare(sortKey(b)))) {
     files.push({ path: paths.fit(document), text: fitText(document) });

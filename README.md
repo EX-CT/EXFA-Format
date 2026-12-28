@@ -6,10 +6,25 @@ The TypeScript package is `@exfa/format` (ES modules); the Rust crate is `exfa-f
 
 ## The three layers
 
-1. **Fit document — `exfa/fit@1`.** One saved fit. `fit` is the calculable ship and its fitted items. `refs` points to library characters, damage patterns, target profiles, and scenarios. `links` points to booster and projected fits. Alternatives, named branches, bounded history, and app-private `ui` data travel with the document.
+1. **Fit document — `exfa/fit@1`.** One saved fit. `fit` is the calculable ship and its fitted items. `refs` points to library characters, damage patterns, target profiles, and scenarios. `links` points to booster and projected fits. Variants, versions, alternatives, named sets of choices, bounded history, and app-private `ui` data travel with the document.
 2. **Library — `exfa/library@1`.** A collection of fit documents plus shared characters, damage patterns, target profiles, scenarios, fleets, and explicit folders. References use IDs so records can be renamed without changing their identity.
 3. **Library folder.** A library on disk: one file per fit, one per group, and `library.exfa.json` for the shared records. [`docs/library-folder.md`](docs/library-folder.md) has the rules for reading and saving it safely, including changes made outside the program. `openFolder`/`syncFolder` (TypeScript) and `open_directory`/`sync_directory` (Rust) implement them; `toFiles`/`fromFiles` use the same layout for zip archives.
-4. **Shared package.** One fit or group with everything it needs, for other people and for fit sites. [`docs/sharing.md`](docs/sharing.md) says what is left out, how publications, updates and duplicates work, and what a site checks. `sharePackage`/`checkPackage`/`installPackage` (TypeScript) and `share_package`/`check_package`/`install_package` (Rust) implement it.
+4. **Shared package.** One fit, group, or a whole collection or set with everything it needs, for other people and for fit sites. [`docs/sharing.md`](docs/sharing.md) says what is left out, how publications, updates and duplicates work, and what a site checks. `sharePackage`/`checkPackage`/`installPackage` (TypeScript) and `share_package`/`check_package`/`install_package` (Rust) implement it.
+
+## How fits are organised
+
+```text
+Collection            Incursion                     合集
+└ Set                 TLA                           组
+  └ Fit               Paladin DPS                   配置
+    ├ Main            the fit as it is flown        主体
+    ├ Variant         Navy Bastion                  变体
+    ├ Version         V1, V2 of the main and of each variant   历史版本
+    └ Alternative     navy cap recharger or T2      可替代
+```
+
+Every level can have a description, also in several languages. [`docs/levels.md`](docs/levels.md) has the rules; `selectLoadout`, `releaseVersion`, `addAlternative`, `applyPicks`, `listCollections`
+and `moveFolder` (Rust: the same in `snake_case`) implement them.
 
 For example, a library with a fit in `PvP/Frigates` is stored as:
 
@@ -17,6 +32,7 @@ For example, a library with a fit in `PvP/Frigates` is stored as:
 library.exfa.json
 PvP/
   Frigates/
+    _folder.json
     Rifter.fit-rifter.exfa.json
 Scenarios/
   Command T3D.command-fit.exfa.json
@@ -27,11 +43,13 @@ groups/
 ## Repository layout
 
 ```text
+docs/levels.md                  collections, sets, fits, variants, versions, alternatives
 docs/library-folder.md          how a library is stored on a computer
 docs/sharing.md                 how fits are shared, published and installed
 schema/                         JSON Schema draft 2020-12
   common.schema.json
   fit-document.schema.json
+  folder.schema.json
   library.schema.json
   library-index.schema.json
   scenario.schema.json
@@ -76,7 +94,7 @@ fixtures/                       shared TypeScript and Rust vectors
 
 ## Resolve a fit for the Engine
 
-`resolve(library, fitId, { branch })` produces the Engine contract 1.5 request for that fit. It follows character/profile/scenario references, resolves depth-one booster and projected fits, and applies a named branch without changing the library. Missing characters fall back to `all5`; dangling optional profile, scenario, booster, or projected-fit references are omitted. An unknown root fit, selected branch, or explicit scenario target is reported as a `FormatError`. Nested fits do not recursively include their own projected fits or scenarios; a scenario's target fit keeps its boosters and what is projected on it.
+`resolve(library, fitId, { variant, version, branch, picks })` produces the Engine contract 1.5 request for that fit; without options, for its main as it is. It follows character/profile/scenario references, resolves depth-one booster and projected fits, and applies the chosen alternatives without changing the library. Missing characters fall back to `all5`; dangling optional profile, scenario, booster, or projected-fit references are omitted. An unknown root fit, variant, version, selected branch, or explicit scenario target is reported as a `FormatError`. Nested fits do not recursively include their own projected fits or scenarios; a scenario's target fit keeps its boosters and what is projected on it.
 
 ```ts
 import { fromFiles, resolve } from '@exfa/format';
@@ -92,11 +110,11 @@ The package also exports `applyBranch`, `captureBranch`, `addAlternative`, `remo
 
 ## Series
 
-`exfa/series@1` keeps fits that belong together: a name, a description, which fit was made from which and why, and relations to other series, fits and groups (`counters`, `supports`, `replaces`, `related`). See [`docs/series.md`](docs/series.md).
+`exfa/series@1` (format package 1.5) is superseded by variants and relations and only kept for files that have it. See [`docs/series.md`](docs/series.md).
 
 ## Groups
 
-`exfa/group@1` describes a fleet and its opponents. `actors` are fits from the library with an optional `side` (`friendly`, the default, or `hostile`) and `count` (identical ships). `relations` connect them, always from `source` to `targets`:
+`exfa/group@1` describes a fleet and its opponents. `actors` are fits from the library, or one of their variants (`variant_id`), with an optional `side` (`friendly`, the default, or `hostile`) and `count` (identical ships). `relations` connect them, always from `source` to `targets`:
 
 | kind | meaning | fields |
 |---|---|---|
@@ -153,7 +171,7 @@ For an App git dependency, the repository-root npm manifest delegates its `prepa
 ```json
 {
   "dependencies": {
-    "@exfa/format": "github:EX-CT/EXFA-Format#v1.0.0"
+    "@exfa/format": "github:EX-CT/EXFA-Format#v1.6.0"
   }
 }
 ```
@@ -177,9 +195,9 @@ cargo test
 
 ## Versioning and migration
 
-`exfa/fit@1`, `exfa/library@1`, and `exfa/library-index@1` identify wire-format versions independently of package and crate version `1.0.0`. Patch releases preserve the v1 data model. A breaking persisted-shape change creates a new `@2` format and an explicit migration path; a reader must reject an unknown future `exfa/library@N` with `UNSUPPORTED_VERSION` rather than silently reinterpret it.
+`exfa/fit@1`, `exfa/library@1`, and `exfa/library-index@1` identify wire-format versions independently of the package and crate version. Patch releases preserve the v1 data model. A breaking persisted-shape change creates a new `@2` format and an explicit migration path; a reader must reject an unknown future `exfa/library@N` with `UNSUPPORTED_VERSION` rather than silently reinterpret it.
 
-`migrate` accepts v1 libraries, legacy EXFA web libraries, and `eve-fit-web-library` backup wrappers. Missing v1 maps/arrays are normalized to empty collections. Legacy fits are converted to fit documents; unrecognized legacy fit fields are preserved under `doc.ui.legacy`. Unknown fields in current documents and library records are retained during read/write. History snapshots contain prior fit cores only, are grouped within ten minutes per author (`by`, absent for the user), and retain at most the newest 50 entries.
+`migrate` accepts v1 libraries, legacy EXFA web libraries, and `eve-fit-web-library` backup wrappers. Missing v1 maps/arrays are normalized to empty collections. Legacy fits are converted to fit documents; unrecognized legacy fit fields are preserved under `doc.ui.legacy`. Unknown fields in current documents and library records are retained during read/write. History snapshots contain prior fit cores only, leave out mere choices among alternatives, are grouped within ten minutes per author (`by`, absent for the user), and retain at most the newest 50 entries.
 
 File names are for people and carry no meaning; how they are made is in [`docs/library-folder.md`](docs/library-folder.md).
 

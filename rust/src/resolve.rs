@@ -1,4 +1,6 @@
-use crate::types::{AlternativeOption, FitDocument, Library, Presence, Scenario};
+use crate::branches::Picks;
+use crate::loadout::{referenced_fit, select_loadout};
+use crate::types::{FitDocument, Library, Presence, Scenario};
 use crate::util::whole_numbers;
 use crate::FormatError;
 use serde_json::{json, Map, Value};
@@ -6,7 +8,13 @@ use std::collections::BTreeSet;
 
 #[derive(Clone, Debug, Default)]
 pub struct ResolveOptions {
+    /// `None`: the main.
+    pub variant: Option<String>,
+    /// A version of the main or variant.
+    pub version: Option<String>,
     pub branch: Option<String>,
+    /// Choices among the alternatives, after `branch`.
+    pub picks: Picks,
 }
 
 fn security_name(value: &Option<crate::types::Security>) -> Value {
@@ -53,11 +61,11 @@ fn scenario_target(library: &Library, scenario: &Scenario) -> Result<Value, Form
         return Ok(json!({ "profile": scenario_profile_value(profile) }));
     }
     if let Some(fit_id) = target.get("fit_id").and_then(Value::as_str) {
-        let document = library.fits.get(fit_id).ok_or_else(|| {
+        let document = referenced_fit(library, fit_id, target.get("variant_id").and_then(Value::as_str)).ok_or_else(|| {
             FormatError::new("FIT_NOT_FOUND", format!("Scenario target fit not found: {fit_id}"))
         })?;
         // a scenario target keeps what is projected on it and its boosters: a webbed target is a different target
-        let mut document = document.clone();
+        let mut document = document.into_owned();
         document.refs.scenario_ids.clear();
         let fit = resolve_fit(&document, library, 0, true)?;
         let resist_mode = target.get("resist_mode").filter(|value| !value.is_null()).cloned().unwrap_or(json!("auto"));
@@ -85,46 +93,6 @@ pub fn scenario_request(library: &Library, scenario: &Scenario) -> Result<Value,
     let mut request = Value::Object(request);
     whole_numbers(&mut request);
     Ok(request)
-}
-
-fn apply_option(item: &mut Value, option: &AlternativeOption, list: &str) {
-    if let Some(object) = item.as_object_mut() {
-        object.insert("type_id".to_owned(), json!(option.type_id));
-        if list == "modules" {
-            match &option.charge_type_id {
-                Presence::Missing => {}
-                Presence::Null => { object.insert("charge_type_id".to_owned(), Value::Null); }
-                Presence::Value(charge) => { object.insert("charge_type_id".to_owned(), json!(charge)); }
-            }
-        } else {
-            match &option.quantity {
-                Presence::Missing => {}
-                Presence::Null => { object.insert("quantity".to_owned(), Value::Null); }
-                Presence::Value(quantity) => { object.insert("quantity".to_owned(), json!(quantity)); }
-            }
-        }
-    }
-}
-
-pub(crate) fn apply_branch(document: &FitDocument, branch_id: &str) -> Result<FitDocument, FormatError> {
-    let branch = document.branches.iter().find(|branch| branch.id == branch_id).ok_or_else(|| {
-        FormatError::new("BRANCH_NOT_FOUND", format!("Branch not found: {branch_id}"))
-    })?;
-    let mut result = document.clone();
-    let alternatives = result.alternatives.iter().map(|alternative| (alternative.id.clone(), alternative.clone())).collect::<std::collections::HashMap<_, _>>();
-    let mut fit_value = serde_json::to_value(&result.fit).map_err(|error| FormatError::new("INVALID_FIT", error.to_string()))?;
-    for list_name in ["modules", "drones", "cargo"] {
-        let Some(items) = fit_value.get_mut(list_name).and_then(Value::as_array_mut) else { continue };
-        for item in items {
-            let Some(alt_id) = item.get("alt_id").and_then(Value::as_str) else { continue };
-            let Some(index) = branch.picks.get(alt_id) else { continue };
-            let Some(option) = alternatives.get(alt_id).and_then(|alt| alt.options.get(*index)) else { continue };
-            apply_option(item, option, list_name);
-        }
-    }
-    result.fit = serde_json::from_value(fit_value).map_err(|error| FormatError::new("INVALID_FIT", error.to_string()))?;
-    result.active_branch = Presence::Value(branch_id.to_owned());
-    Ok(result)
 }
 
 /// `links`: follow the document's booster / projected-fit links and its library fleets (top level only).
@@ -235,11 +203,10 @@ pub(crate) fn resolve_fit(document: &FitDocument, library: &Library, depth: usiz
             if let Some(value) = result { projected.push(value); }
         }
         for link in document.links.projected_fits.iter().filter(|_| links) {
-                let id = &link.fit_id;
-                let Some(nested) = library.fits.get(id) else { continue };
+                let Some(nested) = referenced_fit(library, &link.fit_id, link.variant_id.as_deref()) else { continue };
                 projected.push(json!({
                     "kind": "fit",
-                    "fit": resolve_fit(nested, library, depth + 1, links)?,
+                    "fit": resolve_fit(&nested, library, depth + 1, links)?,
                     "amount": link.amount,
                     "distance_m": link.distance_m,
                 }));
@@ -295,10 +262,7 @@ pub fn resolve(library: &Library, fit_id: &str) -> Result<Value, FormatError> {
 
 pub fn resolve_with_options(library: &Library, fit_id: &str, options: ResolveOptions) -> Result<Value, FormatError> {
     let original = library.fits.get(fit_id).ok_or_else(|| FormatError::new("FIT_NOT_FOUND", format!("Fit not found: {fit_id}")))?;
-    let document = match options.branch {
-        Some(branch) => apply_branch(original, &branch)?,
-        None => original.clone(),
-    };
+    let document = select_loadout(original, &options)?;
     resolve_fit(&document, library, 0, true)
 }
 

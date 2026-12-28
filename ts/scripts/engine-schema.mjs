@@ -97,6 +97,7 @@ export async function loadFormatSchemas() {
     readJson('schema/fit-document.schema.json'),
     readJson('schema/group.schema.json'),
     readJson('schema/series.schema.json'),
+    readJson('schema/folder.schema.json'),
     readJson('schema/library.schema.json'),
     readJson('schema/library-index.schema.json'),
     readJson('schema/package.schema.json'),
@@ -107,6 +108,7 @@ export async function loadFormatSchemas() {
   for (const schema of schemas) ajv.addSchema(schema);
   return {
     validateFitDocument: ajv.getSchema('https://github.com/EX-CT/EXFA-Format/schema/fit-document.schema.json'),
+    validateFolder: ajv.getSchema('https://github.com/EX-CT/EXFA-Format/schema/folder.schema.json'),
     validateGroup: ajv.getSchema('https://github.com/EX-CT/EXFA-Format/schema/group.schema.json'),
     validateLibrary: ajv.getSchema('https://github.com/EX-CT/EXFA-Format/schema/library.schema.json'),
     validateLibraryIndex: ajv.getSchema('https://github.com/EX-CT/EXFA-Format/schema/library-index.schema.json'),

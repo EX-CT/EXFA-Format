@@ -4,6 +4,13 @@
   "$defs": {
     "opaqueId": { "type": "string" },
     "typeId": { "type": "integer", "minimum": 0 },
+    "translations": {
+      "description": "The author's texts in other languages, by BCP 47 tag (docs/levels.md §6).",
+      "type": "object",
+      "additionalProperties": { "type": "object", "properties": {
+        "name": { "type": "string" }, "notes": { "type": "string" }, "warning": { "type": "string" }, "note": { "type": "string" }
+      }, "additionalProperties": true }
+    },
     "unknownObject": { "type": "object", "additionalProperties": true },
     "origin": {
       "description": "Where an installed record came from (docs/sharing.md §5).",

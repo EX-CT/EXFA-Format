@@ -151,6 +151,9 @@ fn directories_left_empty_are_removed_and_nothing_temporary_stays() {
     assert!(folder.0.join("PvP/Frigates").is_dir());
     library.fits.get_mut("app-basic").unwrap().folder = None;
     fs::write(folder.0.join(".left.exfa-tmp"), "half a fi").unwrap();
+    let base = sync_directory(&folder.0, Some(&base), &library, Prefer::Disk).unwrap().folder;
+    assert!(folder.0.join("PvP/Frigates/_folder.json").is_file(), "a described set stays when it is empty");
+    library.folder_info.clear();
     sync_directory(&folder.0, Some(&base), &library, Prefer::Disk).unwrap();
     assert!(!folder.0.join("PvP").exists());
     assert_eq!(folder.files().keys().filter(|path| path.ends_with(".exfa-tmp")).count(), 1, "only the one that was there");

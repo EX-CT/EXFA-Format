@@ -9,6 +9,8 @@
     "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
     "name": { "type": "string" },
     "notes": { "type": "string" },
+    "warning": { "type": "string" },
+    "i18n": { "$ref": "common.schema.json#/$defs/translations" },
     "tags": { "type": "array", "items": { "type": "string" } },
     "folder": { "type": "string" },
     "origin": { "$ref": "common.schema.json#/$defs/origin" },
@@ -115,25 +117,55 @@
       "properties": {
         "booster_fit_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/opaqueId" } },
         "projected_fits": { "type": "array", "items": { "type": "object", "required": ["fit_id", "amount", "distance_m"], "properties": {
-          "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "amount": { "type": "number" }, "distance_m": { "type": ["number", "null"] }
+          "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "variant_id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "amount": { "type": "number" }, "distance_m": { "type": ["number", "null"] }
         }, "additionalProperties": true } }
       },
       "additionalProperties": true
     },
+    "alternatives": { "$ref": "#/$defs/alternatives" },
+    "branches": { "$ref": "#/$defs/branches" },
+    "active_branch": { "type": ["string", "null"] },
+    "history": { "$ref": "#/$defs/history" },
+    "versions": { "$ref": "#/$defs/versions" },
+    "main": { "type": "object", "properties": {
+      "name": { "type": "string" }, "notes": { "type": "string" }, "warning": { "type": "string" }, "i18n": { "$ref": "common.schema.json#/$defs/translations" }
+    }, "additionalProperties": true },
+    "variants": { "type": "array", "items": { "type": "object", "required": ["id", "name", "fit", "alternatives", "branches", "history"], "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "name": { "type": "string" }, "notes": { "type": "string" }, "warning": { "type": "string" },
+      "i18n": { "$ref": "common.schema.json#/$defs/translations" }, "created": { "type": "string" }, "modified": { "type": "string" },
+      "fit": { "$ref": "#/properties/fit" }, "alternatives": { "$ref": "#/$defs/alternatives" }, "branches": { "$ref": "#/$defs/branches" },
+      "active_branch": { "type": ["string", "null"] }, "versions": { "$ref": "#/$defs/versions" }, "history": { "$ref": "#/$defs/history" }
+    }, "additionalProperties": true } },
+    "relations": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "target"], "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "kind": { "type": "string" }, "note": { "type": "string" },
+      "target": { "type": "object", "required": ["kind", "id"], "properties": {
+        "kind": { "type": "string" }, "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "variant_id": { "$ref": "common.schema.json#/$defs/opaqueId" }
+      }, "additionalProperties": true }
+    }, "additionalProperties": true } },
+    "ui": { "type": "object", "additionalProperties": true }
+  },
+  "additionalProperties": true,
+  "$defs": {
     "alternatives": { "type": "array", "items": { "type": "object", "required": ["id", "options"], "properties": {
-      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "options": { "type": "array", "items": { "type": "object", "required": ["type_id"], "properties": {
-        "type_id": { "$ref": "common.schema.json#/$defs/typeId" }, "charge_type_id": { "type": ["integer", "null"] }, "quantity": { "type": ["integer", "null"] }
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "list": { "enum": ["implants", "boosters"] }, "name": { "type": "string" }, "note": { "type": "string" },
+      "i18n": { "$ref": "common.schema.json#/$defs/translations" },
+      "options": { "type": "array", "items": { "type": "object", "required": ["type_id"], "properties": {
+        "type_id": { "$ref": "common.schema.json#/$defs/typeId" }, "charge_type_id": { "type": ["integer", "null"] }, "quantity": { "type": ["integer", "null"] },
+        "state": { "enum": ["offline", "online", "active", "overheated"] }, "mutation": { "anyOf": [{ "$ref": "common.schema.json#/$defs/mutation" }, { "type": "null" }] }, "side_effects": { "type": "array", "items": { "type": "integer" } },
+        "reason": { "type": "string" }, "note": { "type": "string" }, "i18n": { "$ref": "common.schema.json#/$defs/translations" }
       }, "additionalProperties": true } }
     }, "additionalProperties": true } },
     "branches": { "type": "array", "items": { "type": "object", "required": ["id", "name", "picks"], "properties": {
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "name": { "type": "string" }, "note": { "type": "string" },
       "picks": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
     }, "additionalProperties": true } },
-    "active_branch": { "type": ["string", "null"] },
     "history": { "type": "array", "maxItems": 50, "items": { "type": "object", "required": ["at", "fit"], "properties": {
       "at": { "type": "string" }, "by": { "type": "string" }, "fit": { "$ref": "#/properties/fit" }, "note": { "type": "string" }
     }, "additionalProperties": true } },
-    "ui": { "type": "object", "additionalProperties": true }
-  },
-  "additionalProperties": true
+    "versions": { "type": "array", "items": { "type": "object", "required": ["id", "name", "at", "fit", "alternatives", "branches"], "properties": {
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "name": { "type": "string" }, "at": { "type": "string" }, "by": { "type": "string" }, "notes": { "type": "string" },
+      "i18n": { "$ref": "common.schema.json#/$defs/translations" },
+      "fit": { "$ref": "#/properties/fit" }, "alternatives": { "$ref": "#/$defs/alternatives" }, "branches": { "$ref": "#/$defs/branches" }
+    }, "additionalProperties": true } }
+  }
 }

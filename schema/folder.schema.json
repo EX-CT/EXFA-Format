@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/EX-CT/EXFA-Format/schema/folder.schema.json",
+  "title": "Description of a collection or set (_folder.json)",
+  "type": "object",
+  "required": ["format"],
+  "properties": {
+    "format": { "const": "exfa/folder@1" },
+    "name": { "type": "string" },
+    "notes": { "type": "string" },
+    "order": { "type": "number" },
+    "i18n": { "$ref": "common.schema.json#/$defs/translations" },
+    "created": { "type": "string" },
+    "modified": { "type": "string" }
+  },
+  "additionalProperties": true
+}

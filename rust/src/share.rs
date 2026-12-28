@@ -1,6 +1,9 @@
 //! Sharing fits with other people: docs/sharing.md. Works on JSON values, step by step like ts/src/share.ts.
 use crate::digest::{canonical_text, record_value_digest, sorted_keys, to_value};
-use crate::package::{package_fit, package_group};
+use crate::branches::default_fit_value;
+use crate::files::safe_folder;
+use crate::package::{package_fit, package_folder, package_group};
+use crate::places::{folder_info, in_folder};
 use crate::types::{Library, Package, PackageRootKind};
 use crate::util;
 use crate::FormatError;
@@ -14,6 +17,9 @@ fn text(value: &Value) -> &str {
 }
 fn items(value: &Value) -> &[Value] {
     value.as_array().map(Vec::as_slice).unwrap_or_default()
+}
+fn items_mut<'a>(record: &'a mut Value, key: &str) -> impl Iterator<Item = &'a mut Value> {
+    record.get_mut(key).and_then(Value::as_array_mut).into_iter().flatten()
 }
 fn has(map: &Value, key: &str) -> bool {
     map.as_object().is_some_and(|map| map.contains_key(key))
@@ -43,8 +49,12 @@ pub enum Characters {
 }
 
 const FIT: &[&str] = &[
-    "format", "id", "name", "notes", "tags", "sde", "fit", "refs", "links", "alternatives", "branches", "active_branch", "origin",
+    "format", "id", "name", "notes", "warning", "i18n", "tags", "sde", "main", "fit", "refs", "links", "alternatives", "branches", "active_branch",
+    "versions", "variants", "origin",
 ];
+const VARIANT: &[&str] = &["id", "name", "notes", "warning", "i18n", "fit", "alternatives", "branches", "active_branch", "versions"];
+const VERSION: &[&str] = &["id", "name", "at", "notes", "i18n", "fit", "alternatives", "branches"];
+const FOLDER: &[&str] = &["format", "name", "notes", "order", "i18n"];
 const GROUP: &[&str] = &["format", "id", "name", "notes", "tags", "actors", "relations", "origin"];
 const CHARACTER: &[&str] = &["id", "name", "default_level", "levels", "security_status", "alpha_clone", "builtin"];
 const PATTERN: &[&str] = &["id", "name", "em", "thermal", "kinetic", "explosive", "builtin"];
@@ -61,14 +71,28 @@ fn pick_all(map: &Value, fields: &[&str]) -> Value {
     Value::Object(keys(map).into_iter().map(|id| { let record = pick(&map[&id], fields); (id, record) }).collect())
 }
 
+fn pick_list(record: &mut Value, key: &str, fields: &[&str]) {
+    for item in items_mut(record, key) {
+        *item = pick(item, fields);
+    }
+}
+/// Whether the fit, and the variant if one is named, is there.
+fn refers_to(fits: &Value, item: &Value) -> bool {
+    let id = text(&item["fit_id"]);
+    has(fits, id) && (item["variant_id"].is_null() || items(&fits[id]["variants"]).iter().any(|variant| variant["id"] == item["variant_id"]))
+}
+fn folder_has_records(library: &Value, root: &str) -> bool {
+    [&library["fits"], &library["groups"]].into_iter().filter_map(Value::as_object).flat_map(Map::values).any(|record| in_folder(text(&record["folder"]), root))
+}
+
 /// Brings a package into the form that may leave the computer (docs/sharing.md §2). A `publication` is removed.
 pub fn clean_package(package: &Package, characters: Characters) -> Result<Package, FormatError> {
     let from = to_value(&package.library);
     let mut fits = pick_all(&from["fits"], FIT);
-    let groups = pick_all(&from["groups"], GROUP);
+    let mut groups = pick_all(&from["groups"], GROUP);
     let mut scenarios = pick_all(&from["scenarios"], SCENARIO);
     for id in keys(&scenarios) {
-        if scenarios[&id]["target"]["fit_id"].as_str().is_some_and(|fit| !has(&fits, fit)) {
+        if scenarios[&id]["target"]["fit_id"].is_string() && !refers_to(&fits, &scenarios[&id]["target"]) {
             remove(&mut scenarios, &id);
         }
     }
@@ -104,14 +128,38 @@ pub fn clean_package(package: &Package, characters: Characters) -> Result<Packag
         let kept = |list: &Value, test: &dyn Fn(&Value) -> bool| Value::Array(items(list).iter().filter(|item| test(item)).cloned().collect());
         document["refs"]["scenario_ids"] = kept(&document["refs"]["scenario_ids"], &|item| has(&scenarios, text(item)));
         document["links"]["booster_fit_ids"] = kept(&document["links"]["booster_fit_ids"], &|item| has(&known, text(item)));
-        document["links"]["projected_fits"] = kept(&document["links"]["projected_fits"], &|item| has(&known, text(&item["fit_id"])));
+        document["links"]["projected_fits"] = kept(&document["links"]["projected_fits"], &|item| refers_to(&known, item));
         document["history"] = json!([]);
+        pick_list(document, "versions", VERSION);
+        pick_list(document, "variants", VARIANT);
+        for variant in items_mut(document, "variants") {
+            pick_list(variant, "versions", VERSION);
+            variant["history"] = json!([]);
+        }
     }
     for id in keys(&groups) {
         let group = &groups[&id];
-        if let Some(actor) = items(&group["actors"]).iter().find(|actor| !has(&fits, text(&actor["fit_id"]))) {
+        if let Some(actor) = items(&group["actors"]).iter().find(|actor| !refers_to(&fits, actor)) {
             let message = format!("The group \"{}\" uses a fit that does not exist ({}).", text(&group["name"]), text(&actor["fit_id"]));
             return Err(FormatError::new("MISSING_RECORD", message));
+        }
+    }
+    // Where things are is the user's business, unless a place is what they share.
+    let mut infos = Map::new();
+    if package.root.kind == PackageRootKind::Folder {
+        for (map, own) in [(&mut fits, &from["fits"]), (&mut groups, &from["groups"])] {
+            for id in keys(map) {
+                let folder = text(&own[&id]["folder"]);
+                if in_folder(folder, &package.root.id) {
+                    map[&id]["folder"] = json!(safe_folder(folder));
+                }
+            }
+        }
+        for folder in keys(&from["folder_info"]).into_iter().filter(|folder| in_folder(folder, &package.root.id)) {
+            let key = safe_folder(&folder);
+            if infos.keys().all(|held| held.to_lowercase() != key.to_lowercase()) {
+                infos.insert(key, pick(&from["folder_info"][&folder], FOLDER));
+            }
         }
     }
     let value = json!({
@@ -121,17 +169,18 @@ pub fn clean_package(package: &Package, characters: Characters) -> Result<Packag
             "format": "exfa/library@1", "folders": [], "fits": fits, "characters": shared,
             "damage_patterns": pick_all(&from["damage_patterns"], PATTERN),
             "target_profiles": pick_all(&from["target_profiles"], PROFILE),
-            "scenarios": scenarios, "fleets": {}, "groups": groups,
+            "scenarios": scenarios, "fleets": {}, "groups": groups, "folder_info": infos,
         },
     });
     typed(value)
 }
 
-/// A fit or group with everything it needs, ready to be sent to somebody else.
+/// A fit, a group or everything in a collection or set (`id` is its folder), with all it needs, ready to be sent to somebody else.
 pub fn share_package(library: &Library, kind: PackageRootKind, id: &str, characters: Characters) -> Result<Package, FormatError> {
     let package = match kind {
         PackageRootKind::Fit => library.fits.get(id).map(|document| package_fit(library, document)),
         PackageRootKind::Group => library.groups.get(id).map(|group| package_group(library, group)),
+        PackageRootKind::Folder => Some(package_folder(library, id)).filter(|package| folder_has_records(&to_value(&package.library), id)),
     };
     let package = package.ok_or_else(|| FormatError::new("MISSING_RECORD", format!("There is nothing with the id \"{id}\".")))?;
     clean_package(&package, characters)
@@ -212,6 +261,17 @@ impl Report {
     fn records(&mut self, map: &Value, id: &Value, path: impl Into<String>) {
         if id.as_str().is_some_and(|id| !has(map, id)) {
             self.add("MISSING_RECORD", path);
+        }
+    }
+    /// `at`: where the reference to a fit is.
+    fn fit(&mut self, fits: &Value, item: &Value, at: &str) {
+        if !item["fit_id"].is_string() {
+            return;
+        }
+        if !has(fits, text(&item["fit_id"])) {
+            self.add("MISSING_RECORD", format!("{at}.fit_id"));
+        } else if !refers_to(fits, item) {
+            self.add("MISSING_RECORD", format!("{at}.variant_id"));
         }
     }
     fn urls(&mut self, holder: &Value, path: &str) {
@@ -313,7 +373,12 @@ pub fn check_package(value: &Value) -> Vec<PackageProblem> {
 
     let library = &value["library"];
     let (fits, groups, scenarios) = (&library["fits"], &library["groups"], &library["scenarios"]);
-    report.records(if value["root"]["kind"] == "fit" { fits } else { groups }, &value["root"]["id"], "root.id");
+    match (value["root"]["kind"].as_str(), &value["root"]["id"]) {
+        (Some("folder"), id) if folder_has_records(library, text(id)) => {}
+        (Some("folder"), _) => report.add("MISSING_RECORD", "root.id"),
+        (Some("fit"), id) => report.records(fits, id, "root.id"),
+        (_, id) => report.records(groups, id, "root.id"),
+    }
     for id in keys(fits) {
         let (document, path) = (&fits[&id], format!("library.fits.{id}"));
         for (index, item) in items(&document["refs"]["scenario_ids"]).iter().enumerate() {
@@ -323,14 +388,14 @@ pub fn check_package(value: &Value) -> Vec<PackageProblem> {
             report.records(fits, item, format!("{path}.links.booster_fit_ids[{index}]"));
         }
         for (index, item) in items(&document["links"]["projected_fits"]).iter().enumerate() {
-            report.records(fits, &item["fit_id"], format!("{path}.links.projected_fits[{index}].fit_id"));
+            report.fit(fits, item, &format!("{path}.links.projected_fits[{index}]"));
         }
         report.urls(&document["origin"], &format!("{path}.origin"));
     }
     for id in keys(groups) {
         let path = format!("library.groups.{id}");
         for (index, item) in items(&groups[&id]["actors"]).iter().enumerate() {
-            report.records(fits, &item["fit_id"], format!("{path}.actors[{index}].fit_id"));
+            report.fit(fits, item, &format!("{path}.actors[{index}]"));
         }
         report.urls(&groups[&id]["origin"], &format!("{path}.origin"));
     }
@@ -339,7 +404,7 @@ pub fn check_package(value: &Value) -> Vec<PackageProblem> {
         if ["profile_id", "fit_id", "profile"].iter().all(|key| target[*key].is_null()) {
             report.add("MISSING", path.clone());
         }
-        report.records(fits, &target["fit_id"], format!("{path}.fit_id"));
+        report.fit(fits, target, &path);
     }
     let publication = &value["publication"];
     if publication.is_object() {
@@ -414,6 +479,17 @@ fn site_of(url: &Value) -> String {
     let Some(rest) = after_scheme(text(url)) else { return String::new() };
     let host = rest.split(['/', '?', '#']).next().unwrap_or_default().to_lowercase();
     host.strip_suffix(":443").unwrap_or(&host).to_owned()
+}
+
+/// The present fit of a main or variant goes into the history of its new state, if that is another fit.
+fn carry_history(from: &Value, to: &mut Value, now: &str) {
+    let fit = |record: &Value| canonical_text(&default_fit_value(&record["fit"], &record["alternatives"]));
+    let mut history = items(&from["history"]).to_vec();
+    if fit(from) != fit(to) {
+        history.push(json!({ "at": now, "fit": from["fit"] }));
+        history.drain(..history.len().saturating_sub(MAX_HISTORY));
+    }
+    to["history"] = json!(history);
 }
 
 fn content_of(record: &Value) -> String {
@@ -510,6 +586,7 @@ impl Installer<'_> {
             }
             return record;
         }
+        remove(&mut record, "relations");
         // The character of an installed fit is the user's choice.
         let mine = if plan.mine { self.library["fits"][&plan.id]["refs"]["character_id"].clone() } else { Value::Null };
         record["refs"]["character_id"] =
@@ -633,8 +710,13 @@ pub fn install_package(library: &mut Library, package: &Package, options: &mut I
         }
     }
 
-    let root_map = if package.root.kind == PackageRootKind::Fit { "fits" } else { "groups" };
-    let root = InstalledRecord { kind: package.root.kind.clone(), id: text(&state.place(root_map, &json!(package.root.id))).to_owned() };
+    let folder_root = package.root.kind == PackageRootKind::Folder;
+    let root_id = match package.root.kind {
+        PackageRootKind::Folder => json!(safe_folder(&package.root.id)),
+        PackageRootKind::Fit => state.place("fits", &json!(package.root.id)),
+        PackageRootKind::Group => state.place("groups", &json!(package.root.id)),
+    };
+    let root = InstalledRecord { kind: package.root.kind.clone(), id: text(&root_id).to_owned() };
     let mut result = InstallResult { root, added: Vec::new(), updated: Vec::new(), unchanged: Vec::new(), kept };
     for plan in state.plans.clone() {
         let entry = InstalledRecord { kind: kind_of(plan.map), id: plan.id.clone() };
@@ -661,9 +743,16 @@ pub fn install_package(library: &mut Library, package: &Package, options: &mut I
             }
         }
         let mut record = state.moved(&plan, true);
+        let folder = if folder_root { safe_folder(text(&record["folder"])) } else { String::new() };
         remove(&mut record, "folder");
+        if !folder.is_empty() {
+            record["folder"] = json!(folder);
+        }
         if plan.map == "fits" {
             record["history"] = json!([]);
+            for variant in items_mut(&mut record, "variants") {
+                variant["history"] = json!([]);
+            }
             remove(&mut record, "ui");
         }
         record["created"] = json!(options.now);
@@ -685,12 +774,15 @@ pub fn install_package(library: &mut Library, package: &Package, options: &mut I
                 record["tags"] = json!(tags);
             }
             if plan.map == "fits" {
-                let mut history = items(&mine["history"]).to_vec();
-                if canonical_text(&mine["fit"]) != canonical_text(&record["fit"]) {
-                    history.push(json!({ "at": options.now, "fit": mine["fit"] }));
-                    history.drain(..history.len().saturating_sub(MAX_HISTORY));
+                carry_history(mine, &mut record, &options.now);
+                for variant in items_mut(&mut record, "variants") {
+                    if let Some(held) = items(&mine["variants"]).iter().find(|held| held["id"] == variant["id"]) {
+                        carry_history(held, variant, &options.now);
+                    }
                 }
-                record["history"] = json!(history);
+                if let Some(relations) = mine.get("relations") {
+                    record["relations"] = relations.clone();
+                }
             }
         }
         if published {
@@ -719,5 +811,12 @@ pub fn install_package(library: &mut Library, package: &Package, options: &mut I
     library.damage_patterns.extend(next.damage_patterns);
     library.target_profiles.extend(next.target_profiles);
     library.scenarios.extend(next.scenarios);
+    if folder_root {
+        for (folder, info) in package.library.folder_info.iter().filter(|(folder, _)| in_folder(folder, &package.root.id)) {
+            if folder_info(library, folder).is_none() {
+                library.folder_info.insert(safe_folder(folder), info.clone());
+            }
+        }
+    }
     Ok(result)
 }

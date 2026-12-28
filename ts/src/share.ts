@@ -1,8 +1,11 @@
 // Sharing fits with other people: docs/sharing.md.
+import { defaultFit } from './branches.js';
 import { canonicalText, recordDigest } from './digest.js';
-import { packageFit, packageGroup } from './package.js';
+import { safeFolder } from './files.js';
+import { inFolder, packageFit, packageFolder, packageGroup } from './package.js';
+import { folderInfo } from './places.js';
 import { PACKAGE_SHAPE, type Shape } from './package-shape.js';
-import { FormatError, type FitDocument, type Group, type JsonObject, type Library, type Origin, type Package, type Scenario } from './types.js';
+import { FormatError, type FitDocument, type Group, type JsonObject, type Library, type Origin, type Package, type Scenario, type Variant } from './types.js';
 
 type SharedKind = 'characters' | 'damage_patterns' | 'target_profiles' | 'scenarios';
 const clone = <T>(value: T): T => structuredClone(value);
@@ -11,7 +14,10 @@ const has = (value: object | undefined, key: string) => value !== undefined && O
 // ---------------------------------------------------------------- leaving the library
 
 const KEEP = {
-  fits: ['format', 'id', 'name', 'notes', 'tags', 'sde', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'origin'],
+  fits: ['format', 'id', 'name', 'notes', 'warning', 'i18n', 'tags', 'sde', 'main', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'versions', 'variants', 'origin'],
+  variants: ['id', 'name', 'notes', 'warning', 'i18n', 'fit', 'alternatives', 'branches', 'active_branch', 'versions'],
+  versions: ['id', 'name', 'at', 'notes', 'i18n', 'fit', 'alternatives', 'branches'],
+  folder_info: ['format', 'name', 'notes', 'order', 'i18n'],
   groups: ['format', 'id', 'name', 'notes', 'tags', 'actors', 'relations', 'origin'],
   characters: ['id', 'name', 'default_level', 'levels', 'security_status', 'alpha_clone', 'builtin'],
   damage_patterns: ['id', 'name', 'em', 'thermal', 'kinetic', 'explosive', 'builtin'],
@@ -30,15 +36,22 @@ export interface ShareOptions {
   characters?: 'none' | 'skills';
 }
 
+const folderHasRecords = (library: Library, root: string): boolean =>
+  [...Object.values(library.fits), ...Object.values(library.groups ?? {})].some(({ folder }) => inFolder(folder, root));
+/** Whether the fit, and the variant if one is named, is there. */
+const refersTo = (fits: Record<string, FitDocument>, { fit_id, variant_id }: { fit_id?: unknown; variant_id?: unknown }): boolean =>
+  typeof fit_id === 'string' && has(fits, fit_id) && (variant_id == null || Boolean(fits[fit_id]!.variants?.some(({ id }) => id === variant_id)));
+
 /** Brings a package into the form that may leave the computer (docs/sharing.md §2). A `publication` is removed. */
 export function cleanPackage(pkg: Package, options: ShareOptions = {}): Package {
   const from = pkg.library;
+  const root = { kind: pkg.root.kind, id: pkg.root.id };
   const fits = pickAll(from.fits, 'fits');
   const groups = pickAll(from.groups, 'groups');
   const scenarios = pickAll(from.scenarios, 'scenarios');
   for (const [id, scenario] of Object.entries(scenarios)) {
     const target = scenario.target as JsonObject;
-    if (typeof target?.fit_id === 'string' && !has(fits, target.fit_id)) delete scenarios[id];
+    if (typeof target?.fit_id === 'string' && !refersTo(fits, target)) delete scenarios[id];
   }
 
   const characters: Library['characters'] = {};
@@ -59,27 +72,42 @@ export function cleanPackage(pkg: Package, options: ShareOptions = {}): Package 
     doc.refs.character_id = characterIds.get(character) ?? (has(characters, character) ? character : 'all5');
     doc.refs.scenario_ids = (doc.refs.scenario_ids ?? []).filter((id) => has(scenarios, id));
     doc.links.booster_fit_ids = (doc.links.booster_fit_ids ?? []).filter((id) => has(fits, id));
-    doc.links.projected_fits = (doc.links.projected_fits ?? []).filter((link) => has(fits, link.fit_id));
+    doc.links.projected_fits = (doc.links.projected_fits ?? []).filter((link) => refersTo(fits, link));
     doc.history = [];
+    if (doc.versions) doc.versions = doc.versions.map((version) => pick(version, 'versions'));
+    if (doc.variants) doc.variants = doc.variants.map((variant) => ({ ...pick(variant, 'variants'), history: [], ...(variant.versions ? { versions: variant.versions.map((version) => pick(version, 'versions')) } : {}) }));
   }
   for (const group of Object.values(groups)) {
-    const actor = group.actors.find((item) => !has(fits, item.fit_id));
+    const actor = group.actors.find((item) => !refersTo(fits, item));
     if (actor) throw new FormatError('MISSING_RECORD', `The group "${group.name}" uses a fit that does not exist (${actor.fit_id}).`);
+  }
+  // Where things are is the user's business, unless a place is what they share.
+  const infos: Library['folder_info'] = {};
+  if (root.kind === 'folder') {
+    for (const [own, map] of [[from.fits, fits], [from.groups ?? {}, groups]] as [Record<string, { folder?: string }>, Record<string, { folder?: string }>][]) {
+      for (const [id, record] of Object.entries(map)) if (inFolder(own[id]!.folder, root.id)) record.folder = safeFolder(own[id]!.folder);
+    }
+    for (const folder of Object.keys(from.folder_info ?? {}).sort()) if (inFolder(folder, root.id) && !Object.keys(infos).some((item) => item.toLowerCase() === safeFolder(folder).toLowerCase())) infos[safeFolder(folder)] = pick(from.folder_info![folder]!, 'folder_info');
   }
   return {
     format: 'exfa/package@1',
-    root: { kind: pkg.root.kind, id: pkg.root.id },
+    root,
     library: {
       format: 'exfa/library@1', folders: [], fits, characters,
       damage_patterns: pickAll(from.damage_patterns, 'damage_patterns'),
       target_profiles: pickAll(from.target_profiles, 'target_profiles'),
-      scenarios, fleets: {}, groups,
+      scenarios, fleets: {}, groups, ...(Object.keys(infos).length ? { folder_info: infos } : {}),
     },
   };
 }
 
-/** A fit or group with everything it needs, ready to be sent to somebody else. */
+/** A fit, a group or everything in a collection or set, with all it needs, ready to be sent to somebody else. */
 export function sharePackage(library: Library, root: Package['root'], options: ShareOptions = {}): Package {
+  if (root.kind === 'folder') {
+    const pkg = packageFolder(library, root.id);
+    if (!folderHasRecords(pkg.library, root.id)) throw new FormatError('MISSING_RECORD', `There is nothing in "${root.id}".`);
+    return cleanPackage(pkg, options);
+  }
   const map = root.kind === 'fit' ? library.fits : library.groups;
   if (!has(map, root.id)) throw new FormatError('MISSING_RECORD', `There is no ${root.kind} with the id "${root.id}".`);
   return cleanPackage(root.kind === 'fit' ? packageFit(library, library.fits[root.id]!) : packageGroup(library, library.groups[root.id]!), options);
@@ -157,26 +185,32 @@ export function checkPackage(value: unknown): PackageProblem[] {
   if (problems.length) return problems;
 
   const { root, library, publication } = value as unknown as Package;
-  const fit = (id: unknown, path: string) => { if (typeof id === 'string' && !has(library.fits, id)) report('MISSING_RECORD', path); };
-  if (!has(root.kind === 'fit' ? library.fits : library.groups ?? {}, root.id)) report('MISSING_RECORD', 'root.id');
+  /** `at`: where the reference is, or the path of a plain id. */
+  const fit = (item: unknown, at: string) => {
+    if (typeof item === 'string') { if (!has(library.fits, item)) report('MISSING_RECORD', at); return; }
+    const ref = item as { fit_id?: unknown };
+    if (typeof ref.fit_id !== 'string') return;
+    if (!has(library.fits, ref.fit_id)) report('MISSING_RECORD', `${at}.fit_id`); else if (!refersTo(library.fits, ref)) report('MISSING_RECORD', `${at}.variant_id`);
+  };
+  if (root.kind === 'folder' ? !folderHasRecords(library, root.id) : !has(root.kind === 'fit' ? library.fits : library.groups ?? {}, root.id)) report('MISSING_RECORD', 'root.id');
   const url = (item: unknown, path: string) => { if (typeof item === 'string' && !goodUrl(item)) report('BAD_URL', path); };
   const urls = (item: Partial<Origin> | undefined | null, path: string) => { url(item?.url, `${path}.url`); url(item?.package_url, `${path}.package_url`); };
   for (const id of Object.keys(library.fits).sort()) {
     const { refs, links, origin } = library.fits[id]!, path = `library.fits.${id}`;
     refs.scenario_ids?.forEach((item, index) => { if (!has(library.scenarios ?? {}, item)) report('MISSING_RECORD', `${path}.refs.scenario_ids[${index}]`); });
     links.booster_fit_ids?.forEach((item, index) => fit(item, `${path}.links.booster_fit_ids[${index}]`));
-    links.projected_fits?.forEach((item, index) => fit(item.fit_id, `${path}.links.projected_fits[${index}].fit_id`));
+    links.projected_fits?.forEach((item, index) => fit(item, `${path}.links.projected_fits[${index}]`));
     urls(origin, `${path}.origin`);
   }
   for (const id of Object.keys(library.groups ?? {}).sort()) {
     const { actors, origin } = library.groups[id]!, path = `library.groups.${id}`;
-    actors.forEach((item, index) => fit(item.fit_id, `${path}.actors[${index}].fit_id`));
+    actors.forEach((item, index) => fit(item, `${path}.actors[${index}]`));
     urls(origin, `${path}.origin`);
   }
   for (const id of Object.keys(library.scenarios ?? {}).sort()) {
     const target = library.scenarios[id]!.target as JsonObject, path = `library.scenarios.${id}.target`;
     if (target.profile_id == null && target.fit_id == null && target.profile == null) report('MISSING', path);
-    fit(target.fit_id, `${path}.fit_id`);
+    fit(target, path);
   }
   if (publication) {
     if (publication.revision < 1) report('WRONG_TYPE', 'publication.revision');
@@ -201,7 +235,7 @@ export function parsePackage(text: string): Package {
 export interface InstallOptions { now?: Date; newId?: () => string }
 export interface InstalledRecord { kind: 'fit' | 'group'; id: string }
 export interface InstallResult {
-  root: InstalledRecord;
+  root: { kind: Package['root']['kind']; id: string };
   added: InstalledRecord[];
   updated: InstalledRecord[];
   unchanged: InstalledRecord[];
@@ -213,6 +247,7 @@ const MAX_HISTORY = 50;
 const uid = () => globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
 /** Scheme, host and port of a site; publication ids are unique per site. */
 const siteOf = (url: unknown) => (typeof url === 'string' ? /^https:\/\/[^/?#]+/i.exec(url)?.[0].toLowerCase().replace(/:443$/, '') ?? '' : '');
+const defaultOf = ({ fit, alternatives }: FitDocument | Variant) => defaultFit({ fit, alternatives: alternatives ?? [] });
 const contentOf = (record: JsonObject) => { const { id: _id, builtin: _builtin, ...rest } = record; return canonicalText(rest); };
 
 /** Records of a publication that the user changed, and those that use one of them: a fleet with a changed ship is a changed fleet. */
@@ -293,6 +328,7 @@ export function installPackage(library: Library, pkg: Package, options: InstallO
     record.id = id;
     if (map === 'groups') { for (const actor of (record as Group).actors) actor.fit_id = place('fits', actor.fit_id); return record; }
     const doc = record as FitDocument;
+    delete doc.relations;
     // The character of an installed fit is the user's choice.
     doc.refs.character_id = (mine as FitDocument | undefined)?.refs.character_id ?? shared('characters', doc.refs.character_id, add);
     doc.refs.damage_pattern_id = shared('damage_patterns', doc.refs.damage_pattern_id, add);
@@ -317,7 +353,8 @@ export function installPackage(library: Library, pkg: Package, options: InstallO
     }
   }
 
-  const result: InstallResult = { root: { kind: pkg.root.kind, id: place(pkg.root.kind === 'fit' ? 'fits' : 'groups', pkg.root.id) }, added: [], updated: [], unchanged: [], kept };
+  const folderRoot = pkg.root.kind === 'folder';
+  const result: InstallResult = { root: { kind: pkg.root.kind, id: folderRoot ? safeFolder(pkg.root.id) : place(pkg.root.kind === 'fit' ? 'fits' : 'groups', pkg.root.id) }, added: [], updated: [], unchanged: [], kept };
   for (const plan of plans) {
     const { map, from, id, mine } = plan, entry: InstalledRecord = { kind: kindOf(map), id };
     const origin = (record: FitDocument | Group): Origin => ({
@@ -330,9 +367,9 @@ export function installPackage(library: Library, pkg: Package, options: InstallO
       result.unchanged.push(entry);
       continue;
     }
-    const record = moved(plan, true);
-    delete record.folder;
-    if (map === 'fits') { (record as FitDocument).history = []; delete (record as FitDocument).ui; }
+    const record = moved(plan, true), folder = folderRoot ? safeFolder(record.folder) : '';
+    if (folder) record.folder = folder; else delete record.folder;
+    if (map === 'fits') { const doc = record as FitDocument; doc.history = []; for (const variant of doc.variants ?? []) variant.history = []; delete doc.ui; }
     record.created = now;
     record.modified = now;
     if (mine) {
@@ -341,13 +378,21 @@ export function installPackage(library: Library, pkg: Package, options: InstallO
       if (tags.length) record.tags = tags;
       if (map === 'fits') {
         const old = mine as FitDocument, doc = record as FitDocument;
-        doc.history = old.history ?? [];
-        if (canonicalText(old.fit) !== canonicalText(doc.fit)) doc.history = [...doc.history, { at: now, fit: old.fit }].slice(-MAX_HISTORY);
+        const carry = (from: FitDocument | Variant, to: FitDocument | Variant) => {
+          to.history = from.history ?? [];
+          if (canonicalText(defaultOf(from)) !== canonicalText(defaultOf(to))) to.history = [...to.history, { at: now, fit: from.fit }].slice(-MAX_HISTORY);
+        };
+        carry(old, doc);
+        for (const variant of doc.variants ?? []) { const held = old.variants?.find(({ id }) => id === variant.id); if (held) carry(held, variant); }
+        if (old.relations) doc.relations = old.relations;
       }
     }
     if (publication) record.origin = origin(record);
     maps[map][id] = record;
     (mine ? result.updated : result.added).push(entry);
+  }
+  if (folderRoot) {
+    for (const [folder, info] of Object.entries(source.folder_info ?? {})) if (inFolder(folder, pkg.root.id) && !folderInfo(library, folder)) (library.folder_info ??= {})[safeFolder(folder)] = clone(info);
   }
   return result;
 }

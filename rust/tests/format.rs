@@ -55,7 +55,7 @@ fn applies_the_selected_branch_during_resolution() {
     let request = resolve_with_options(
         &library,
         "complex",
-        ResolveOptions { branch: Some("budget".to_owned()) },
+        ResolveOptions { branch: Some("budget".to_owned()), ..Default::default() },
     ).expect("branch should resolve");
     assert_eq!(request["modules"][0]["type_id"], 2874);
     assert_eq!(request["modules"][1]["type_id"], 2874);

@@ -16,6 +16,7 @@
           "required": ["fit_id"],
           "properties": {
             "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
+            "variant_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
             "resist_mode": { "enum": ["auto", "shield", "armor", "hull", "weighted_average"] }
           },
           "additionalProperties": true

@@ -2903,5 +2903,647 @@
     "INVALID_SERIES"
    ]
   ]
+ },
+ {
+  "name": "a description is a file in its directory",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   }
+  },
+  "edits": [
+   {
+    "op": "put",
+    "kind": "folder_info",
+    "id": "PvP",
+    "value": {
+     "id": "PvP",
+     "format": "exfa/folder@1"
+    }
+   },
+   {
+    "op": "put",
+    "kind": "folder_info",
+    "id": "New/Set",
+    "value": {
+     "id": "New/Set",
+     "format": "exfa/folder@1",
+     "name": "Set"
+    }
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": null,
+   "New/Set/_folder.json": "Set"
+  },
+  "written": [
+   "New/Set/_folder.json",
+   "PvP/_folder.json"
+  ],
+  "removed": []
+ },
+ {
+  "name": "a description is read, changed and removed",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": {
+    "format": "exfa/folder@1",
+    "name": "PvP"
+   },
+   "Gone/_folder.json": {
+    "format": "exfa/folder@1"
+   },
+   "_folder.json": {
+    "format": "exfa/folder@1",
+    "name": "My library",
+    "x": 1
+   }
+  },
+  "edits": [
+   {
+    "op": "set",
+    "kind": "folder_info",
+    "id": "PvP",
+    "values": {
+     "name": "PVP"
+    }
+   },
+   {
+    "op": "delete",
+    "kind": "folder_info",
+    "id": "Gone"
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": "PVP",
+   "_folder.json": "My library"
+  },
+  "written": [
+   "PvP/_folder.json"
+  ],
+  "removed": [
+   "Gone/_folder.json"
+  ]
+ },
+ {
+  "name": "two spellings of a folder have one description",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": {
+    "format": "exfa/folder@1",
+    "name": "PvP"
+   }
+  },
+  "edits": [
+   {
+    "op": "put",
+    "kind": "folder_info",
+    "id": "pvp",
+    "value": {
+     "id": "pvp",
+     "format": "exfa/folder@1",
+     "name": "other"
+    }
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": "PvP"
+  },
+  "written": [],
+  "removed": []
+ },
+ {
+  "name": "only the spelling of a described folder changes",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": {
+    "format": "exfa/folder@1",
+    "name": "PvP"
+   }
+  },
+  "edits": [
+   {
+    "op": "delete",
+    "kind": "folder_info",
+    "id": "PvP"
+   },
+   {
+    "op": "put",
+    "kind": "folder_info",
+    "id": "pvp",
+    "value": {
+     "id": "pvp",
+     "format": "exfa/folder@1",
+     "name": "PVP"
+    }
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": "PVP"
+  },
+  "removed": []
+ },
+ {
+  "name": "a directory renamed by the user takes its description along",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": {
+    "format": "exfa/folder@1",
+    "notes": "n"
+   }
+  },
+  "outside": {
+   "remove": [
+    "PvP/_folder.json",
+    "PvP/Rifter.a.exfa.json"
+   ],
+   "write": {
+    "Fights/_folder.json": {
+     "format": "exfa/folder@1",
+     "notes": "n"
+    },
+    "Fights/Rifter.a.exfa.json": {
+     "format": "exfa/fit@1",
+     "id": "a",
+     "name": "Rifter",
+     "modified": "2026-12-01T00:00:00.000Z",
+     "fit": {
+      "ship": {
+       "type_id": 587
+      }
+     }
+    }
+   }
+  },
+  "files": {
+   "library.exfa.json": null,
+   "Merlin.b.exfa.json": "Merlin",
+   "Fights/Rifter.a.exfa.json": "Rifter",
+   "Fights/_folder.json": null
+  },
+  "folders": {
+   "a": "Fights"
+  },
+  "written": [],
+  "removed": []
+ },
+ {
+  "name": "both edited a description: the disk is not overwritten",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": {
+    "format": "exfa/folder@1"
+   }
+  },
+  "outside": {
+   "write": {
+    "PvP/_folder.json": {
+     "format": "exfa/folder@1",
+     "name": "Outside"
+    }
+   }
+  },
+  "edits": [
+   {
+    "op": "set",
+    "kind": "folder_info",
+    "id": "PvP",
+    "values": {
+     "name": "Mine"
+    }
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": "Outside"
+  },
+  "conflicts": [
+   [
+    "folder_info",
+    "PvP",
+    "disk"
+   ]
+  ],
+  "written": []
+ },
+ {
+  "name": "damaged and later descriptions are reported and left alone",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": "{",
+   "A/_folder.json": {
+    "format": "exfa/folder@2"
+   },
+   "B/_folder.json": {},
+   "groups/_folder.json": {
+    "format": "exfa/folder@1",
+    "name": "Groups"
+   }
+  },
+  "edits": [
+   {
+    "op": "put",
+    "kind": "folder_info",
+    "id": "PvP",
+    "value": {
+     "id": "PvP",
+     "format": "exfa/folder@1",
+     "name": "Mine"
+    }
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": null,
+   "A/_folder.json": null,
+   "B/_folder.json": null,
+   "groups/_folder.json": "Groups"
+  },
+  "problems": [
+   [
+    "A/_folder.json",
+    "UNSUPPORTED_VERSION"
+   ],
+   [
+    "PvP/_folder.json",
+    "INVALID_FOLDER"
+   ]
+  ],
+  "written": [],
+  "raw": {
+   "PvP/_folder.json": "{"
+  }
+ },
+ {
+  "name": "a description whose file gets damaged is not lost",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "PvP/_folder.json": {
+    "format": "exfa/folder@1",
+    "name": "PvP"
+   }
+  },
+  "outside": {
+   "write": {
+    "PvP/_folder.json": "<<<<<<< HEAD"
+   }
+  },
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin",
+   "PvP/_folder.json": null
+  },
+  "problems": [
+   [
+    "PvP/_folder.json",
+    "INVALID_FOLDER"
+   ]
+  ],
+  "written": [],
+  "removed": [],
+  "raw": {
+   "PvP/_folder.json": "<<<<<<< HEAD"
+  }
+ },
+ {
+  "name": "variants, versions and relations stay in the file of the fit",
+  "start": {
+   "library.exfa.json": {
+    "format": "exfa/library-index@1",
+    "folders": [],
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {}
+   },
+   "PvP/Rifter.a.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "a",
+    "name": "Rifter",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    }
+   },
+   "Merlin.b.exfa.json": {
+    "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Merlin",
+    "modified": "2026-12-01T00:00:00.000Z",
+    "fit": {
+     "ship": {
+      "type_id": 587
+     }
+    },
+    "variants": [
+     {
+      "id": "v",
+      "name": "V",
+      "x": 1,
+      "fit": {
+       "ship": {
+        "type_id": 587
+       }
+      },
+      "versions": [
+       {
+        "id": "1",
+        "name": "V1",
+        "at": "2026-12-01T00:00:00.000Z"
+       }
+      ]
+     }
+    ],
+    "relations": [
+     {
+      "id": "r",
+      "kind": "annoys",
+      "target": {
+       "kind": "fit",
+       "id": "gone"
+      }
+     }
+    ]
+   }
+  },
+  "edits": [
+   {
+    "op": "set",
+    "kind": "fits",
+    "id": "b",
+    "values": {
+     "notes": "x"
+    }
+   }
+  ],
+  "files": {
+   "library.exfa.json": null,
+   "PvP/Rifter.a.exfa.json": "Rifter",
+   "Merlin.b.exfa.json": "Merlin"
+  },
+  "notes": {
+   "b": "x"
+  },
+  "written": [
+   "Merlin.b.exfa.json"
+  ]
  }
 ]

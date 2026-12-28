@@ -1,4 +1,4 @@
-import { applyBranch } from './branches.js';
+import { referencedFit, selectLoadout } from './loadout.js';
 import { resolveFit } from './resolve.js';
 import type {
   FitRequest, FitRequestProjected, FitRequestScenario, Group, GroupRelation, GroupSide, JsonObject, Library,
@@ -287,18 +287,26 @@ export function compileGroup(library: Library, group: Group, options: ResolveOpt
       diagnostics.push({ code: 'FIT_MISSING', severity: 'error', message: `actor '${actor.id}': fit not found: '${actor.fit_id}'`, actor_id: actor.id });
       continue;
     }
-    const doc = options.branch ? applyBranch(original, options.branch) : original;
+    const variant = actor.variant_id ? original.variants?.find(({ id }) => id === actor.variant_id) : undefined;
+    const selected = referencedFit(library, actor.fit_id, actor.variant_id);
+    if (!selected) {
+      diagnostics.push({ code: 'VARIANT_MISSING', severity: 'error', message: `actor '${actor.id}': '${original.name}' has no variant '${actor.variant_id}'`, actor_id: actor.id });
+      continue;
+    }
+    // A set of choices belongs to one main or variant; it is used by the actors that have it.
+    const doc = options.branch && (!variant || selected.branches.some(({ id }) => id === options.branch)) ? selectLoadout(selected, { branch: options.branch }) : selected;
+    const label = actor.label ?? (variant ? `${doc.name}, ${variant.name}` : doc.name);
     const linked = Boolean(doc.links.booster_fit_ids?.length || doc.links.projected_fits?.length)
       || Object.values(library.fleets).some((fleet) => fleet.members.some((member) => member.fit_id === doc.id)
         && fleet.members.some((member) => member.role === 'command' && member.fit_id !== doc.id));
     if (linked) {
       diagnostics.push({
         code: 'LINKS_IGNORED', severity: 'info', actor_id: actor.id,
-        message: `actor '${actor.label ?? doc.name}': the fit's own boosters and projected fits are not used inside a group`,
+        message: `actor '${label}': the fit's own boosters and projected fits are not used inside a group`,
       });
     }
     actors.push({
-      id: actor.id, label: actor.label ?? doc.name, fit_id: doc.id,
+      id: actor.id, label, fit_id: doc.id,
       ...(actor.side !== undefined ? { side: actor.side } : {}), ...(actor.count !== undefined ? { count: actor.count } : {}),
       request: resolveFit(doc.fit, { library, depth: 0, refs: doc.refs }),
     });

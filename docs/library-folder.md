@@ -13,13 +13,18 @@ have two programs open on it. None of that may lose a fit.
 <library>/
   library.exfa.json              shared records: characters, profiles, scenarios, fleets, folder list
   Merlin.8f2c.exfa.json          a fit
-  PvP/Frigates/
-    Rifter.a71b.exfa.json        a fit in the folder PvP/Frigates
+  Incursion/                     a collection
+    _folder.json                 what the collection is about
+    TLA/                         a set in it
+      _folder.json
+      Paladin DPS.a71b.exfa.json a fit with its variants and versions
   groups/
     5d0e.json                    a group (fleet and opponents)
   series/
-    7c1e.json                    a series of fits (docs/series.md)
+    7c1e.json                    a series of fits (docs/series.md, superseded)
 ```
+
+What collections, sets, fits, variants and versions are is in [`levels.md`](levels.md).
 
 | file | content |
 |---|---|
@@ -27,10 +32,13 @@ have two programs open on it. None of that may lose a fit.
 | `**/*.exfa.json` | one `exfa/fit@1` document each |
 | `groups/*.json` | one `exfa/group@1` document each |
 | `series/*.json` | one `exfa/series@1` document each |
+| `**/_folder.json` | one `exfa/folder@1` document: describes the directory it is in; at the top, the whole library |
 
 - UTF-8 JSON, two-space indent, `\n` line ends, newline at the end. Readers MUST also accept a byte order mark and `\r\n`.
 - **The `id` inside the document is its identity.** The file name is only for people; readers MUST NOT take anything from it.
-- **The directory is the folder of a fit.** The document does not repeat it. Folders without fits are listed in `folders` of the index.
+- **The directory is the folder of a fit.** The document does not repeat it. Folders without fits are listed in `folders` of the index, or have a `_folder.json`.
+- **A `_folder.json` belongs to its directory**, so it moves along when the user renames or moves the directory. In memory it is in `library.folder_info`, with
+  the folder as its key. Programs create at most two levels and read deeper ones.
 - Everything has one place. Groups and series are not repeated in the index (format package 1.3 and older did; see §6).
 - Key order carries no meaning. Unknown fields MUST be kept.
 - Any other file is ignored and MUST be left alone. Directories whose name starts with `.` (`.git`, `.stversions`) are not read.
@@ -61,7 +69,7 @@ write or remove it.
 
 | code | meaning |
 |---|---|
-| `INVALID_LIBRARY_INDEX`, `INVALID_FIT_DOCUMENT`, `INVALID_GROUP`, `INVALID_SERIES` | not JSON, or not the expected shape |
+| `INVALID_LIBRARY_INDEX`, `INVALID_FIT_DOCUMENT`, `INVALID_GROUP`, `INVALID_SERIES`, `INVALID_FOLDER` | not JSON, or not the expected shape |
 | `UNREADABLE` | not text, or the system refuses to read it |
 | `MISSING_FIT_ID`, `MISSING_GROUP_ID`, `MISSING_SERIES_ID` | the document has no id |
 | `UNSUPPORTED_VERSION` | written by a later version (`exfa/fit@2`) |
@@ -79,7 +87,7 @@ A later version of `library.exfa.json` makes the whole folder read-only for this
 The program keeps what it last read or wrote as the **base** and compares three states: base, disk, memory.
 
 1. Read the folder again.
-2. Merge record by record (each fit, group, series, character, … on its own):
+2. Merge record by record (each fit, group, series, folder description, character, … on its own):
 
    | disk | memory | result |
    |---|---|---|
@@ -114,13 +122,14 @@ gets the focus. It then saves (§4), which takes the changes over. It MUST NOT r
 
 ## 6. Versions
 
-`exfa/library-index@1`, `exfa/fit@1`, `exfa/group@1` and `exfa/series@1` stay as they are; these rules are for programs and need no
+`exfa/library-index@1`, `exfa/fit@1`, `exfa/group@1`, `exfa/series@1` and `exfa/folder@1` stay as they are; these rules are for programs and need no
 conversion. Two things from format package 1.3 and older are cleaned up:
 
 - Groups in the index: a group file wins over them, the others move to `groups/` with the first save.
 - Files left behind by renaming a fit: they show up as `DUPLICATE_ID`.
 
-Programs with format package 1.4 and older do not know `series/`. They ignore the files and leave them alone.
+Programs with format package 1.4 and older do not know `series/`, those with 1.5 and older not `_folder.json`. They ignore the files and leave them alone. When
+such a program renames a folder, the description stays behind in the old directory. Variants and versions are inside the fit file, where older programs keep them.
 
 A change that older programs would misread gets a new number (`@2`).
 

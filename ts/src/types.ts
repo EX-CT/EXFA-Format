@@ -10,7 +10,7 @@ export interface FitModule extends JsonObject {
   spool?: number | null; group?: number | null; alt_id?: string | null;
 }
 export interface FitDrone extends JsonObject { id?: string; type_id: number; quantity: number; active: number; mutation?: Mutation | null; alt_id?: string | null }
-export interface FitFighter extends JsonObject { id?: string; type_id: number; quantity: number; active: boolean; abilities?: number[] | null }
+export interface FitFighter extends JsonObject { id?: string; type_id: number; quantity: number; active: boolean; abilities?: number[] | null; alt_id?: string | null }
 export interface FitCargo extends JsonObject { id?: string; type_id: number; quantity: number; alt_id?: string | null }
 export type ProjectedItem =
   | ({ kind: 'module'; type_id: number; state?: ModState; charge_type_id?: number | null; amount: number; distance_m: number | null } & JsonObject)
@@ -31,8 +31,21 @@ export interface Fit {
   [key: string]: unknown;
 }
 
-export interface AlternativeOption extends JsonObject { type_id: number; charge_type_id?: number | null; quantity?: number | null }
-export interface Alternative extends JsonObject { id: string; options: AlternativeOption[] }
+/** The author's texts in other languages, by BCP 47 tag (docs/levels.md §6). */
+export type Translations = Record<string, { name?: string; notes?: string; warning?: string; note?: string; [key: string]: unknown }>;
+/** Why one would switch to an option. Other words are kept and shown as they are. */
+export type AlternativeReason = 'budget' | 'skills' | 'upgrade' | 'situation' | (string & {});
+/** What an option leaves out is as in the first option; `mutation` and `side_effects` are not. */
+export interface AlternativeOption extends JsonObject {
+  type_id: number; charge_type_id?: number | null; quantity?: number | null; state?: ModState; mutation?: Mutation | null; side_effects?: number[];
+  reason?: AlternativeReason; note?: string; i18n?: Translations;
+}
+/** A place in the fit where one of several items can be; the first option is the author's choice (docs/levels.md §4).
+ *  Items refer to it by `alt_id`; implants and boosters cannot, `list` says that one of them is meant. */
+export interface Alternative extends JsonObject {
+  id: string; options: AlternativeOption[]; list?: 'implants' | 'boosters'; name?: string; note?: string; i18n?: Translations;
+}
+/** A named set of choices: alternative id -> position of the option. */
 export interface Branch extends JsonObject { id: string; name: string; note?: string; picks: Record<string, number> }
 /** The fit before a round of changes: when they began and who made them (absent: the user). Newest last. */
 export interface HistoryEntry extends JsonObject { at: string; by?: string; fit: Fit; note?: string }
@@ -44,11 +57,39 @@ export interface Origin extends JsonObject {
   url?: string; package_url?: string;
   digest: string;             // recordDigest right after the installation
 }
+/** A finished state of a main or variant, kept until the user deletes it. Oldest first. */
+export interface Version extends JsonObject {
+  id: string; name: string; at: string; by?: string; notes?: string; i18n?: Translations;
+  fit: Fit; alternatives: Alternative[]; branches: Branch[];
+}
+/** What the main of a fit is called and what there is to say about it. */
+export interface MainInfo extends JsonObject { name?: string; notes?: string; warning?: string; i18n?: Translations }
+/** Another complete fit for the same purpose (docs/levels.md §2). It shares `refs` and `links` with the main. */
+export interface Variant extends JsonObject {
+  id: string; name: string; notes?: string; warning?: string; i18n?: Translations; created?: string; modified?: string;
+  fit: Fit; alternatives: Alternative[]; branches: Branch[]; active_branch?: string | null;
+  versions?: Version[]; history: HistoryEntry[];
+}
+/** `counters`: made to beat the target; `supports`: flies with it; `replaces`: used in its place; `related`: anything
+ *  else. Other words are kept and shown as they are. */
+export type FitRelationKind = 'counters' | 'supports' | 'replaces' | 'related' | (string & {});
+export interface FitRelation extends JsonObject {
+  id: string; kind: FitRelationKind;
+  target: { kind: 'fit' | 'group'; id: string; variant_id?: string; [key: string]: unknown };
+  note?: string;
+}
+/** Describes a collection (`Incursion`) or a set in it (`Incursion/TLA`); the folder is its key in `folder_info`. */
+export interface FolderInfo extends JsonObject {
+  format: 'exfa/folder@1'; name?: string; notes?: string; order?: number; i18n?: Translations; created?: string; modified?: string;
+}
+/** `fit`, `alternatives`, `branches`, `history` and `versions` are the main; `variants` have their own (docs/levels.md). */
 export interface FitDocument extends JsonObject {
   format: 'exfa/fit@1';
   id: string;
   name: string;
   notes?: string;
+  warning?: string;
+  i18n?: Translations;
   tags?: string[];
   folder?: string;
   created?: string;
@@ -56,11 +97,16 @@ export interface FitDocument extends JsonObject {
   sde?: SdeRef;
   fit: Fit;
   refs: { character_id: string; damage_pattern_id: string; target_profile_id: string; scenario_ids: string[]; [key: string]: unknown };
-  links: { booster_fit_ids: string[]; projected_fits: { fit_id: string; amount: number; distance_m: number | null; [key: string]: unknown }[]; [key: string]: unknown };
+  links: { booster_fit_ids: string[]; projected_fits: { fit_id: string; variant_id?: string; amount: number; distance_m: number | null; [key: string]: unknown }[]; [key: string]: unknown };
   alternatives: Alternative[];
   branches: Branch[];
   active_branch?: string | null;
   history: HistoryEntry[];
+  /** Since 1.6, like the three below. */
+  versions?: Version[];
+  main?: MainInfo;
+  variants?: Variant[];
+  relations?: FitRelation[];
   origin?: Origin;
   ui?: Record<string, unknown>;
 }
@@ -76,7 +122,7 @@ export interface TargetProfile extends JsonObject {
 }
 export type ScenarioTarget =
   | { profile_id: string; [key: string]: unknown }
-  | { fit_id: string; resist_mode?: 'auto' | 'shield' | 'armor' | 'hull' | 'weighted_average'; [key: string]: unknown }
+  | { fit_id: string; variant_id?: string; resist_mode?: 'auto' | 'shield' | 'armor' | 'hull' | 'weighted_average'; [key: string]: unknown }
   | { profile: Omit<TargetProfile, 'id' | 'name' | 'builtin'>; [key: string]: unknown };
 export interface Scenario extends JsonObject {
   id: string; name: string; builtin?: boolean; target: ScenarioTarget;
@@ -98,7 +144,7 @@ export interface Fleet extends JsonObject {
 export type GroupRelationKind = 'project' | 'command' | 'attack';
 export type GroupSide = 'friendly' | 'hostile';
 export interface GroupActor extends JsonObject {
-  id: string; fit_id: string; label?: string; role?: string;
+  id: string; fit_id: string; variant_id?: string; label?: string; role?: string;
   side?: GroupSide;           // default 'friendly'
   count?: number;             // identical ships, default 1
 }
@@ -129,7 +175,7 @@ export interface SeriesRelation extends JsonObject {
   target: { kind: 'series' | 'fit' | 'group'; id: string; [key: string]: unknown };
   note?: string;
 }
-/** Fits that belong together, and how they are related (docs/series.md). */
+/** Superseded by variants and relations; still read and kept (docs/series.md). */
 export interface Series extends JsonObject {
   format: 'exfa/series@1'; id: string; name: string;
   notes?: string; tags?: string[]; created?: string; modified?: string;
@@ -142,7 +188,8 @@ export interface Publication extends JsonObject {
 }
 export interface Package extends JsonObject {
   format: 'exfa/package@1';
-  root: { kind: 'fit' | 'group'; id: string };
+  /** `folder`: a collection or set; `id` is the folder. */
+  root: { kind: 'fit' | 'group' | 'folder'; id: string };
   library: Library;          // dependency closure only
   publication?: Publication;
 }
@@ -163,6 +210,8 @@ export interface Library extends JsonObject {
   groups: Record<string, Group>;
   /** Since 1.5. */
   series?: Record<string, Series>;
+  /** Descriptions of collections and sets, by folder. Since 1.6. */
+  folder_info?: Record<string, FolderInfo>;
 }
 export interface FitRequestScenario extends JsonObject {
   id: string;
@@ -217,7 +266,15 @@ export interface FitRequest extends JsonObject {
   scenarios?: FitRequestScenario[];
 }
 export interface ResolveContext { library: Library; depth?: number; document_id?: string; refs?: FitDocument['refs']; links?: FitDocument['links'] }
-export interface ResolveOptions { branch?: string | null }
+export interface ResolveOptions {
+  /** Without it the main. */
+  variant?: string | null;
+  /** A version of the main or variant. */
+  version?: string | null;
+  branch?: string | null;
+  /** Choices among the alternatives, after `branch`. */
+  picks?: Record<string, number>;
+}
 
 export class FormatError extends Error {
   constructor(public readonly code: string, message = code) {

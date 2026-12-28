@@ -251,5 +251,6 @@
       "members": [{ "fit_id": "app-basic" }, { "fit_id": "complex", "from": "app-basic", "note": "costs more" }],
       "relations": [{ "id": "r1", "kind": "counters", "target": { "kind": "group", "id": "group-alpha" }, "note": "kite" }] }
   },
+  "folder_info": { "PvP/Frigates": { "format": "exfa/folder@1", "notes": "Cheap and fast", "order": 1, "i18n": { "zh": { "name": "护卫舰" } } } },
   "future_library_field": { "preserve": true }
 }

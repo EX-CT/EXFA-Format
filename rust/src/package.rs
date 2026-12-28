@@ -1,3 +1,5 @@
+use crate::files::safe_folder;
+use crate::places::{folder_info, in_folder};
 use crate::types::{Character, DamagePattern, FitDocument, Fleet, Group, Library, Package, PackageRoot, PackageRootKind, Scenario, TargetProfile};
 use crate::util::uid;
 use serde_json::{json, Value};
@@ -73,6 +75,12 @@ fn closure_library(library: &Library, out: Closure) -> Library {
             used_folders.insert(folder.clone());
         }
     }
+    let mut places = used_folders.iter().map(|folder| safe_folder(folder).to_lowercase())
+        .flat_map(|folder| [folder.split('/').next().unwrap_or_default().to_owned(), folder]).collect::<HashSet<_>>();
+    let infos = library.folder_info.iter().filter_map(|(folder, info)| {
+        let key = safe_folder(folder);
+        places.remove(&key.to_lowercase()).then(|| (key, info.clone()))
+    }).collect();
     Library {
         format: "exfa/library@1".to_owned(),
         folders: library.folders.iter().filter(|folder| used_folders.contains(*folder)).cloned().collect(),
@@ -84,6 +92,7 @@ fn closure_library(library: &Library, out: Closure) -> Library {
         fleets: BTreeMap::new(),
         groups: out.groups,
         series: BTreeMap::new(),
+        folder_info: infos,
         extra: BTreeMap::new(),
     }
 }
@@ -112,6 +121,27 @@ pub fn package_group(library: &Library, group: &Group) -> Package {
     Package {
         format: "exfa/package@1".to_owned(),
         root: PackageRoot { kind: PackageRootKind::Group, id: group.id.clone(), extra: BTreeMap::new() },
+        library: closure_library(library, out),
+        extra: BTreeMap::new(),
+    }
+}
+
+/// Packages a collection or set: the fits and groups in it, with everything they need.
+pub fn package_folder(library: &Library, folder: &str) -> Package {
+    let mut out = Closure::default();
+    let within = |own: &Option<String>| in_folder(own.as_deref().unwrap_or(""), folder);
+    for document in library.fits.values().filter(|document| within(&document.folder)) {
+        collect_fit(library, document, &mut out);
+    }
+    for group in library.groups.values().filter(|group| within(&group.folder)) {
+        for document in group.actors.iter().filter_map(|actor| library.fits.get(&actor.fit_id)) {
+            collect_fit(library, document, &mut out);
+        }
+        out.groups.insert(group.id.clone(), group.clone());
+    }
+    Package {
+        format: "exfa/package@1".to_owned(),
+        root: PackageRoot { kind: PackageRootKind::Folder, id: safe_folder(folder), extra: BTreeMap::new() },
         library: closure_library(library, out),
         extra: BTreeMap::new(),
     }
@@ -261,6 +291,10 @@ fn remap_entity(key: &str, entity: &mut Value, renames: &HashMap<String, HashMap
                     }
                 }
             }
+            for relation in entity.get_mut("relations").and_then(Value::as_array_mut).into_iter().flatten() {
+                let category = match relation["target"]["kind"].as_str() { Some("fit") => "fits", Some("group") => "groups", _ => continue };
+                remap_str(&mut relation["target"]["id"], get(category));
+            }
         }
         "scenarios" => {
             if let Some(target) = entity.get_mut("target").and_then(Value::as_object_mut) {
@@ -397,6 +431,11 @@ pub fn merge_package(target: &mut Library, package: &Package, policy: MergePolic
     for folder in &package.library.folders {
         if !target.folders.contains(folder) {
             target.folders.push(folder.clone());
+        }
+    }
+    for (folder, info) in &package.library.folder_info {
+        if folder_info(target, folder).is_none() {
+            target.folder_info.insert(folder.clone(), info.clone());
         }
     }
     for (key, id, entity) in &merged {

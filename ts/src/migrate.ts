@@ -48,6 +48,13 @@ function normalizeFit(fitValue: unknown): Fit {
   } as Fit;
 }
 
+/** A variant or version: a fit with its alternatives. */
+function normalizeLoadout(value: unknown): Obj {
+  const source = object(value);
+  return { ...source, fit: normalizeFit(source.fit), alternatives: list(source.alternatives), branches: list(source.branches), ...normalizeVersions(source) };
+}
+const normalizeVersions = (source: Obj): Obj => (source.versions === undefined ? {} : { versions: list(source.versions).map(normalizeLoadout) });
+
 export function migrateFitDocument(value: unknown, fallbackId = ''): FitDocument {
   const source = clone(object(value));
   if (source.format === 'exfa/fit@1') {
@@ -73,7 +80,10 @@ export function migrateFitDocument(value: unknown, fallbackId = ''): FitDocument
       alternatives: list(source.alternatives),
       branches: list(source.branches),
       history: list(source.history),
-    } as FitDocument;
+      ...normalizeVersions(source),
+      ...(source.relations === undefined ? {} : { relations: list(source.relations) }),
+      ...(source.variants === undefined ? {} : { variants: list(source.variants).map((variant) => ({ ...normalizeLoadout(variant), history: list(object(variant).history) })) }),
+    } as unknown as FitDocument;
   }
 
   const known = [
@@ -158,6 +168,7 @@ function normalizeLibrary(source: Obj): Library {
     fleets: record(source.fleets),
     groups: record(source.groups),
     ...(source.series === undefined ? {} : { series: record(source.series) }),
+    ...(source.folder_info === undefined ? {} : { folder_info: record(source.folder_info) }),
   } as Library;
 }
 
@@ -166,7 +177,7 @@ export function migrateLegacyLibrary(value: unknown): Library {
   if (!source.fits || typeof source.fits !== 'object' || Array.isArray(source.fits)) {
     throw new FormatError('INVALID_LIBRARY', 'Legacy library must contain a fits map');
   }
-  const known = ['format', 'fits', 'characters', 'damagePatterns', 'damage_patterns', 'targetProfiles', 'target_profiles', 'folders', 'scenarios', 'fleets', 'groups', 'series'];
+  const known = ['format', 'fits', 'characters', 'damagePatterns', 'damage_patterns', 'targetProfiles', 'target_profiles', 'folders', 'scenarios', 'fleets', 'groups', 'series', 'folder_info'];
   const library = normalizeLibrary({
     ...(source.ui !== undefined ? { ui: source.ui } : {}),
     format: 'exfa/library@1',
@@ -179,6 +190,7 @@ export function migrateLegacyLibrary(value: unknown): Library {
     fleets: source.fleets ?? {},
     groups: source.groups ?? {},
     ...(source.series === undefined ? {} : { series: source.series }),
+    ...(source.folder_info === undefined ? {} : { folder_info: source.folder_info }),
   });
   const unknown = omit(source, known);
   if (Object.keys(unknown).length) {

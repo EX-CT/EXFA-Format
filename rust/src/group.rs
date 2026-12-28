@@ -1,4 +1,6 @@
-use crate::resolve::{apply_branch, resolve_fit, ResolveOptions};
+use crate::branches::apply_branch;
+use crate::loadout::referenced_fit;
+use crate::resolve::{resolve_fit, ResolveOptions};
 use crate::types::{Group, GroupRelation, GroupRelationKind, GroupSide, Library};
 use crate::util::{uid, whole_numbers};
 use crate::FormatError;
@@ -428,11 +430,21 @@ pub fn compile_group(library: &Library, group: &Group, options: &ResolveOptions)
             report.actor(GroupDiagnosticSeverity::Error, "FIT_MISSING", &actor.id, format!("actor '{}': fit not found: '{}'", actor.id, actor.fit_id));
             continue;
         };
-        let document = match &options.branch {
-            Some(branch) => apply_branch(original, branch)?,
-            None => original.clone(),
+        let Some(document) = referenced_fit(library, &actor.fit_id, actor.variant_id.as_deref()) else {
+            let wanted = actor.variant_id.as_deref().unwrap_or_default();
+            report.actor(GroupDiagnosticSeverity::Error, "VARIANT_MISSING", &actor.id, format!("actor '{}': '{}' has no variant '{wanted}'", actor.id, original.name));
+            continue;
         };
-        let label = actor.label.clone().unwrap_or_else(|| document.name.clone());
+        let mut document = document.into_owned();
+        let variant = actor.variant_id.as_deref().and_then(|id| original.variants.iter().find(|variant| variant.id == id));
+        // A set of choices belongs to one main or variant; it is used by the actors that have it.
+        if let Some(branch) = options.branch.as_ref().filter(|id| variant.is_none() || document.branches.iter().any(|branch| branch.id == **id)) {
+            document = apply_branch(&document, branch)?;
+        }
+        let label = actor.label.clone().unwrap_or_else(|| match variant {
+            Some(variant) => format!("{}, {}", document.name, variant.name),
+            None => document.name.clone(),
+        });
         let in_boosted_fleet = library.fleets.values().any(|fleet| fleet.members.iter().any(|member| member.fit_id == document.id)
             && fleet.members.iter().any(|member| member.role == "command" && member.fit_id != document.id));
         if in_boosted_fleet || !document.links.booster_fit_ids.is_empty() || !document.links.projected_fits.is_empty() {
