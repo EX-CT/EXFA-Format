@@ -2,9 +2,11 @@ pub mod digest;
 pub mod files;
 pub mod folder;
 pub mod group;
+pub mod history;
 pub mod migrate;
 pub mod package;
 pub mod resolve;
+pub mod series;
 pub mod share;
 pub mod types;
 mod util;
@@ -42,9 +44,11 @@ pub use group::{
     GroupActorRequest, GroupDiagnostic, GroupDiagnosticSeverity, GroupEngagement, GroupEngagementAttacker,
     GroupSideSummary, GroupSummary,
 };
+pub use history::{record_history, restore_history, MAX_HISTORY};
 pub use migrate::{migrate, migrate_fit_document};
 pub use package::{merge_package, package_fit, package_group, ConflictPolicy, MergePolicy};
 pub use resolve::{resolve, resolve_fit_document, resolve_with_options, scenario_request, ResolveOptions};
+pub use series::{new_series, series_of};
 pub use share::{
     check_package, clean_package, install_package, parse_package, share_package, Characters, InstallOptions, InstallResult,
     InstalledRecord, PackageProblem, MAX_PACKAGE_BYTES,
@@ -54,6 +58,7 @@ pub use types::{
     FitCargo, FitDocument, FitDrone, FitFighter, FitLinks, FitModule, FitOptions, FitRefs,
     Fleet, FleetBuff, FleetMember, Group, GroupActor, GroupRelation, GroupRelationKind, GroupSide,
     HistoryEntry, Library, ModState, Mutation, Origin, Override, Package, PackageRoot, PackageRootKind,
-    Presence, ProjectedFitLink, ProjectedItem, Publication, Scenario, Security, Ship, Slot, SdeRef,
+    Presence, ProjectedFitLink, ProjectedItem, Publication, Scenario, Security, Series, SeriesMember,
+    SeriesRelation, SeriesTarget, Ship, Slot, SdeRef,
     TargetProfile, Workspace,
 };

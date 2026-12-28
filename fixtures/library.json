@@ -246,5 +246,10 @@
       ]
     }
   },
+  "series": {
+    "basics": { "format": "exfa/series@1", "id": "basics", "name": "Basics", "notes": "One idea, two versions", "tags": ["pvp"],
+      "members": [{ "fit_id": "app-basic" }, { "fit_id": "complex", "from": "app-basic", "note": "costs more" }],
+      "relations": [{ "id": "r1", "kind": "counters", "target": { "kind": "group", "id": "group-alpha" }, "note": "kite" }] }
+  },
   "future_library_field": { "preserve": true }
 }

@@ -298,6 +298,9 @@ pub struct Branch {
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct HistoryEntry {
     pub at: String,
+    /// Who made the changes that followed; `None` for the user.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub by: Option<String>,
     pub fit: Fit,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
@@ -633,6 +636,9 @@ pub struct Library {
     pub fleets: BTreeMap<String, Fleet>,
     #[serde(default)]
     pub groups: BTreeMap<String, Group>,
+    /// Since 1.5.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub series: BTreeMap<String, Series>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -690,4 +696,61 @@ impl Package {
     pub fn publication(&self) -> Option<Publication> {
         from_extra(&self.extra, "publication")
     }
+}
+
+/// A fit of a series. `from` is the member it was made from; a member without it is a starting point.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct SeriesMember {
+    pub fit_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub from: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// What a series is related to.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct SeriesTarget {
+    /// `series`, `fit` or `group`.
+    pub kind: String,
+    pub id: String,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct SeriesRelation {
+    pub id: String,
+    /// `counters`: made to beat the target; `supports`: flies with it; `replaces`: used in its place; `related`:
+    /// anything else. Other words are kept and shown as they are.
+    pub kind: String,
+    pub target: SeriesTarget,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// Fits that belong together, and how they are related (docs/series.md).
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct Series {
+    pub format: String,
+    pub id: String,
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tags: Option<Vec<String>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modified: Option<String>,
+    #[serde(default)]
+    pub members: Vec<SeriesMember>,
+    #[serde(default)]
+    pub relations: Vec<SeriesRelation>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
 }

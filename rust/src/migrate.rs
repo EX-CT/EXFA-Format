@@ -195,8 +195,11 @@ fn migrate_legacy_library(value: Value) -> Result<Library, FormatError> {
         "fleets": source.get("fleets").cloned().filter(Value::is_object).unwrap_or_else(|| json!({})),
         "groups": source.get("groups").cloned().filter(Value::is_object).unwrap_or_else(|| json!({})),
     });
+    if let Some(series) = source.get("series").filter(|series| series.is_object()) {
+        library["series"] = series.clone();
+    }
     let extras = unknown_fields(&source, &[
-        "format", "fits", "characters", "damagePatterns", "damage_patterns", "targetProfiles", "target_profiles", "folders", "scenarios", "fleets", "groups",
+        "format", "fits", "characters", "damagePatterns", "damage_patterns", "targetProfiles", "target_profiles", "folders", "scenarios", "fleets", "groups", "series",
     ]);
     if !extras.is_empty() {
         let extra_value = json!({ "library": extras });

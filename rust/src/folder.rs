@@ -1,12 +1,12 @@
 //! A library stored as a folder: read it without losing anything, and write back only what changed.
 //! The rules are in docs/library-folder.md; ts/src/folder.ts implements the same ones.
 use crate::files::{
-    clean_path, fit_text, group_text, index_text, safe_folder, safe_segment, FormatFile, LibraryIndex, PathTable, GROUP_DIR, INDEX_PATH,
+    clean_path, fit_text, group_text, index_text, safe_folder, safe_segment, series_text, FormatFile, LibraryIndex, PathTable, GROUP_DIR, INDEX_PATH, SERIES_DIR,
 };
 use crate::migrate::migrate_fit_document;
-use crate::types::{FitDocument, Group, Library};
+use crate::types::{FitDocument, Group, Library, Series};
 use crate::FormatError;
-use serde::Serialize;
+use serde::{de::DeserializeOwned, Serialize};
 use serde_json::{Map, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
@@ -32,6 +32,7 @@ pub struct LibraryFolder {
     pub texts: BTreeMap<String, String>,
     pub fit_paths: BTreeMap<String, String>,
     pub group_paths: BTreeMap<String, String>,
+    pub series_paths: BTreeMap<String, String>,
     pub problems: Vec<FolderProblem>,
 }
 
@@ -104,11 +105,13 @@ fn read_index(text: &str) -> Result<LibraryIndex, FormatError> {
     serde_json::from_value(value).map_err(|error| FormatError::new("INVALID_LIBRARY_INDEX", format!("{INDEX_PATH}: {error}")))
 }
 
-fn read_group(path: &str, text: &str) -> Result<Option<Group>, FormatError> {
-    let mut value = parse(text, "INVALID_GROUP", path)?;
+/// A document with a directory of its own, named after its id: a group or a series. `None` when it is something else.
+fn read_filed<T: DeserializeOwned>(path: &str, text: &str, kind: &str) -> Result<Option<(String, T)>, FormatError> {
+    let (invalid, prefix) = (format!("INVALID_{}", kind.to_uppercase()), format!("exfa/{kind}@"));
+    let mut value = parse(text, &invalid, path)?;
     let format = value.get("format").and_then(Value::as_str).unwrap_or("").to_owned();
-    if format != "exfa/group@1" {
-        return if is_version_of(&format, "exfa/group@") {
+    if format != format!("{prefix}1") {
+        return if is_version_of(&format, &prefix) {
             Err(FormatError::new("UNSUPPORTED_VERSION", format!("{path}: unsupported format {format}")))
         } else {
             Ok(None)
@@ -116,12 +119,46 @@ fn read_group(path: &str, text: &str) -> Result<Option<Group>, FormatError> {
     }
     let id = value.get("id").and_then(Value::as_str).unwrap_or("").to_owned();
     if id.is_empty() {
-        return Err(FormatError::new("MISSING_GROUP_ID", format!("Group document in {path} has no id")));
+        return Err(FormatError::new(format!("MISSING_{}_ID", kind.to_uppercase()), format!("The document in {path} has no id")));
     }
     if !value.get("name").is_some_and(Value::is_string) {
-        value["name"] = Value::String(id);
+        value["name"] = Value::String(id.clone());
     }
-    serde_json::from_value(value).map(Some).map_err(|error| FormatError::new("INVALID_GROUP", format!("{path}: {error}")))
+    serde_json::from_value(value).map(|document| Some((id, document))).map_err(|error| FormatError::new(invalid, format!("{path}: {error}")))
+}
+
+/// Takes a group or series file over, or reports why not.
+#[allow(clippy::too_many_arguments)]
+fn take_filed<T: DeserializeOwned>(path: &str, text: &str, kind: &str, wanted: fn(&mut PathTable, &str) -> String, modified: fn(&T) -> &str,
+    records: &mut BTreeMap<String, T>, paths: &mut BTreeMap<String, String>, texts: &mut BTreeMap<String, String>,
+    report: &mut dyn FnMut(&str, FormatError, Option<String>)) {
+    let (id, document) = match read_filed::<T>(path, text, kind) {
+        Ok(Some(found)) => found,
+        Ok(None) => return,
+        Err(error) => return report(path, error, None),
+    };
+    if let Some(held) = paths.get(&id).cloned() {
+        let wanted = wanted(&mut PathTable::default(), &id);
+        if !beats(path, modified(&document), &wanted, &held, modified(&records[&id]), &wanted) {
+            return report(path, duplicate(path, &held), Some(id));
+        }
+        report(&held, duplicate(&held, path), Some(id.clone()));
+        texts.remove(&held);
+    }
+    records.insert(id.clone(), document);
+    paths.insert(id, path.to_owned());
+    texts.insert(path.to_owned(), text.to_owned());
+}
+
+fn duplicate(path: &str, winner: &str) -> FormatError {
+    FormatError::new("DUPLICATE_ID", format!("{path} has the same id as {winner}"))
+}
+
+fn group_modified(group: &Group) -> &str {
+    group.extra.get("modified").and_then(Value::as_str).unwrap_or("")
+}
+fn series_modified(series: &Series) -> &str {
+    series.modified.as_deref().unwrap_or("")
 }
 
 fn read_fit(path: &str, text: &str) -> Result<FitDocument, FormatError> {
@@ -177,32 +214,18 @@ pub fn read_folder(files: &[FormatFile]) -> LibraryFolder {
             Err(error) => report(INDEX_PATH, error, None),
         }
     }
-    let duplicate = |path: &str, winner: &str| FormatError::new("DUPLICATE_ID", format!("{path} has the same id as {winner}"));
     for (path, text) in &cleaned {
         let parts = path.split('/').collect::<Vec<_>>();
         if path == INDEX_PATH || parts[..parts.len() - 1].iter().any(|part| part.starts_with('.')) {
             continue;
         }
-        if parts.len() > 1 && parts[0].eq_ignore_ascii_case(GROUP_DIR) && path.ends_with(".json") && !path.ends_with(".exfa.json") {
-            let group = match read_group(path, text) {
-                Ok(Some(group)) => group,
-                Ok(None) => continue,
-                Err(error) => { report(path, error, None); continue; }
-            };
-            let id = group.id.clone();
-            if let Some(held) = folder.group_paths.get(&id).cloned() {
-                let wanted = PathTable::default().group(&id);
-                let modified = |group: &Group| group.extra.get("modified").and_then(Value::as_str).unwrap_or("").to_owned();
-                if !beats(path, &modified(&group), &wanted, &held, &modified(&folder.library.groups[&id]), &wanted) {
-                    report(path, duplicate(path, &held), Some(id));
-                    continue;
-                }
-                report(&held, duplicate(&held, path), Some(id.clone()));
-                folder.texts.remove(&held);
-            }
-            folder.library.groups.insert(id.clone(), group);
-            folder.group_paths.insert(id, path.clone());
-            folder.texts.insert(path.clone(), (*text).to_owned());
+        let filed = parts.len() > 1 && path.ends_with(".json") && !path.ends_with(".exfa.json");
+        if filed && parts[0].eq_ignore_ascii_case(GROUP_DIR) {
+            take_filed(path, text, "group", PathTable::group, group_modified, &mut folder.library.groups, &mut folder.group_paths, &mut folder.texts, &mut report);
+            continue;
+        }
+        if filed && parts[0].eq_ignore_ascii_case(SERIES_DIR) {
+            take_filed(path, text, "series", PathTable::series, series_modified, &mut folder.library.series, &mut folder.series_paths, &mut folder.texts, &mut report);
             continue;
         }
         if !path.ends_with(".exfa.json") {
@@ -351,8 +374,8 @@ pub fn merge_libraries(base: Option<&Library>, disk: &Library, mine: &Library, p
         format: "exfa/library@1".to_owned(),
         folders,
         fits: merge.map("fits", &base.fits, &disk.fits, &mine.fits, same_fit, |fit| fit.modified.as_deref().unwrap_or("")),
-        groups: merge.map("groups", &base.groups, &disk.groups, &mine.groups, Group::eq,
-            |group| group.extra.get("modified").and_then(Value::as_str).unwrap_or("")),
+        groups: merge.map("groups", &base.groups, &disk.groups, &mine.groups, Group::eq, group_modified),
+        series: merge.map("series", &base.series, &disk.series, &mine.series, Series::eq, series_modified),
         characters: merge.records("characters", &base.characters, &disk.characters, &mine.characters),
         damage_patterns: merge.records("damage_patterns", &base.damage_patterns, &disk.damage_patterns, &mine.damage_patterns),
         target_profiles: merge.records("target_profiles", &base.target_profiles, &disk.target_profiles, &mine.target_profiles),
@@ -413,18 +436,30 @@ pub fn plan_folder(disk: &LibraryFolder, next: &Library) -> Result<Vec<FolderCha
     }
     dropped.extend(disk.library.fits.keys().filter(|id| !next.fits.contains_key(*id)).filter_map(|id| disk.fit_paths.get(id)));
 
-    for (id, group) in &next.groups {
-        let path = disk.group_paths.get(id);
-        if path.is_some() && disk.library.groups.get(id) == Some(group) {
-            continue;
+    fn filed<'a, T: PartialEq>(kind: (&BTreeMap<String, T>, &'a BTreeMap<String, String>, &BTreeMap<String, T>), taken: &BTreeSet<&str>,
+        mut path_of: impl FnMut(&str) -> String, text: fn(&T) -> Result<String, FormatError>, dropped: &mut Vec<&'a String>)
+        -> Result<Vec<(String, String)>, FormatError> {
+        let (held, paths, next) = kind;
+        let mut files = Vec::new();
+        for (id, record) in next {
+            let path = paths.get(id);
+            if path.is_some() && held.get(id) == Some(record) {
+                continue;
+            }
+            let target = match path {
+                Some(path) if !taken.contains(path.as_str()) => path.clone(),
+                _ => path_of(id),
+            };
+            files.push((target, text(record)?));
         }
-        let target = match path {
-            Some(path) if !taken.contains(path.as_str()) => path.clone(),
-            _ => paths.group(id),
-        };
-        writes.push(put(target, group_text(group)?));
+        dropped.extend(held.keys().filter(|id| !next.contains_key(*id)).filter_map(|id| paths.get(id)));
+        Ok(files)
     }
-    dropped.extend(disk.library.groups.keys().filter(|id| !next.groups.contains_key(*id)).filter_map(|id| disk.group_paths.get(id)));
+    let groups = (&disk.library.groups, &disk.group_paths, &next.groups);
+    let series = (&disk.library.series, &disk.series_paths, &next.series);
+    let mut files = filed(groups, &taken, |id| paths.group(id), group_text, &mut dropped)?;
+    files.extend(filed(series, &taken, |id| paths.series(id), series_text, &mut dropped)?);
+    writes.extend(files.into_iter().map(|(path, text)| put(path, text)));
 
     if !taken.contains(INDEX_PATH) {
         // Up to 1.3 the index repeated the groups. They have their own files now.
@@ -463,7 +498,7 @@ fn collect(directory: &Path, prefix: &str, files: &mut Vec<FormatFile>, problems
                 Ok(text) => files.push(FormatFile { path: relative, text }),
                 // Removed since the directory was listed.
                 Err(error) if error.kind() == ErrorKind::NotFound => {}
-                Err(error) if name.ends_with(".exfa.json") || prefix.eq_ignore_ascii_case(GROUP_DIR) => problems.push(FolderProblem {
+                Err(error) if name.ends_with(".exfa.json") || prefix.eq_ignore_ascii_case(GROUP_DIR) || prefix.eq_ignore_ascii_case(SERIES_DIR) => problems.push(FolderProblem {
                     message: format!("{relative}: {error}"), path: relative, code: "UNREADABLE".to_owned(), id: None,
                 }),
                 Err(_) => {}
@@ -564,6 +599,12 @@ fn keep_unreadable(disk: &mut LibraryFolder, base: Option<&LibraryFolder>) {
             if let (false, Some(group)) = (disk.group_paths.contains_key(id), base.library.groups.get(id)) {
                 disk.library.groups.insert(id.clone(), group.clone());
                 disk.group_paths.insert(id.clone(), path.clone());
+            }
+        }
+        if let Some((id, path)) = base.series_paths.iter().find(|(_, path)| **path == problem.path) {
+            if let (false, Some(series)) = (disk.series_paths.contains_key(id), base.library.series.get(id)) {
+                disk.library.series.insert(id.clone(), series.clone());
+                disk.series_paths.insert(id.clone(), path.clone());
             }
         }
     }

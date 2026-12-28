@@ -17,18 +17,21 @@ have two programs open on it. None of that may lose a fit.
     Rifter.a71b.exfa.json        a fit in the folder PvP/Frigates
   groups/
     5d0e.json                    a group (fleet and opponents)
+  series/
+    7c1e.json                    a series of fits (docs/series.md)
 ```
 
 | file | content |
 |---|---|
-| `library.exfa.json` | `exfa/library-index@1`: every record that is neither a fit nor a group |
+| `library.exfa.json` | `exfa/library-index@1`: every record without a file of its own |
 | `**/*.exfa.json` | one `exfa/fit@1` document each |
 | `groups/*.json` | one `exfa/group@1` document each |
+| `series/*.json` | one `exfa/series@1` document each |
 
 - UTF-8 JSON, two-space indent, `\n` line ends, newline at the end. Readers MUST also accept a byte order mark and `\r\n`.
 - **The `id` inside the document is its identity.** The file name is only for people; readers MUST NOT take anything from it.
 - **The directory is the folder of a fit.** The document does not repeat it. Folders without fits are listed in `folders` of the index.
-- Everything has one place. Groups are not repeated in the index (format package 1.3 and older did; see §6).
+- Everything has one place. Groups and series are not repeated in the index (format package 1.3 and older did; see §6).
 - Key order carries no meaning. Unknown fields MUST be kept.
 - Any other file is ignored and MUST be left alone. Directories whose name starts with `.` (`.git`, `.stversions`) are not read.
 
@@ -40,7 +43,7 @@ settings, caches and secrets in the places the operating system provides for the
 
 ## 2. File names
 
-New files are called `<name>.<id>.exfa.json` and `groups/<id>.json`. Name and folder parts are made safe for Windows, macOS and Linux:
+New files are called `<name>.<id>.exfa.json`, `groups/<id>.json` and `series/<id>.json`. Name and folder parts are made safe for Windows, macOS and Linux:
 
 1. `\ / : * ? " < > |` and control characters become `_`; surrounding spaces are removed.
 2. At most 80 characters and at most 120 UTF-8 bytes, cut between characters.
@@ -58,9 +61,9 @@ write or remove it.
 
 | code | meaning |
 |---|---|
-| `INVALID_LIBRARY_INDEX`, `INVALID_FIT_DOCUMENT`, `INVALID_GROUP` | not JSON, or not the expected shape |
+| `INVALID_LIBRARY_INDEX`, `INVALID_FIT_DOCUMENT`, `INVALID_GROUP`, `INVALID_SERIES` | not JSON, or not the expected shape |
 | `UNREADABLE` | not text, or the system refuses to read it |
-| `MISSING_FIT_ID`, `MISSING_GROUP_ID` | the document has no id |
+| `MISSING_FIT_ID`, `MISSING_GROUP_ID`, `MISSING_SERIES_ID` | the document has no id |
 | `UNSUPPORTED_VERSION` | written by a later version (`exfa/fit@2`) |
 | `NOT_A_FIT` | another EXFA document, such as a package; import it instead |
 | `DUPLICATE_ID` | another file has the same id |
@@ -76,7 +79,7 @@ A later version of `library.exfa.json` makes the whole folder read-only for this
 The program keeps what it last read or wrote as the **base** and compares three states: base, disk, memory.
 
 1. Read the folder again.
-2. Merge record by record (each fit, group, character, … on its own):
+2. Merge record by record (each fit, group, series, character, … on its own):
 
    | disk | memory | result |
    |---|---|---|
@@ -111,11 +114,13 @@ gets the focus. It then saves (§4), which takes the changes over. It MUST NOT r
 
 ## 6. Versions
 
-`exfa/library-index@1`, `exfa/fit@1` and `exfa/group@1` stay as they are; these rules are for programs and need no
+`exfa/library-index@1`, `exfa/fit@1`, `exfa/group@1` and `exfa/series@1` stay as they are; these rules are for programs and need no
 conversion. Two things from format package 1.3 and older are cleaned up:
 
 - Groups in the index: a group file wins over them, the others move to `groups/` with the first save.
 - Files left behind by renaming a fit: they show up as `DUPLICATE_ID`.
+
+Programs with format package 1.4 and older do not know `series/`. They ignore the files and leave them alone.
 
 A change that older programs would misread gets a new number (`@2`).
 

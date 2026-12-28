@@ -34,7 +34,8 @@ export interface Fit {
 export interface AlternativeOption extends JsonObject { type_id: number; charge_type_id?: number | null; quantity?: number | null }
 export interface Alternative extends JsonObject { id: string; options: AlternativeOption[] }
 export interface Branch extends JsonObject { id: string; name: string; note?: string; picks: Record<string, number> }
-export interface HistoryEntry extends JsonObject { at: string; fit: Fit; note?: string }
+/** The fit before a round of changes: when they began and who made them (absent: the user). Newest last. */
+export interface HistoryEntry extends JsonObject { at: string; by?: string; fit: Fit; note?: string }
 
 /** Where an installed fit or group came from (docs/sharing.md §5). */
 export interface Origin extends JsonObject {
@@ -118,6 +119,22 @@ export interface Group extends JsonObject {
   created?: string; modified?: string; origin?: Origin;
   actors: GroupActor[]; relations: GroupRelation[];
 }
+/** A fit of a series. `from` is the member it was made from; a member without it is a starting point. */
+export interface SeriesMember extends JsonObject { fit_id: string; from?: string; note?: string }
+/** `counters`: made to beat the target; `supports`: flies with it; `replaces`: used in its place; `related`: anything
+ *  else. Other words are kept and shown as they are. */
+export type SeriesRelationKind = 'counters' | 'supports' | 'replaces' | 'related' | (string & {});
+export interface SeriesRelation extends JsonObject {
+  id: string; kind: SeriesRelationKind;
+  target: { kind: 'series' | 'fit' | 'group'; id: string; [key: string]: unknown };
+  note?: string;
+}
+/** Fits that belong together, and how they are related (docs/series.md). */
+export interface Series extends JsonObject {
+  format: 'exfa/series@1'; id: string; name: string;
+  notes?: string; tags?: string[]; created?: string; modified?: string;
+  members: SeriesMember[]; relations: SeriesRelation[];
+}
 /** Written by the site that publishes a package (docs/sharing.md §4). */
 export interface Publication extends JsonObject {
   id: string; revision: number; url?: string; package_url?: string;
@@ -144,6 +161,8 @@ export interface Library extends JsonObject {
   scenarios: Record<string, Scenario>;
   fleets: Record<string, Fleet>;
   groups: Record<string, Group>;
+  /** Since 1.5. */
+  series?: Record<string, Series>;
 }
 export interface FitRequestScenario extends JsonObject {
   id: string;

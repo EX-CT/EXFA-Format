@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 — series and who changed what
+
+- New: [`docs/series.md`](docs/series.md). `exfa/series@1` documents hold fits that belong together, which was made from which and why, and relations to other series, fits and groups. They are in `library.series` (optional in TypeScript) and in `series/<id>.json` of a library folder. `newSeries` / `new_series`, `seriesOf` / `series_of`.
+- History entries take `by`, who made the changes; absent means the user. `recordHistory` and `restoreHistory` accept it, and somebody else's change starts a new entry at once instead of joining the ten-minute round.
+- Rust: `record_history` and `restore_history`, with the rules of the TypeScript functions.
+- `LibraryFolder` has `seriesPaths` / `series_paths`. A file in `series/` that cannot be read is reported and left alone, like any other.
+
 ## 1.4.1 — whole numbers in Rust requests
 
 - Fixed: Rust `resolve`, `compile_group` and `lower_group` wrote whole amounts as `2.0`. The engine refuses that, so every ship on which two or more identical ships projected something had no result. TypeScript was not affected.

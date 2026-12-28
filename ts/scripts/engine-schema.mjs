@@ -96,6 +96,7 @@ export async function loadFormatSchemas() {
     readJson('schema/scenario.schema.json'),
     readJson('schema/fit-document.schema.json'),
     readJson('schema/group.schema.json'),
+    readJson('schema/series.schema.json'),
     readJson('schema/library.schema.json'),
     readJson('schema/library-index.schema.json'),
     readJson('schema/package.schema.json'),

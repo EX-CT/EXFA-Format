@@ -90,6 +90,10 @@ Scenario requests use the Engine's `scenarios[]` contract, including the attacke
 
 The package also exports `applyBranch`, `captureBranch`, `addAlternative`, `removeAlternative`, and `branchDiverged`; `recordHistory` and `restoreHistory`; `migrate` and `migrateFitDocument`; and the `toFiles`/`fromFiles` layout helpers. The Rust crate exposes typed serde models, `resolve`/`resolve_with_options`, `migrate`, and `read_directory`/`write_directory`.
 
+## Series
+
+`exfa/series@1` keeps fits that belong together: a name, a description, which fit was made from which and why, and relations to other series, fits and groups (`counters`, `supports`, `replaces`, `related`). See [`docs/series.md`](docs/series.md).
+
 ## Groups
 
 `exfa/group@1` describes a fleet and its opponents. `actors` are fits from the library with an optional `side` (`friendly`, the default, or `hostile`) and `count` (identical ships). `relations` connect them, always from `source` to `targets`:
@@ -175,7 +179,7 @@ cargo test
 
 `exfa/fit@1`, `exfa/library@1`, and `exfa/library-index@1` identify wire-format versions independently of package and crate version `1.0.0`. Patch releases preserve the v1 data model. A breaking persisted-shape change creates a new `@2` format and an explicit migration path; a reader must reject an unknown future `exfa/library@N` with `UNSUPPORTED_VERSION` rather than silently reinterpret it.
 
-`migrate` accepts v1 libraries, legacy EXFA web libraries, and `eve-fit-web-library` backup wrappers. Missing v1 maps/arrays are normalized to empty collections. Legacy fits are converted to fit documents; unrecognized legacy fit fields are preserved under `doc.ui.legacy`. Unknown fields in current documents and library records are retained during read/write. History snapshots contain prior fit cores only, are grouped within ten minutes, and retain at most the newest 50 entries.
+`migrate` accepts v1 libraries, legacy EXFA web libraries, and `eve-fit-web-library` backup wrappers. Missing v1 maps/arrays are normalized to empty collections. Legacy fits are converted to fit documents; unrecognized legacy fit fields are preserved under `doc.ui.legacy`. Unknown fields in current documents and library records are retained during read/write. History snapshots contain prior fit cores only, are grouped within ten minutes per author (`by`, absent for the user), and retain at most the newest 50 entries.
 
 File names are for people and carry no meaning; how they are made is in [`docs/library-folder.md`](docs/library-folder.md).
 

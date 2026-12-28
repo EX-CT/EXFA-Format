@@ -119,6 +119,10 @@ describe('migration, history, and files', () => {
         fit: source.fit,
       })),
     };
+    // somebody else's change starts a new round at once, and says who it was
+    const agent = recordHistory(first, moreChanged, new Date(start.getTime() + 60_000), 'Claude');
+    expect(agent.history.map((entry) => entry.by)).toEqual([undefined, 'Claude']);
+    expect(agent.history[1]!.fit).toEqual(first.fit);
     const cappedWithHistory = recordHistory(
       { ...source, history: full.history },
       { ...changed, history: full.history },
