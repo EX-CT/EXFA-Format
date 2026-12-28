@@ -17,6 +17,7 @@
     "actors": { "type": "array", "items": { "type": "object", "required": ["id", "fit_id"], "properties": {
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "fit_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
+      "variant_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "label": { "type": "string" },
       "role": { "type": "string" },
       "side": { "enum": ["friendly", "hostile"] },

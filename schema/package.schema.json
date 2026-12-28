@@ -7,7 +7,7 @@
   "properties": {
     "format": { "const": "exfa/package@1" },
     "root": { "type": "object", "required": ["kind", "id"], "properties": {
-      "kind": { "enum": ["fit", "group"] },
+      "kind": { "enum": ["fit", "group", "folder"] },
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" }
     }, "additionalProperties": true },
     "library": { "$ref": "library.schema.json" },

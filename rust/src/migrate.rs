@@ -65,6 +65,11 @@ pub fn migrate_fit_document(value: Value, fallback_id: &str) -> Result<FitDocume
             source.insert(key.to_owned(), json!([]));
         }
     }
+    for key in ["versions", "variants", "relations"] {
+        if source.get(key).is_some_and(|value| !value.is_array()) {
+            source.remove(key);
+        }
+    }
     let normalized = serde_json::from_value(Value::Object(source)).map_err(|error| FormatError::new("INVALID_FIT_DOCUMENT", error.to_string()))?;
     Ok(normalized)
 }
@@ -195,11 +200,13 @@ fn migrate_legacy_library(value: Value) -> Result<Library, FormatError> {
         "fleets": source.get("fleets").cloned().filter(Value::is_object).unwrap_or_else(|| json!({})),
         "groups": source.get("groups").cloned().filter(Value::is_object).unwrap_or_else(|| json!({})),
     });
-    if let Some(series) = source.get("series").filter(|series| series.is_object()) {
-        library["series"] = series.clone();
+    for key in ["series", "folder_info"] {
+        if let Some(records) = source.get(key).filter(|records| records.is_object()) {
+            library[key] = records.clone();
+        }
     }
     let extras = unknown_fields(&source, &[
-        "format", "fits", "characters", "damagePatterns", "damage_patterns", "targetProfiles", "target_profiles", "folders", "scenarios", "fleets", "groups", "series",
+        "format", "fits", "characters", "damagePatterns", "damage_patterns", "targetProfiles", "target_profiles", "folders", "scenarios", "fleets", "groups", "series", "folder_info",
     ]);
     if !extras.is_empty() {
         let extra_value = json!({ "library": extras });

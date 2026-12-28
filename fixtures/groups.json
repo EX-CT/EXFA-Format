@@ -56,7 +56,58 @@
     },
     "alternatives": [],
     "branches": [],
-    "history": []
+    "history": [],
+    "variants": [
+     {
+      "id": "double",
+      "name": "Double",
+      "fit": {
+       "ship": {
+        "type_id": 587,
+        "mode_type_id": null
+       },
+       "modules": [
+        {
+         "type_id": 2889,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 185
+        },
+        {
+         "type_id": 2889,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 185
+        }
+       ],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "alternatives": [],
+      "branches": [
+       {
+        "id": "b",
+        "name": "B",
+        "picks": {}
+       }
+      ],
+      "history": []
+     }
+    ]
    },
    "logi": {
     "format": "exfa/fit@1",
@@ -5447,6 +5498,373 @@
     "attacks": [],
     "diagnostics": [],
     "issues": []
+   }
+  },
+  {
+   "name": "actors can be variants; one that is gone is reported and not replaced by the main",
+   "group": {
+    "format": "exfa/group@1",
+    "id": "v",
+    "name": "V",
+    "actors": [
+     {
+      "id": "m",
+      "fit_id": "dps"
+     },
+     {
+      "id": "v",
+      "fit_id": "dps",
+      "variant_id": "double"
+     },
+     {
+      "id": "n",
+      "fit_id": "dps",
+      "variant_id": "double",
+      "label": "Named"
+     },
+     {
+      "id": "g",
+      "fit_id": "dps",
+      "variant_id": "gone"
+     }
+    ],
+    "relations": [
+     {
+      "id": "r",
+      "kind": "attack",
+      "source": "v",
+      "targets": [
+       "m"
+      ]
+     }
+    ]
+   },
+   "expected": {
+    "request": {
+     "batch_version": 1,
+     "fits": [
+      {
+       "id": "m",
+       "label": "Doc dps",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "id": "gun-1",
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      },
+      {
+       "id": "v",
+       "label": "Doc dps, Double",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        },
+        "scenarios": [
+         {
+          "id": "attack:r:m",
+          "target": {
+           "fit": {
+            "schema_version": 1,
+            "ship": {
+             "type_id": 587,
+             "mode_type_id": null
+            },
+            "character": {
+             "skills": {
+              "default_level": 5,
+              "levels": {}
+             },
+             "security_status": null,
+             "alpha_clone": false
+            },
+            "modules": [
+             {
+              "id": "gun-1",
+              "type_id": 2889,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 185,
+              "mutation": null,
+              "spool": null
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "fleet": {
+             "buffs": [],
+             "booster_fits": []
+            },
+            "projected": [],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "damage_pattern": null,
+            "target_profile": null,
+            "overrides": [],
+            "options": {
+             "factor_reload": false,
+             "default_spool": {
+              "type": "spool_scale",
+              "amount": 1
+             },
+             "rah": "adapt",
+             "include_attributes": "none",
+             "sources": false,
+             "validate": true,
+             "cap_sim": {
+              "reload": false,
+              "stagger": false,
+              "max_time_s": null
+             }
+            }
+           },
+           "resist_mode": "auto"
+          },
+          "settings": {
+           "apply_projected": false
+          }
+         }
+        ]
+       }
+      },
+      {
+       "id": "n",
+       "label": "Named",
+       "fit": {
+        "schema_version": 1,
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "character": {
+         "skills": {
+          "default_level": 5,
+          "levels": {}
+         },
+         "security_status": null,
+         "alpha_clone": false
+        },
+        "modules": [
+         {
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         },
+         {
+          "type_id": 2889,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 185,
+          "mutation": null,
+          "spool": null
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "fleet": {
+         "buffs": [],
+         "booster_fits": []
+        },
+        "projected": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "damage_pattern": null,
+        "target_profile": null,
+        "overrides": [],
+        "options": {
+         "factor_reload": false,
+         "default_spool": {
+          "type": "spool_scale",
+          "amount": 1
+         },
+         "rah": "adapt",
+         "include_attributes": "none",
+         "sources": false,
+         "validate": true,
+         "cap_sim": {
+          "reload": false,
+          "stagger": false,
+          "max_time_s": null
+         }
+        }
+       }
+      }
+     ]
+    },
+    "actors": [
+     {
+      "id": "m",
+      "label": "Doc dps",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "v",
+      "label": "Doc dps, Double",
+      "side": "friendly",
+      "count": 1
+     },
+     {
+      "id": "n",
+      "label": "Named",
+      "side": "friendly",
+      "count": 1
+     }
+    ],
+    "attacks": [
+     {
+      "scenario_id": "attack:r:m",
+      "relation_id": "r",
+      "source": "v",
+      "target": "m",
+      "amount": 1
+     }
+    ],
+    "diagnostics": [
+     {
+      "code": "VARIANT_MISSING",
+      "severity": "error",
+      "message": "actor 'g': 'Doc dps' has no variant 'gone'",
+      "actor_id": "g"
+     },
+     {
+      "code": "ATTACK_SAME_SIDE",
+      "severity": "warning",
+      "message": "relation 'r': 'Doc dps, Double' attacks 'Doc dps' on its own side",
+      "relation_id": "r"
+     }
+    ],
+    "issues": [
+     "actor 'g': 'Doc dps' has no variant 'gone'",
+     "relation 'r': 'Doc dps, Double' attacks 'Doc dps' on its own side"
+    ]
    }
   }
  ]

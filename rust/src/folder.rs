@@ -1,10 +1,10 @@
 //! A library stored as a folder: read it without losing anything, and write back only what changed.
 //! The rules are in docs/library-folder.md; ts/src/folder.ts implements the same ones.
 use crate::files::{
-    clean_path, fit_text, group_text, index_text, safe_folder, safe_segment, series_text, FormatFile, LibraryIndex, PathTable, GROUP_DIR, INDEX_PATH, SERIES_DIR,
+    clean_path, fit_text, folder_file, folder_text, group_text, index_text, safe_folder, safe_segment, series_text, FormatFile, LibraryIndex, PathTable, FOLDER_FILE, GROUP_DIR, INDEX_PATH, SERIES_DIR,
 };
 use crate::migrate::migrate_fit_document;
-use crate::types::{FitDocument, Group, Library, Series};
+use crate::types::{FitDocument, FolderInfo, Group, Library, Series};
 use crate::FormatError;
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::{Map, Value};
@@ -33,6 +33,8 @@ pub struct LibraryFolder {
     pub fit_paths: BTreeMap<String, String>,
     pub group_paths: BTreeMap<String, String>,
     pub series_paths: BTreeMap<String, String>,
+    /// Of `folder_info`, by folder.
+    pub info_paths: BTreeMap<String, String>,
     pub problems: Vec<FolderProblem>,
 }
 
@@ -161,6 +163,16 @@ fn series_modified(series: &Series) -> &str {
     series.modified.as_deref().unwrap_or("")
 }
 
+/// The description of a directory. `None` when the file is something else.
+fn read_info(path: &str, text: &str) -> Result<Option<FolderInfo>, FormatError> {
+    let value = parse(text, "INVALID_FOLDER", path)?;
+    match value.get("format").and_then(Value::as_str).unwrap_or("") {
+        "exfa/folder@1" => serde_json::from_value(value).map(Some).map_err(|error| FormatError::new("INVALID_FOLDER", format!("{path}: {error}"))),
+        format if is_version_of(format, "exfa/folder@") => Err(FormatError::new("UNSUPPORTED_VERSION", format!("{path}: unsupported format {format}"))),
+        _ => Ok(None),
+    }
+}
+
 fn read_fit(path: &str, text: &str) -> Result<FitDocument, FormatError> {
     let value = parse(text, "INVALID_FIT_DOCUMENT", path)?;
     if let Some(format) = value.get("format").and_then(Value::as_str) {
@@ -217,6 +229,19 @@ pub fn read_folder(files: &[FormatFile]) -> LibraryFolder {
     for (path, text) in &cleaned {
         let parts = path.split('/').collect::<Vec<_>>();
         if path == INDEX_PATH || parts[..parts.len() - 1].iter().any(|part| part.starts_with('.')) {
+            continue;
+        }
+        if parts[parts.len() - 1] == FOLDER_FILE {
+            match read_info(path, text) {
+                Ok(Some(info)) => {
+                    let place = parts[..parts.len() - 1].iter().map(|part| part.trim()).filter(|part| !part.is_empty()).collect::<Vec<_>>().join("/");
+                    folder.library.folder_info.insert(place.clone(), info);
+                    folder.info_paths.insert(place, path.clone());
+                    folder.texts.insert(path.clone(), (*text).to_owned());
+                }
+                Ok(None) => {}
+                Err(error) => report(path, error, None),
+            }
             continue;
         }
         let filed = parts.len() > 1 && path.ends_with(".json") && !path.ends_with(".exfa.json");
@@ -376,6 +401,7 @@ pub fn merge_libraries(base: Option<&Library>, disk: &Library, mine: &Library, p
         fits: merge.map("fits", &base.fits, &disk.fits, &mine.fits, same_fit, |fit| fit.modified.as_deref().unwrap_or("")),
         groups: merge.map("groups", &base.groups, &disk.groups, &mine.groups, Group::eq, group_modified),
         series: merge.map("series", &base.series, &disk.series, &mine.series, Series::eq, series_modified),
+        folder_info: merge.map("folder_info", &base.folder_info, &disk.folder_info, &mine.folder_info, FolderInfo::eq, |info| info.modified.as_deref().unwrap_or("")),
         characters: merge.records("characters", &base.characters, &disk.characters, &mine.characters),
         damage_patterns: merge.records("damage_patterns", &base.damage_patterns, &disk.damage_patterns, &mine.damage_patterns),
         target_profiles: merge.records("target_profiles", &base.target_profiles, &disk.target_profiles, &mine.target_profiles),
@@ -461,6 +487,22 @@ pub fn plan_folder(disk: &LibraryFolder, next: &Library) -> Result<Vec<FolderCha
     files.extend(filed(series, &taken, |id| paths.series(id), series_text, &mut dropped)?);
     writes.extend(files.into_iter().map(|(path, text)| put(path, text)));
 
+    let mut holders: BTreeMap<String, String> = BTreeMap::new();
+    for (id, info) in &next.folder_info {
+        let path = disk.info_paths.get(id).cloned().unwrap_or_else(|| folder_file(&paths.folder(&safe_folder(id))));
+        let key = path.to_lowercase();
+        // Two spellings of one folder: the one on disk, or the first, has the file.
+        let holder = next.folder_info.keys().find(|other| disk.info_paths.get(*other).is_some_and(|held| held.to_lowercase() == key))
+            .or_else(|| holders.get(&key)).unwrap_or(id).clone();
+        let skip = holder != *id || taken.contains(path.as_str()) || disk.library.folder_info.get(id) == Some(info);
+        holders.insert(key, holder);
+        if !skip {
+            writes.push(put(path, folder_text(info)?));
+        }
+    }
+    dropped.extend(disk.library.folder_info.keys().filter(|id| !next.folder_info.contains_key(*id))
+        .filter_map(|id| disk.info_paths.get(id)).filter(|path| !holders.contains_key(&path.to_lowercase())));
+
     if !taken.contains(INDEX_PATH) {
         // Up to 1.3 the index repeated the groups. They have their own files now.
         let stale = match disk.texts.get(INDEX_PATH) {
@@ -498,7 +540,7 @@ fn collect(directory: &Path, prefix: &str, files: &mut Vec<FormatFile>, problems
                 Ok(text) => files.push(FormatFile { path: relative, text }),
                 // Removed since the directory was listed.
                 Err(error) if error.kind() == ErrorKind::NotFound => {}
-                Err(error) if name.ends_with(".exfa.json") || prefix.eq_ignore_ascii_case(GROUP_DIR) || prefix.eq_ignore_ascii_case(SERIES_DIR) => problems.push(FolderProblem {
+                Err(error) if name.ends_with(".exfa.json") || name == FOLDER_FILE || prefix.eq_ignore_ascii_case(GROUP_DIR) || prefix.eq_ignore_ascii_case(SERIES_DIR) => problems.push(FolderProblem {
                     message: format!("{relative}: {error}"), path: relative, code: "UNREADABLE".to_owned(), id: None,
                 }),
                 Err(_) => {}
@@ -605,6 +647,12 @@ fn keep_unreadable(disk: &mut LibraryFolder, base: Option<&LibraryFolder>) {
             if let (false, Some(series)) = (disk.series_paths.contains_key(id), base.library.series.get(id)) {
                 disk.library.series.insert(id.clone(), series.clone());
                 disk.series_paths.insert(id.clone(), path.clone());
+            }
+        }
+        if let Some((id, path)) = base.info_paths.iter().find(|(_, path)| **path == problem.path) {
+            if let (false, Some(info)) = (disk.info_paths.contains_key(id), base.library.folder_info.get(id)) {
+                disk.library.folder_info.insert(id.clone(), info.clone());
+                disk.info_paths.insert(id.clone(), path.clone());
             }
         }
     }

@@ -59,7 +59,7 @@ describe('what leaves the computer', () => {
   it('holds nothing private', () => {
     for (const item of fixture.share) {
       const text = JSON.stringify(item.expected);
-      for (const secret of ['Real Name', '90000001', 'Secret op', 'alts', 'private_field', 'Not shared', '"folder"', '"modified"', '"at"']) expect(text).not.toContain(secret);
+      for (const secret of ['Real Name', '90000001', 'Secret op', 'alts', 'private', 'Not shared', '"modified"', '"relations":[{"id":"r","kind":"counters"', ...(item.root.kind === 'folder' ? [] : ['"folder"', '"at"'])]) expect(text, item.name).not.toContain(secret);
       expect(text.includes('3301')).toBe(item.characters === 'skills');
     }
   });
@@ -90,6 +90,29 @@ describe('installing', () => {
     expect(fit.refs.character_id).toBe('pilot');
     expect(fit.fit.modules).toHaveLength(2);
     expect(fit.history.at(-1)!.fit.modules).toHaveLength(1);
+  });
+  it('puts a set where it was, with its description, and leaves both to the user afterwards', () => {
+    const first = flow('a published set').library;
+    expect(first.fits.n2).toMatchObject({ name: 'Full', folder: 'Doctrine/TLA', variants: [{ id: 'navy', history: [] }], versions: [{ name: 'V1' }] });
+    expect(first.fits.n1).toMatchObject({ name: 'Booster' }); expect(first.fits.n1!.folder).toBeUndefined();
+    expect(first.groups.n3).toMatchObject({ folder: 'doctrine/tla', actors: [{ fit_id: 'n2', variant_id: 'navy' }] });
+    expect(first.folder_info).toEqual({ 'Doctrine/TLA': { format: 'exfa/folder@1', notes: 'for all', order: 2 } });
+    const { library, results } = flow('the next revision of a set I arranged my way'), fit = library.fits.n2!;
+    expect(results[0].root).toEqual({ kind: 'folder', id: 'Doctrine/TLA' });
+    expect(results[1].updated).toContainEqual({ kind: 'fit', id: 'n2' });
+    expect(fit).toMatchObject({ folder: 'Mine/Here', relations: [{ id: 'q' }], history: [], versions: [{ name: 'V1' }, { name: 'V2' }], variants: [{ id: 'navy' }, { id: 'new', history: [] }] });
+    expect(fit.variants![0]!.history.map((entry) => entry.fit.implants)).toEqual([[]]);
+    expect(library.folder_info!['Doctrine/TLA']!.notes).toBe('for all');
+  });
+  it('takes each description once, and that of a collection only with the collection', () => {
+    const shared = (name: string) => Object.keys(fixture.share.find((item: { name: string }) => item.name === name).expected.package.library.folder_info);
+    expect(shared('a set')).toEqual(['Doctrine/TLA']);
+    expect(shared('a collection, written differently')).toEqual(['Doctrine', 'Doctrine/TLA']);
+  });
+  it('tells a choice from a change', () => {
+    expect(flow('choosing an alternative is not a change').results[1]).toMatchObject({ kept: [], updated: [{ id: 'n2' }] });
+    expect(flow('a changed variant is a changed fit').results[1].kept).toContainEqual({ kind: 'fit', id: 'n2' });
+    expect(flow('relations of others are not taken over').library.fits.a!.relations).toBeUndefined();
   });
   it('leaves a changed fit alone and does so only once', () => {
     const { library, results, states } = flow('the next revision after a change of my own');

@@ -148,6 +148,8 @@ pub struct FitFighter {
     pub active: bool,
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub abilities: Presence<Vec<i64>>,
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub alt_id: Presence<String>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -263,6 +265,10 @@ pub struct Fit {
     pub extra: BTreeMap<String, Value>,
 }
 
+/// The author's texts in other languages: BCP 47 tag -> `name`, `notes`, `warning`, `note` (docs/levels.md §6).
+pub type Translations = BTreeMap<String, BTreeMap<String, Value>>;
+
+/// What an option leaves out is as in the first option; `mutation` and `side_effects` are not.
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct AlternativeOption {
     pub type_id: u64,
@@ -270,19 +276,44 @@ pub struct AlternativeOption {
     pub charge_type_id: Presence<u64>,
     #[serde(default, skip_serializing_if = "Presence::is_missing")]
     pub quantity: Presence<u64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub state: Option<ModState>,
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub mutation: Presence<Mutation>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub side_effects: Option<Vec<i64>>,
+    /// Why one would switch to it: `budget`, `skills`, `upgrade`, `situation`. Other words are kept and shown as they are.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reason: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
 
+/// A place in the fit where one of several items can be; the first option is the author's choice (docs/levels.md §4).
+/// Items refer to it by `alt_id`; implants and boosters cannot, `list` says that one of them is meant.
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct Alternative {
     pub id: String,
     #[serde(default)]
     pub options: Vec<AlternativeOption>,
+    /// `implants` or `boosters`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub list: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
 
+/// A named set of choices: alternative id -> position of the option.
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct Branch {
     pub id: String,
@@ -322,6 +353,8 @@ pub struct FitRefs {
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct ProjectedFitLink {
     pub fit_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant_id: Option<String>,
     pub amount: f64,
     pub distance_m: Option<f64>,
     #[serde(flatten)]
@@ -338,6 +371,132 @@ pub struct FitLinks {
     pub extra: BTreeMap<String, Value>,
 }
 
+/// A finished state of a main or variant, kept until the user deletes it.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct Version {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default)]
+    pub at: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub by: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
+    #[serde(default)]
+    pub fit: Fit,
+    #[serde(default)]
+    pub alternatives: Vec<Alternative>,
+    #[serde(default)]
+    pub branches: Vec<Branch>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// What the main of a fit is called and what there is to say about it.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct MainInfo {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// Another complete fit for the same purpose (docs/levels.md §2). It shares `refs` and `links` with the main.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct Variant {
+    #[serde(default)]
+    pub id: String,
+    #[serde(default)]
+    pub name: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modified: Option<String>,
+    #[serde(default)]
+    pub fit: Fit,
+    #[serde(default)]
+    pub alternatives: Vec<Alternative>,
+    #[serde(default)]
+    pub branches: Vec<Branch>,
+    #[serde(default, skip_serializing_if = "Presence::is_missing")]
+    pub active_branch: Presence<String>,
+    /// Oldest first.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub versions: Vec<Version>,
+    #[serde(default)]
+    pub history: Vec<HistoryEntry>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct FitRelationTarget {
+    /// `fit` or `group`.
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant_id: Option<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// The user's own note on how this fit is related to another one. Not shared.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct FitRelation {
+    #[serde(default)]
+    pub id: String,
+    /// `counters`: made to beat the target; `supports`: flies with it; `replaces`: used in its place; `related`:
+    /// anything else. Other words are kept and shown as they are.
+    #[serde(default)]
+    pub kind: String,
+    #[serde(default)]
+    pub target: FitRelationTarget,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub note: Option<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// Describes a collection (`Incursion`) or a set in it (`Incursion/TLA`); the folder is its key in `folder_info`.
+#[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
+pub struct FolderInfo {
+    pub format: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub notes: Option<String>,
+    /// Lower ones come first; without it the name decides.
+    #[serde(default, skip_serializing_if = "Option::is_none", serialize_with = "whole_number")]
+    pub order: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub created: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub modified: Option<String>,
+    #[serde(flatten)]
+    pub extra: BTreeMap<String, Value>,
+}
+
+/// `fit`, `alternatives`, `branches`, `history` and `versions` are the main; `variants` have their own (docs/levels.md).
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct FitDocument {
     pub format: String,
@@ -345,6 +504,10 @@ pub struct FitDocument {
     pub name: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -369,6 +532,15 @@ pub struct FitDocument {
     pub active_branch: Presence<String>,
     #[serde(default)]
     pub history: Vec<HistoryEntry>,
+    /// Oldest first. Since 1.6, like the ones below.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub versions: Vec<Version>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub main: Option<MainInfo>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub variants: Vec<Variant>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub relations: Vec<FitRelation>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ui: Option<Value>,
     #[serde(flatten)]
@@ -497,6 +669,8 @@ pub struct GroupActor {
     pub id: String,
     pub fit_id: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant_id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub role: Option<String>,
@@ -574,6 +748,8 @@ pub struct Group {
 pub enum PackageRootKind {
     Fit,
     Group,
+    /// A collection or set; the id is the folder.
+    Folder,
 }
 
 impl Default for PackageRootKind {
@@ -639,6 +815,9 @@ pub struct Library {
     /// Since 1.5.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub series: BTreeMap<String, Series>,
+    /// Descriptions of collections and sets, by folder. Since 1.6.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    pub folder_info: BTreeMap<String, FolderInfo>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -733,7 +912,7 @@ pub struct SeriesRelation {
     pub extra: BTreeMap<String, Value>,
 }
 
-/// Fits that belong together, and how they are related (docs/series.md).
+/// Superseded by variants and relations; still read and kept (docs/series.md).
 #[derive(Clone, Debug, Default, Deserialize, PartialEq, Serialize)]
 pub struct Series {
     pub format: String,

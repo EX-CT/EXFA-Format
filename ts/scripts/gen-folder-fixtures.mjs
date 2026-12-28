@@ -7,6 +7,7 @@ const T = (n) => `2026-12-0${n}T00:00:00.000Z`;
 const fit = (id, name, more = {}) => ({ format: 'exfa/fit@1', id, name, modified: T(1), fit: { ship: { type_id: 587 } }, ...more });
 const group = (id, name) => ({ format: 'exfa/group@1', id, name, actors: [], relations: [] });
 const series = (id, name, more = {}) => ({ format: 'exfa/series@1', id, name, members: [{ fit_id: 'a' }, { fit_id: 'b', from: 'a', note: 'slower' }], relations: [], ...more });
+const info = (more = {}) => ({ format: 'exfa/folder@1', ...more });
 const character = (id, name) => ({ id, name, default_level: 4, levels: {} });
 const index = (more = {}) => ({ format: 'exfa/library-index@1', folders: [], characters: {}, damage_patterns: {}, target_profiles: {}, scenarios: {}, fleets: {}, ...more });
 const I = 'library.exfa.json';
@@ -102,6 +103,28 @@ const cases = [
     problems: [['series/s.json', 'INVALID_SERIES'], ['series/t.json', 'UNSUPPORTED_VERSION'], ['series/u.json', 'MISSING_SERIES_ID']], written: [], raw: { 'series/s.json': '{' } },
   { name: 'a series whose file gets damaged is not lost', start: { ...start, 'series/s.json': series('s', 'Kiting') }, outside: { write: { 'series/s.json': '<<<<<<< HEAD' } },
     edits: [put('series', series('s', 'Mine'))], files: { ...same, 'series/s.json': null, 'series/s~2.json': 'Mine' }, problems: [['series/s.json', 'INVALID_SERIES']] },
+
+  { name: 'a description is a file in its directory', start, edits: [put('folder_info', { id: 'PvP', ...info() }), put('folder_info', { id: 'New/Set', ...info({ name: 'Set' }) })],
+    files: { ...same, 'PvP/_folder.json': null, 'New/Set/_folder.json': 'Set' }, written: ['New/Set/_folder.json', 'PvP/_folder.json'], removed: [] },
+  { name: 'a description is read, changed and removed', start: { ...start, 'PvP/_folder.json': info({ name: 'PvP' }), 'Gone/_folder.json': info(), '_folder.json': info({ name: 'My library', x: 1 }) },
+    edits: [{ op: 'set', kind: 'folder_info', id: 'PvP', values: { name: 'PVP' } }, del('folder_info', 'Gone')],
+    files: { ...same, 'PvP/_folder.json': 'PVP', '_folder.json': 'My library' }, written: ['PvP/_folder.json'], removed: ['Gone/_folder.json'] },
+  { name: 'two spellings of a folder have one description', start: { ...start, 'PvP/_folder.json': info({ name: 'PvP' }) }, edits: [put('folder_info', { id: 'pvp', ...info({ name: 'other' }) })],
+    files: { ...same, 'PvP/_folder.json': 'PvP' }, written: [], removed: [] },
+  { name: 'only the spelling of a described folder changes', start: { ...start, 'PvP/_folder.json': info({ name: 'PvP' }) }, edits: [del('folder_info', 'PvP'), put('folder_info', { id: 'pvp', ...info({ name: 'PVP' }) })],
+    files: { ...same, 'PvP/_folder.json': 'PVP' }, removed: [] },
+  { name: 'a directory renamed by the user takes its description along', start: { ...start, 'PvP/_folder.json': info({ notes: 'n' }) },
+    outside: { remove: ['PvP/_folder.json', 'PvP/Rifter.a.exfa.json'], write: { 'Fights/_folder.json': info({ notes: 'n' }), 'Fights/Rifter.a.exfa.json': fit('a', 'Rifter') } },
+    files: { [I]: null, 'Merlin.b.exfa.json': 'Merlin', 'Fights/Rifter.a.exfa.json': 'Rifter', 'Fights/_folder.json': null }, folders: { a: 'Fights' }, written: [], removed: [] },
+  { name: 'both edited a description: the disk is not overwritten', start: { ...start, 'PvP/_folder.json': info() }, outside: { write: { 'PvP/_folder.json': info({ name: 'Outside' }) } },
+    edits: [{ op: 'set', kind: 'folder_info', id: 'PvP', values: { name: 'Mine' } }], files: { ...same, 'PvP/_folder.json': 'Outside' }, conflicts: [['folder_info', 'PvP', 'disk']], written: [] },
+  { name: 'damaged and later descriptions are reported and left alone', start: { ...start, 'PvP/_folder.json': '{', 'A/_folder.json': info({ format: 'exfa/folder@2' }), 'B/_folder.json': {}, 'groups/_folder.json': info({ name: 'Groups' }) },
+    edits: [put('folder_info', { id: 'PvP', ...info({ name: 'Mine' }) })], files: { ...same, 'PvP/_folder.json': null, 'A/_folder.json': null, 'B/_folder.json': null, 'groups/_folder.json': 'Groups' },
+    problems: [['A/_folder.json', 'UNSUPPORTED_VERSION'], ['PvP/_folder.json', 'INVALID_FOLDER']], written: [], raw: { 'PvP/_folder.json': '{' } },
+  { name: 'a description whose file gets damaged is not lost', start: { ...start, 'PvP/_folder.json': info({ name: 'PvP' }) }, outside: { write: { 'PvP/_folder.json': '<<<<<<< HEAD' } },
+    files: { ...same, 'PvP/_folder.json': null }, problems: [['PvP/_folder.json', 'INVALID_FOLDER']], written: [], removed: [], raw: { 'PvP/_folder.json': '<<<<<<< HEAD' } },
+  { name: 'variants, versions and relations stay in the file of the fit', start: { ...start, 'Merlin.b.exfa.json': fit('b', 'Merlin', { variants: [{ id: 'v', name: 'V', x: 1, fit: { ship: { type_id: 587 } }, versions: [{ id: '1', name: 'V1', at: T(1) }] }], relations: [{ id: 'r', kind: 'annoys', target: { kind: 'fit', id: 'gone' } }] }) },
+    edits: [set('b', { notes: 'x' })], files: same, notes: { b: 'x' }, written: ['Merlin.b.exfa.json'] },
 ];
 await writeFile(new URL('../../fixtures/folder.json', import.meta.url), `${JSON.stringify(cases, null, 1)}\n`);
 console.log(`${cases.length} cases`);

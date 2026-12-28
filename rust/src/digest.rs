@@ -1,4 +1,5 @@
 //! Digests of shared content (docs/sharing.md §3).
+use crate::branches::default_fit_value;
 use crate::types::{Fit, Package};
 use serde::Serialize;
 use serde_json::{json, Map, Value};
@@ -123,7 +124,8 @@ pub fn package_digest(package: &Package) -> String {
     digest(&value)
 }
 
-/// Changes when somebody changes the fit or group in their library; folder, tags and the chosen character do not count.
+/// Changes when somebody changes the fit or group in their library; folder, tags, relations, the chosen character and the
+/// chosen alternatives do not count.
 pub fn record_digest<T: Serialize>(record: &T) -> String {
     record_value_digest(&to_value(record))
 }
@@ -136,10 +138,23 @@ pub(crate) fn record_value_digest(record: &Value) -> String {
     if let Some(map) = refs.as_object_mut() {
         map.remove("character_id");
     }
-    digest(&json!({
-        "name": record["name"], "notes": record["notes"], "fit": record["fit"], "alternatives": record["alternatives"],
-        "branches": record["branches"], "links": record["links"], "refs": refs,
-    }))
+    let own = |record: &Value| {
+        json!({
+            "name": record["name"], "notes": record["notes"], "warning": record["warning"], "i18n": record["i18n"],
+            "fit": default_fit_value(&record["fit"], &record["alternatives"]), "alternatives": record["alternatives"],
+            "branches": record["branches"], "versions": record["versions"],
+        })
+    };
+    let mut content = own(record);
+    content["main"] = record["main"].clone();
+    content["variants"] = record["variants"].as_array().into_iter().flatten().map(|variant| {
+        let mut content = own(variant);
+        content["id"] = variant["id"].clone();
+        content
+    }).collect();
+    content["links"] = record["links"].clone();
+    content["refs"] = refs;
+    digest(&content)
 }
 
 /// The lines the loadout key is made of.

@@ -1,16 +1,16 @@
-import { applyBranch } from './branches.js';
+import { referencedFit, selectLoadout } from './loadout.js';
 import { FormatError, type Fit, type FitDocument, type FitRequest, type FitRequestProjected, type FitRequestScenario, type Library, type ResolveContext, type ResolveOptions, type Scenario } from './types.js';
 
 const clone = <T>(value: T): T => structuredClone(value);
 
-function nestedFit(library: Library, id: string): FitRequest | null {
-  const document = library.fits[id];
+function nestedFit(library: Library, id: string, variantId?: string): FitRequest | null {
+  const document = referencedFit(library, id, variantId);
   return document ? resolveFit(document.fit, { library, depth: 1, document_id: document.id, refs: document.refs, links: document.links }) : null;
 }
 
 /** A scenario target keeps what is projected on it and its boosters: a webbed target is a different target. */
-function scenarioTargetFit(library: Library, id: string): FitRequest | null {
-  const document = library.fits[id];
+function scenarioTargetFit(library: Library, id: string, variantId?: string): FitRequest | null {
+  const document = referencedFit(library, id, variantId);
   return document
     ? resolveFit(document.fit, { library, depth: 0, document_id: document.id, refs: { ...document.refs, scenario_ids: [] }, links: document.links })
     : null;
@@ -30,7 +30,7 @@ function scenarioTarget(library: Library, scenario: Scenario): Record<string, un
     };
   }
   if (typeof target.fit_id === 'string') {
-    const fit = scenarioTargetFit(library, target.fit_id);
+    const fit = scenarioTargetFit(library, target.fit_id, target.variant_id as string | undefined);
     if (!fit) throw new FormatError('FIT_NOT_FOUND', `Scenario target fit not found: ${target.fit_id}`);
     return { fit, resist_mode: target.resist_mode ?? 'auto' };
   }
@@ -78,7 +78,7 @@ function projectedRequest(library: Library, fit: Fit, links: FitDocument['links'
     }
   }
   for (const link of links.projected_fits ?? []) {
-    const nested = nestedFit(library, link.fit_id);
+    const nested = nestedFit(library, link.fit_id, link.variant_id);
     if (nested) result.push({ kind: 'fit', fit: nested, amount: link.amount, distance_m: link.distance_m });
   }
   return result;
@@ -166,6 +166,6 @@ export function resolveFit(fit: Fit, context: ResolveContext): FitRequest {
 export function resolve(library: Library, fitId: string, options: ResolveOptions = {}): FitRequest {
   const original: FitDocument | undefined = library.fits[fitId];
   if (!original) throw new FormatError('FIT_NOT_FOUND', `Fit not found: ${fitId}`);
-  const document = options.branch ? applyBranch(original, options.branch) : original;
+  const document = selectLoadout(original, options);
   return resolveFit(document.fit, { library, depth: 0, document_id: document.id, refs: document.refs, links: document.links });
 }

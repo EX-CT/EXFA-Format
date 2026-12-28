@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.6.0 — collections, variants, versions, alternatives
+
+- New: [`docs/levels.md`](docs/levels.md), how a library is organised: collection, set, fit, main and variants, versions, alternatives, with a description on every level.
+- `exfa/fit@1` takes `main`, `variants`, `versions`, `relations`, `warning` and `i18n`. Older programs keep them and show the main.
+- `exfa/folder@1` describes a collection or set. It is `_folder.json` in the directory and `library.folder_info` in memory.
+- Alternatives: the first option is the author's choice; options take `state`, `mutation`, `side_effects`, `reason` and `note`; implants, boosters and fighters can have alternatives.
+- `variant_id` next to `fit_id` in group actors, `projected_fits` and scenario targets. A missing variant is reported as `VARIANT_MISSING` and never replaced by the main.
+- `resolve` takes `variant`, `version` and `picks` besides `branch`. Rust: `ResolveOptions` has more fields, so a struct literal needs `..Default::default()`.
+- Packages can hold a whole collection or set: root kind `folder`, `packageFolder` / `package_folder`. Fits, folders and descriptions are installed where they were; what the user arranged stays.
+- **Behaviour change:** choosing among alternatives is not a change. It makes no history entry, and `recordDigest` compares the fit with every first option. The digest of a fit in which another option was chosen differs from 1.5; such a fit, installed from a site with 1.5, counts as changed by the user and is left alone.
+- **Behaviour change:** an option without `mutation` puts a plain item in the place of a mutated one, instead of keeping the rolled values under another type. `active` drones follow the quantity of the option.
+- Rust: `apply_branch`, `apply_picks`, `add_alternative` and the rest of the functions for alternatives, which only TypeScript had.
+- `exfa/series@1` is superseded. It is still read, kept and written.
+- `fixtures/levels.json` holds the cases both implementations run (`ts/scripts/gen-levels-fixtures.mjs`).
+
 ## 1.5.0 — series and who changed what
 
 - New: [`docs/series.md`](docs/series.md). `exfa/series@1` documents hold fits that belong together, which was made from which and why, and relations to other series, fits and groups. They are in `library.series` (optional in TypeScript) and in `series/<id>.json` of a library folder. `newSeries` / `new_series`, `seriesOf` / `series_of`.

@@ -1,5 +1,8 @@
 # Series
 
+**Superseded since format package 1.6** by [variants, versions and relations](levels.md) of a fit and by sets. Files are still read, kept and written, and
+`newSeries` / `seriesOf` still work. New programs SHOULD NOT create series.
+
 A series is a set of fits that belong together: one idea, and the versions of it. It says which fit was made from which,
 why, and what the whole series has to do with others. It is an `exfa/series@1` document in `library.series`, stored as
 `series/<id>.json` in a [library folder](library-folder.md).

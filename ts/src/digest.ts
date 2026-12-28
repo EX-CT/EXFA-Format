@@ -1,4 +1,5 @@
-import type { Fit, FitDocument, Group, JsonObject, Mutation, Package } from './types.js';
+import { defaultFit } from './branches.js';
+import type { Fit, FitDocument, Group, JsonObject, Mutation, Package, Variant } from './types.js';
 
 // SHA-256 (FIPS 180-4). WebCrypto is asynchronous and missing on plain http pages; this is for content, not for secrets.
 const K = new Uint32Array(64), H0 = new Uint32Array(8);
@@ -72,15 +73,17 @@ export function packageDigest(pkg: Package): string {
   return digest(rest);
 }
 
-/** Changes when somebody changes the record in their library; folder, tags and the chosen character do not count. */
+/** Changes when somebody changes the record in their library; folder, tags, relations, the chosen character and the
+ *  chosen alternatives do not count. */
 export function recordDigest(record: FitDocument | Group): string {
   if (record.format === 'exfa/group@1') {
     const { name, notes, actors, relations } = record as Group;
     return digest({ name, notes, actors, relations });
   }
-  const { name, notes, fit, alternatives, branches, links, refs } = record as FitDocument;
-  const { character_id: _, ...others } = refs ?? {};
-  return digest({ name, notes, fit, alternatives, branches, links, refs: others });
+  const own = ({ name, notes, warning, i18n, fit, alternatives, branches, versions }: FitDocument | Variant) =>
+    ({ name, notes, warning, i18n, fit: defaultFit({ fit, alternatives }), alternatives, branches, versions });
+  const doc = record as FitDocument, { character_id: _, ...others } = doc.refs ?? {};
+  return digest({ ...own(doc), main: doc.main, variants: doc.variants?.map((variant) => ({ id: variant.id, ...own(variant) })), links: doc.links, refs: others });
 }
 
 /** The lines the loadout key is made of. */

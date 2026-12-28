@@ -1,3 +1,4 @@
+import { defaultFit } from './branches.js';
 import type { FitDocument, HistoryEntry } from './types.js';
 
 const MAX_HISTORY = 50;
@@ -16,9 +17,9 @@ function deepEqual(a: unknown, b: unknown): boolean {
 }
 
 /** Keeps the previous fit when a new round of changes starts: the last one began over ten minutes ago, or somebody else
- *  is at work now. `by` names who that is; leave it out for the user. */
+ *  is at work now. Choosing among alternatives is not a change. `by` names who that is; leave it out for the user. */
 export function recordHistory(prevDoc: FitDocument, nextDoc: FitDocument, now = new Date(), by?: string): FitDocument {
-  if (deepEqual(prevDoc.fit, nextDoc.fit)) return clone(nextDoc);
+  if (deepEqual(prevDoc.fit, nextDoc.fit) || deepEqual(defaultFit(prevDoc), defaultFit(nextDoc))) return clone(nextDoc);
   const result = clone(nextDoc);
   const last = result.history.at(-1);
   if (!last || last.by !== by || now.getTime() - Date.parse(last.at) > GROUP_WINDOW_MS) {

@@ -1,5 +1,5 @@
 use crate::folder::{open_directory, read_folder, sync_directory, LibraryFolder, Prefer};
-use crate::types::{Character, DamagePattern, FitDocument, Fleet, Group, Library, Scenario, Series, TargetProfile};
+use crate::types::{Character, DamagePattern, FitDocument, Fleet, FolderInfo, Group, Library, Scenario, Series, TargetProfile};
 use crate::FormatError;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -9,6 +9,8 @@ use std::path::Path;
 pub(crate) const INDEX_PATH: &str = "library.exfa.json";
 pub(crate) const GROUP_DIR: &str = "groups";
 pub(crate) const SERIES_DIR: &str = "series";
+/// In the directory it describes.
+pub(crate) const FOLDER_FILE: &str = "_folder.json";
 
 #[derive(Clone, Debug, Deserialize, PartialEq, Serialize)]
 pub(crate) struct LibraryIndex {
@@ -134,6 +136,14 @@ pub(crate) fn series_text(series: &Series) -> Result<String, FormatError> {
     pretty_json(series)
 }
 
+pub(crate) fn folder_text(info: &FolderInfo) -> Result<String, FormatError> {
+    pretty_json(info)
+}
+
+pub(crate) fn folder_file(folder: &str) -> String {
+    if folder.is_empty() { FOLDER_FILE.to_owned() } else { format!("{folder}/{FOLDER_FILE}") }
+}
+
 /// Hands out paths that do not collide on file systems that ignore case.
 #[derive(Default)]
 pub(crate) struct PathTable {
@@ -190,6 +200,12 @@ pub fn to_files(library: &Library) -> Result<Vec<FormatFile>, FormatError> {
         paths.folder(&safe_folder(folder));
     }
     let mut files = vec![FormatFile { path: INDEX_PATH.to_owned(), text: index_text(library)? }];
+    for (folder, info) in &library.folder_info {
+        let path = folder_file(&paths.folder(&safe_folder(folder)));
+        if files.iter().all(|file| file.path != path) {
+            files.push(FormatFile { path, text: folder_text(info)? });
+        }
+    }
     let mut documents = library.fits.values().collect::<Vec<_>>();
     documents.sort_by_key(|document| {
         format!("{}/{}.{}.exfa.json", safe_folder(document.folder.as_deref().unwrap_or("")),
