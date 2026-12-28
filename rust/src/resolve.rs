@@ -1,4 +1,5 @@
 use crate::types::{AlternativeOption, FitDocument, Library, Presence, Scenario};
+use crate::util::whole_numbers;
 use crate::FormatError;
 use serde_json::{json, Map, Value};
 use std::collections::BTreeSet;
@@ -81,7 +82,9 @@ pub fn scenario_request(library: &Library, scenario: &Scenario) -> Result<Value,
     if let Some(settings) = &scenario.settings {
         request.insert("settings".to_owned(), settings.clone());
     }
-    Ok(Value::Object(request))
+    let mut request = Value::Object(request);
+    whole_numbers(&mut request);
+    Ok(request)
 }
 
 fn apply_option(item: &mut Value, option: &AlternativeOption, list: &str) {
@@ -282,6 +285,7 @@ pub(crate) fn resolve_fit(document: &FitDocument, library: &Library, depth: usiz
             request.as_object_mut().expect("object").insert("scenarios".to_owned(), json!(scenarios));
         }
     }
+    whole_numbers(&mut request);
     Ok(request)
 }
 

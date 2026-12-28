@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1 — whole numbers in Rust requests
+
+- Fixed: Rust `resolve`, `compile_group` and `lower_group` wrote whole amounts as `2.0`. The engine refuses that, so every ship on which two or more identical ships projected something had no result. TypeScript was not affected.
+
 ## 1.4.0 — the library folder and sharing
 
 - New: [`docs/library-folder.md`](docs/library-folder.md), the rules for keeping a library in a folder, with `openFolder` / `syncFolder` / `readFolder` / `planFolder` / `mergeLibraries` and the Rust `open_directory` / `sync_directory` / `read_folder` / `plan_folder` / `merge_libraries`.
