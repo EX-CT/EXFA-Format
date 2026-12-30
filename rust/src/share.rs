@@ -49,18 +49,18 @@ pub enum Characters {
 }
 
 const FIT: &[&str] = &[
-    "format", "id", "name", "notes", "warning", "i18n", "tags", "sde", "main", "fit", "refs", "links", "alternatives", "branches", "active_branch",
+    "format", "id", "name", "notes", "warning", "language", "i18n", "tags", "sde", "main", "fit", "refs", "links", "alternatives", "branches", "active_branch",
     "versions", "variants", "origin",
 ];
 const VARIANT: &[&str] = &["id", "name", "notes", "warning", "i18n", "fit", "alternatives", "branches", "active_branch", "versions"];
 const VERSION: &[&str] = &["id", "name", "at", "notes", "i18n", "fit", "alternatives", "branches"];
-const FOLDER: &[&str] = &["format", "name", "notes", "order", "i18n"];
-const GROUP: &[&str] = &["format", "id", "name", "notes", "tags", "actors", "relations", "origin"];
+const FOLDER: &[&str] = &["format", "name", "notes", "order", "language", "i18n"];
+const GROUP: &[&str] = &["format", "id", "name", "notes", "warning", "language", "i18n", "tags", "actors", "relations", "origin"];
 const CHARACTER: &[&str] = &["id", "name", "default_level", "levels", "security_status", "alpha_clone", "builtin"];
-const PATTERN: &[&str] = &["id", "name", "em", "thermal", "kinetic", "explosive", "builtin"];
+const PATTERN: &[&str] = &["id", "name", "i18n", "em", "thermal", "kinetic", "explosive", "builtin"];
 const PROFILE: &[&str] =
-    &["id", "name", "em", "thermal", "kinetic", "explosive", "signature_radius", "max_velocity", "radius", "hp", "builtin"];
-const SCENARIO: &[&str] = &["id", "name", "builtin", "target", "params", "settings"];
+    &["id", "name", "i18n", "em", "thermal", "kinetic", "explosive", "signature_radius", "max_velocity", "radius", "hp", "builtin"];
+const SCENARIO: &[&str] = &["id", "name", "i18n", "builtin", "target", "params", "settings"];
 const REFS: &[&str] = &["character_id", "damage_pattern_id", "target_profile_id", "scenario_ids"];
 const LINKS: &[&str] = &["booster_fit_ids", "projected_fits"];
 
@@ -152,6 +152,9 @@ pub fn clean_package(package: &Package, characters: Characters) -> Result<Packag
                 let folder = text(&own[&id]["folder"]);
                 if in_folder(folder, &package.root.id) {
                     map[&id]["folder"] = json!(safe_folder(folder));
+                    if own[&id]["order"].is_number() {
+                        map[&id]["order"] = own[&id]["order"].clone();
+                    }
                 }
             }
         }
@@ -745,7 +748,9 @@ pub fn install_package(library: &mut Library, package: &Package, options: &mut I
         let mut record = state.moved(&plan, true);
         let folder = if folder_root { safe_folder(text(&record["folder"])) } else { String::new() };
         remove(&mut record, "folder");
-        if !folder.is_empty() {
+        if folder.is_empty() {
+            remove(&mut record, "order");
+        } else {
             record["folder"] = json!(folder);
         }
         if plan.map == "fits" {
@@ -758,7 +763,7 @@ pub fn install_package(library: &mut Library, package: &Package, options: &mut I
         record["created"] = json!(options.now);
         record["modified"] = json!(options.now);
         if let Some(mine) = &mine {
-            for key in ["folder", "created", "ui"] {
+            for key in ["folder", "order", "created", "ui"] {
                 match mine.get(key) {
                     Some(value) => record[key] = value.clone(),
                     None => remove(&mut record, key),

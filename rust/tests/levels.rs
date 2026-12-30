@@ -1,8 +1,8 @@
 //! Runs fixtures/levels.json; ts/test/levels.test.ts runs the same cases and says what they have to mean.
 use exfa_format::{
-    add_alternative, add_variant, apply_picks, branch_diverged, canonical_text, current_picks, default_fit, from_files, list_collections, localized,
+    add_alternative, add_builtins, add_variant, apply_picks, branch_diverged, canonical_text, current_picks, default_fit, find_mistakes, from_files, list_collections, localized,
     move_folder, picks_for, put_loadout, record_digest, record_history, release_version, remove_option, resolve_with_options, restore_version,
-    select_loadout, to_files, AlternativeOption, FitDocument, FolderInfo, FormatError, Library, Picks, ReleaseOptions, ResolveOptions,
+    select_loadout, tag_name, to_files, AlternativeOption, FitDocument, FolderInfo, FormatError, Library, Picks, ReleaseOptions, ResolveOptions,
 };
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::{json, Value};
@@ -129,6 +129,27 @@ fn texts() {
         let shown = localized(&read::<FitDocument>(&case["record"]), case["language"].as_str().unwrap());
         assert_eq!((json!(shown.name), json!(shown.notes.unwrap_or_default())), (case["name"].clone(), case["notes"].clone()), "{}", case["language"]);
     }
+}
+
+#[test]
+fn tags_and_mistakes() {
+    let fixture = fixture();
+    for case in list(&fixture["tags"]) {
+        let i18n: Option<exfa_format::types::Translations> = read(&case["record"]["i18n"]);
+        assert_eq!(tag_name(i18n.as_ref(), case["tag"].as_str().unwrap(), case["language"].as_str().unwrap()), case["name"], "{case}");
+    }
+    for case in list(&fixture["mistakes"]) {
+        assert_eq!(json!(find_mistakes(&read(&case["library"]))), case["expected"], "{}", case["name"]);
+    }
+}
+
+#[test]
+fn built_in_records_are_added_once() {
+    let mut library = Library::default();
+    library.damage_patterns.insert("em".to_owned(), read(&json!({ "id": "em", "name": "mine", "em": 1, "thermal": 0, "kinetic": 0, "explosive": 0 })));
+    add_builtins(&mut library);
+    assert_eq!((library.damage_patterns["em"].name.as_str(), library.damage_patterns.len(), library.characters.len()), ("mine", 5, 3));
+    assert_eq!(localized(&library.target_profiles["none"], "zh-CN").name, "理想目标");
 }
 
 #[test]

@@ -25,17 +25,17 @@ const mine = {
       links: { booster_fit_ids: ['boss', 'gone'], projected_fits: [{ fit_id: 'gone', amount: 1, distance_m: null }] } }),
     fit('boss', 'Booster', { refs: refs({ character_id: 'me' }) }),
     fit('target', 'Target'), fit('other', 'Not shared'),
-    fit('full', 'Full', { folder: 'Doctrine/TLA', warning: 'careful', i18n: { zh: { name: '完整' } }, main: { notes: 'plain' }, relations: [{ id: 'r', kind: 'counters', target: { kind: 'fit', id: 'other' }, note: 'private' }],
+    fit('full', 'Full', { folder: 'Doctrine/TLA', order: 3, tags: ['armor'], language: 'en', warning: 'careful', i18n: { zh: { name: '完整', tag_names: { armor: '装甲' } } }, main: { notes: 'plain' }, relations: [{ id: 'r', kind: 'counters', target: { kind: 'fit', id: 'other' }, note: 'private' }],
       links: { booster_fit_ids: ['boss'], projected_fits: [{ fit_id: 'full', variant_id: 'navy', amount: 1, distance_m: null }, { fit_id: 'full', variant_id: 'gone', amount: 1, distance_m: null }] },
       fit: core({ modules: [gun({ alt_id: 'g' })], implants: [5] }), alternatives: [{ id: 'g', options: [{ type_id: 2873, charge_type_id: 21898 }, { type_id: 2881, reason: 'budget', note: 'cheap' }] }, { id: 'i', list: 'implants', options: [{ type_id: 5 }, { type_id: 6 }] }],
       versions: [version('v1', 'V1')], history: [{ at: NOW, fit: core() }],
       variants: [{ id: 'navy', name: 'Navy', notes: 'other bastion', fit: core({ modules: [gun(), gun()] }), alternatives: [], branches: [], history: [{ at: NOW, fit: core() }], versions: [version('n1', 'V1')], created: NOW, modified: NOW, private_field: 'x' }] })),
-  folder_info: { Doctrine: { format: 'exfa/folder@1', notes: 'only with the whole collection' }, 'Doctrine/TLA': { format: 'exfa/folder@1', notes: 'for all', order: 2, modified: NOW, private_field: 'x' }, 'Secret op': { format: 'exfa/folder@1', notes: 'Secret op' } },
-  characters: byId(all5, { id: 'me', name: 'Real Name', default_level: 0, levels: { 3300: 5, 3301: 4 }, security_status: -1.5, alpha_clone: false, esi: { character_id: 90000001 } }),
-  damage_patterns: byId(pattern('guristas', 'Guristas')),
+  folder_info: { Doctrine: { format: 'exfa/folder@1', notes: 'only with the whole collection' }, 'Doctrine/TLA': { format: 'exfa/folder@1', notes: 'for all', order: 2, language: 'en', i18n: { zh: { notes: '给所有人' } }, modified: NOW, private_field: 'x' }, 'Secret op': { format: 'exfa/folder@1', notes: 'Secret op' } },
+  characters: byId(all5, { id: 'me', name: 'Real Name', i18n: { zh: { name: '真名' } }, default_level: 0, levels: { 3300: 5, 3301: 4 }, security_status: -1.5, alpha_clone: false, esi: { character_id: 90000001 } }),
+  damage_patterns: byId({ ...pattern('guristas', 'Guristas'), i18n: { zh: { name: '古斯塔斯' } } }),
   scenarios: byId({ id: 's1', name: 'Against target', target: { fit_id: 'target' }, params: { distance_m: 1000 } }, { id: 's2', name: 'Broken', target: { fit_id: 'gone' }, params: {} }),
   groups: byId(
-    { format: 'exfa/group@1', id: 'g', name: 'Gang', folder: 'Secret op', notes: 'n', tags: ['small'], actors: [{ id: 'x', fit_id: 'a', count: 3 }, { id: 'y', fit_id: 'target', side: 'hostile' }], relations: [{ id: 'r', kind: 'attack', source: 'x', targets: ['y'] }] },
+    { format: 'exfa/group@1', id: 'g', name: 'Gang', folder: 'Secret op', order: 7, notes: 'n', warning: 'needs three', language: 'en', i18n: { zh: { name: '小队' } }, tags: ['small'], actors: [{ id: 'x', fit_id: 'a', count: 3, label: 'Tackle', role: 'tackle', i18n: { zh: { label: '拦截', role: '抓人' } } }, { id: 'y', fit_id: 'target', side: 'hostile' }], relations: [{ id: 'r', kind: 'attack', source: 'x', targets: ['y'], notes: 'first', i18n: { zh: { notes: '先打' } } }] },
     { format: 'exfa/group@1', id: 'broken', name: 'Broken', actors: [{ id: 'x', fit_id: 'gone' }], relations: [] },
     { format: 'exfa/group@1', id: 'wing', name: 'Wing', folder: 'doctrine/tla', actors: [{ id: 'x', fit_id: 'full', variant_id: 'navy' }], relations: [] },
     { format: 'exfa/group@1', id: 'half', name: 'Half', actors: [{ id: 'x', fit_id: 'full', variant_id: 'gone' }], relations: [] }),
@@ -56,7 +56,7 @@ const share = [
 
 const publish = (value, revision = 1, id = 'k3v9', site = 'https://site.example') => ({ ...structuredClone(value), publication: { id, revision, url: `${site}/fits/${id}`, package_url: `${site}/fits/${id}.exfa.json`, author: { name: 'Somebody' } } });
 const good = share[0].expected.package, gang = share[2].expected.package, place = share[5].expected.package;
-const nextPlace = () => { const next = publish(place, 2), { full } = next.library.fits; full.variants[0].fit.implants = [9]; full.versions.push({ ...version('v2', 'V2'), by: undefined, private_field: undefined }); full.variants.push({ ...structuredClone(full.variants[0]), id: 'new', name: 'New' }); next.library.folder_info['Doctrine/TLA'].notes = 'changed'; return JSON.parse(JSON.stringify(next)); };
+const nextPlace = () => { const next = publish(place, 2), { full } = next.library.fits; full.variants[0].fit.implants = [9]; full.versions.push({ ...version('v2', 'V2'), by: undefined, private_field: undefined }); full.variants.push({ ...structuredClone(full.variants[0]), id: 'new', name: 'New' }); next.library.folder_info['Doctrine/TLA'].notes = 'changed'; full.order = 9; return JSON.parse(JSON.stringify(next)); };
 const second = (value) => { const next = publish(value, 2); next.library.fits.a.fit.modules.push(gun({ type_id: 2881 })); next.library.fits.a.tags = ['cheap']; return next; };
 const pkg = (more = {}) => ({ format: 'exfa/package@1', root: { kind: 'fit', id: 'a' }, library: { ...empty(), fits: byId(fit('a', 'A')) }, ...more });
 const changed = (path, value, from = pkg()) => {
@@ -98,6 +98,8 @@ const check = [
   ['a variant without a fit', changed('library/fits/full/variants/0/fit', undefined, place)], ['a version with a bad module', changed('library/fits/full/versions/0/fit/modules/0/type_id', 'x', place)],
   ['too many variants', changed('library/fits/full/variants', many(51, place.library.fits.full.variants[0]), place)], ['an option without a type', changed('library/fits/full/alternatives/0/options/1', {}, place)],
   ['a description that is a number', changed('library/folder_info/Doctrine~TLA'.replace('~', '\u0001'), 5, place)], ['a translation that is no text', changed('library/fits/full/i18n/zh/name', 5, place)],
+  ['a translated role that is no text', changed('library/groups/g/actors/0/i18n/zh/role', 5, gang)], ['a tag name that is no text', changed('library/fits/full/i18n/zh/tag_names/armor', 5, place)],
+  ['an order that is no number', changed('library/fits/full/order', 'first', place)],
   ['many problems', changed('library/fits/a/fit/modules', many(100, {}))],
 ].map(([name, value]) => ({ name, value, problems: checkPackage(value) }));
 
@@ -125,6 +127,8 @@ const install = [
   { name: 'choosing an alternative is not a change', library: own(), steps: [{ install: publish(place) }, set('n2', { fit: core({ modules: [gun({ type_id: 2881, alt_id: 'g' })], implants: [6] }) }), { install: nextPlace() }] },
   { name: 'a changed variant is a changed fit', library: own(), steps: [{ install: publish(place) }, set('n2', { variants: [{ ...place.library.fits.full.variants[0], notes: 'mine' }] }), { install: nextPlace() }] },
   { name: 'a set into a place that has a description', library: { ...own(), folder_info: { 'doctrine/TLA': { format: 'exfa/folder@1', notes: 'mine' } } }, steps: [{ install: place }] },
+  { name: 'a place in an order nobody asked for', library: own(), steps: [{ install: changed('library/fits/a/order', 4) }] },
+  { name: 'a translated name is content', library: own(), steps: [{ install: publish(gang) }, set('n4', { i18n: { zh: { name: '我的小队' } } }, 'groups'), { install: publish(gang, 2) }] },
   { name: 'relations of others are not taken over', library: own(), steps: [{ install: changed('library/fits/a/relations', [{ id: 'r', kind: 'related', target: { kind: 'fit', id: 'x' } }]) }] },
   { name: 'a package with problems changes nothing', library: own(), steps: [{ install: changed('root/id', 'nope', publish(good)) }] },
 ].map((item) => {

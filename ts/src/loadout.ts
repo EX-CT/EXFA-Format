@@ -84,6 +84,12 @@ export function localized<T extends { i18n?: Translations }>(record: T, language
   const { i18n } = record;
   if (!i18n) return record;
   const texts = [language, language.split('-')[0]!].map((tag) => Object.keys(i18n).find((key) => key.toLowerCase() === tag.toLowerCase()))
-    .flatMap((key) => (key ? [i18n[key]!] : [])).reverse();
+    .flatMap((key) => (key ? [Object.fromEntries(Object.entries(i18n[key]!).filter(([, text]) => text !== '' && text !== null))] : [])).reverse();
   return Object.assign({}, record, ...texts) as T;
+}
+
+/** What a tag of the record is called in the language; the tag itself without a translation. */
+export function tagName(record: { i18n?: Translations }, tag: string, language: string): string {
+  const names = localized(record, language) as { tag_names?: Record<string, string> };
+  return (names.tag_names && Object.hasOwn(names.tag_names, tag) && names.tag_names[tag]) || tag;
 }

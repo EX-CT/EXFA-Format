@@ -16188,6 +16188,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -16208,6 +16292,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -16253,6 +16346,7 @@
       },
       "fits": [],
       "groups": [
+       "h",
        "g"
       ],
       "sets": [
@@ -16293,6 +16387,8 @@
          "notes": "TLA"
         },
         "fits": [
+         "7",
+         "8",
          "2",
          "1"
         ],
@@ -16591,6 +16687,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/The Last Alliance",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/The Last Alliance",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -16611,6 +16791,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -16896,6 +17085,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Raids/TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Raids/TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -16916,6 +17189,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -17201,6 +17483,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "PvP/TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "PvP/TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -17221,6 +17587,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -17506,6 +17881,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/HQ",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/HQ",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -17526,6 +17985,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -17806,6 +18274,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -17826,6 +18378,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -18105,6 +18666,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -18125,6 +18770,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -18418,6 +19072,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -18438,6 +19176,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -18723,6 +19470,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -18743,6 +19574,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -19028,6 +19868,90 @@
       "branches": [],
       "history": [],
       "folder": "PvE_ L4"
+     },
+     "7": {
+      "format": "exfa/fit@1",
+      "id": "7",
+      "name": "Zealot",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 1
+     },
+     "8": {
+      "format": "exfa/fit@1",
+      "id": "8",
+      "name": "Absolution",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "folder": "Incursion/TLA",
+      "order": 2.5
      }
     },
     "characters": {},
@@ -19048,6 +19972,15 @@
       "id": "g",
       "name": "Gang",
       "folder": "PvP",
+      "actors": [],
+      "relations": []
+     },
+     "h": {
+      "format": "exfa/group@1",
+      "id": "h",
+      "name": "Wing",
+      "folder": "PvP",
+      "order": -1,
       "actors": [],
       "relations": []
      }
@@ -20786,6 +21719,61 @@
    "language": "zh-CN",
    "record": {
     "format": "exfa/fit@1",
+    "id": "b",
+    "name": "Blank",
+    "fit": {
+     "ship": {
+      "type_id": 28659
+     },
+     "modules": [],
+     "drones": [],
+     "fighters": [],
+     "implants": [],
+     "boosters": [],
+     "cargo": [],
+     "projected": [],
+     "fleet_buffs": [],
+     "environment": {
+      "effect_type_ids": [],
+      "system_security": null
+     },
+     "options": {
+      "factor_reload": false,
+      "spool": 1,
+      "rah": "adapt"
+     }
+    },
+    "refs": {
+     "character_id": "all5",
+     "damage_pattern_id": "uniform",
+     "target_profile_id": "none",
+     "scenario_ids": []
+    },
+    "links": {
+     "booster_fit_ids": [],
+     "projected_fits": []
+    },
+    "alternatives": [],
+    "branches": [],
+    "history": [],
+    "notes": "text",
+    "i18n": {
+     "zh": {
+      "name": "",
+      "notes": "说明"
+     },
+     "zh-CN": {
+      "name": null
+     }
+    }
+   },
+   "name": "Blank",
+   "notes": "说明"
+  },
+  {
+   "language": "zh-CN",
+   "record": {
+    "format": "exfa/fit@1",
     "id": "p",
     "name": "Paladin DPS",
     "fit": {
@@ -22374,6 +23362,1915 @@
    },
    "name": "Small",
    "notes": ""
+  }
+ ],
+ "tags": [
+  {
+   "record": {
+    "i18n": {
+     "zh": {
+      "tag_names": {
+       "armor": "装甲",
+       "shield": ""
+      }
+     },
+     "zh-TW": {
+      "tag_names": {
+       "armor": "裝甲"
+      }
+     }
+    }
+   },
+   "tag": "armor",
+   "language": "zh",
+   "name": "装甲"
+  },
+  {
+   "record": {
+    "i18n": {
+     "zh": {
+      "tag_names": {
+       "armor": "装甲",
+       "shield": ""
+      }
+     },
+     "zh-TW": {
+      "tag_names": {
+       "armor": "裝甲"
+      }
+     }
+    }
+   },
+   "tag": "armor",
+   "language": "zh-TW",
+   "name": "裝甲"
+  },
+  {
+   "record": {
+    "i18n": {
+     "zh": {
+      "tag_names": {
+       "armor": "装甲",
+       "shield": ""
+      }
+     },
+     "zh-TW": {
+      "tag_names": {
+       "armor": "裝甲"
+      }
+     }
+    }
+   },
+   "tag": "armor",
+   "language": "en",
+   "name": "armor"
+  },
+  {
+   "record": {
+    "i18n": {
+     "zh": {
+      "tag_names": {
+       "armor": "装甲",
+       "shield": ""
+      }
+     },
+     "zh-TW": {
+      "tag_names": {
+       "armor": "裝甲"
+      }
+     }
+    }
+   },
+   "tag": "shield",
+   "language": "zh",
+   "name": "shield"
+  },
+  {
+   "record": {
+    "i18n": {
+     "zh": {
+      "tag_names": {
+       "armor": "装甲",
+       "shield": ""
+      }
+     },
+     "zh-TW": {
+      "tag_names": {
+       "armor": "裝甲"
+      }
+     }
+    }
+   },
+   "tag": "toString",
+   "language": "zh",
+   "name": "toString"
+  },
+  {
+   "record": {},
+   "tag": "armor",
+   "language": "zh",
+   "name": "armor"
+  }
+ ],
+ "mistakes": [
+  {
+   "name": "one reference that leads nowhere",
+   "library": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {
+     "p": {
+      "format": "exfa/fit@1",
+      "id": "p",
+      "name": "Paladin DPS",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [
+        {
+         "type_id": 3057,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 12820,
+         "alt_id": "gun",
+         "group": 1
+        },
+        {
+         "type_id": 3057,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 12820,
+         "alt_id": "gun",
+         "group": 1
+        },
+        {
+         "type_id": 35659,
+         "slot": "mid",
+         "state": "online",
+         "alt_id": "cap"
+        },
+        {
+         "type_id": 1541,
+         "slot": "low",
+         "state": "online"
+        }
+       ],
+       "drones": [
+        {
+         "type_id": 2488,
+         "quantity": 5,
+         "active": 5,
+         "alt_id": "drone"
+        }
+       ],
+       "fighters": [],
+       "implants": [
+        33525,
+        3097
+       ],
+       "boosters": [
+        {
+         "type_id": 28674,
+         "side_effects": [
+          1
+         ]
+        }
+       ],
+       "cargo": [
+        {
+         "type_id": 12820,
+         "quantity": 3,
+         "alt_id": "ammo"
+        }
+       ],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [
+       {
+        "id": "gun",
+        "options": [
+         {
+          "type_id": 3057,
+          "charge_type_id": 12820
+         },
+         {
+          "type_id": 3520,
+          "reason": "upgrade"
+         },
+         {
+          "type_id": 3057,
+          "charge_type_id": 12826,
+          "reason": "situation",
+          "note": "long range"
+         }
+        ]
+       },
+       {
+        "id": "cap",
+        "name": "Capacitor",
+        "options": [
+         {
+          "type_id": 35659
+         },
+         {
+          "type_id": 2032,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "drone",
+        "options": [
+         {
+          "type_id": 2488,
+          "quantity": 5
+         },
+         {
+          "type_id": 2446,
+          "quantity": 2,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "ammo",
+        "options": [
+         {
+          "type_id": 12820,
+          "quantity": 3
+         },
+         {
+          "type_id": 12826
+         }
+        ]
+       },
+       {
+        "id": "implant",
+        "list": "implants",
+        "options": [
+         {
+          "type_id": 33525
+         },
+         {
+          "type_id": 33516,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "pill",
+        "list": "boosters",
+        "options": [
+         {
+          "type_id": 28674,
+          "side_effects": [
+           1
+          ]
+         },
+         {
+          "type_id": 28670,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "unused",
+        "options": [
+         {
+          "type_id": 1
+         },
+         {
+          "type_id": 2
+         }
+        ]
+       }
+      ],
+      "branches": [
+       {
+        "id": "cheap",
+        "name": "Cheap",
+        "picks": {
+         "cap": 1,
+         "implant": 1
+        }
+       }
+      ],
+      "history": [],
+      "notes": "Armor DPS",
+      "warning": "Needs five reps",
+      "i18n": {
+       "zh": {
+        "name": "火力帕拉丁"
+       },
+       "zh-TW": {
+        "notes": "裝甲輸出"
+       }
+      },
+      "main": {
+       "notes": "Bastion on"
+      },
+      "versions": [
+       {
+        "id": "v1",
+        "name": "V1",
+        "at": "2026-12-28T12:00:00.000Z",
+        "notes": "first",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3057,
+           "slot": "high",
+           "state": "active"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [],
+        "branches": []
+       }
+      ],
+      "variants": [
+       {
+        "id": "navy",
+        "name": "Navy Bastion",
+        "notes": "More range",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3520,
+           "slot": "high",
+           "state": "active",
+           "alt_id": "x"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [
+         {
+          "id": "x",
+          "options": [
+           {
+            "type_id": 3520
+           },
+           {
+            "type_id": 3057
+           }
+          ]
+         }
+        ],
+        "branches": [
+         {
+          "id": "t2",
+          "name": "T2",
+          "picks": {
+           "x": 1
+          }
+         }
+        ],
+        "history": [],
+        "versions": [
+         {
+          "id": "n1",
+          "name": "V1",
+          "at": "2026-12-28T12:00:00.000Z",
+          "fit": {
+           "ship": {
+            "type_id": 28659
+           },
+           "modules": [
+            {
+             "type_id": 3057,
+             "slot": "high",
+             "state": "active"
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "projected": [],
+           "fleet_buffs": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "options": {
+            "factor_reload": false,
+            "spool": 1,
+            "rah": "adapt"
+           }
+          },
+          "alternatives": [],
+          "branches": []
+         }
+        ]
+       },
+       {
+        "id": "bare",
+        "name": "Bare",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [],
+        "branches": [],
+        "history": []
+       }
+      ]
+     },
+     "user": {
+      "format": "exfa/fit@1",
+      "id": "user",
+      "name": "User",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": [
+        {
+         "fit_id": "p",
+         "variant_id": "navy",
+         "amount": 1,
+         "distance_m": 0
+        },
+        {
+         "fit_id": "p",
+         "variant_id": "gone",
+         "amount": 1,
+         "distance_m": 0
+        },
+        {
+         "fit_id": "p",
+         "amount": 2,
+         "distance_m": 0
+        }
+       ]
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": []
+     },
+     "shooter": {
+      "format": "exfa/fit@1",
+      "id": "shooter",
+      "name": "Shooter",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": [
+        "t"
+       ]
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": []
+     },
+     "lost": {
+      "format": "exfa/fit@1",
+      "id": "lost",
+      "name": "Lost",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": [
+        "gone"
+       ]
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": []
+     }
+    },
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {
+     "t": {
+      "id": "t",
+      "name": "T",
+      "target": {
+       "fit_id": "p",
+       "variant_id": "navy"
+      },
+      "params": {}
+     },
+     "gone": {
+      "id": "gone",
+      "name": "T",
+      "target": {
+       "fit_id": "p",
+       "variant_id": "gone"
+      },
+      "params": {}
+     }
+    },
+    "fleets": {},
+    "groups": {}
+   },
+   "expected": [
+    {
+     "code": "MISSING_RECORD",
+     "path": "fits.user.links.projected_fits[1].variant_id"
+    }
+   ]
+  },
+  {
+   "name": "everything wrong",
+   "library": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {
+     "p": {
+      "format": "exfa/fit@1",
+      "id": "p",
+      "name": "Paladin DPS",
+      "fit": {
+       "ship": {
+        "type_id": 28659
+       },
+       "modules": [
+        {
+         "type_id": 3057,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 12820,
+         "alt_id": "gun",
+         "group": 1
+        },
+        {
+         "type_id": 3057,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 12820,
+         "alt_id": "gun",
+         "group": 1
+        },
+        {
+         "type_id": 35659,
+         "slot": "mid",
+         "state": "online",
+         "alt_id": "cap"
+        },
+        {
+         "type_id": 1541,
+         "slot": "low",
+         "state": "online"
+        }
+       ],
+       "drones": [
+        {
+         "type_id": 2488,
+         "quantity": 5,
+         "active": 5,
+         "alt_id": "drone"
+        }
+       ],
+       "fighters": [],
+       "implants": [
+        33525,
+        3097
+       ],
+       "boosters": [
+        {
+         "type_id": 28674,
+         "side_effects": [
+          1
+         ]
+        }
+       ],
+       "cargo": [
+        {
+         "type_id": 12820,
+         "quantity": 3,
+         "alt_id": "ammo"
+        }
+       ],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [
+       {
+        "id": "gun",
+        "options": [
+         {
+          "type_id": 3057,
+          "charge_type_id": 12820
+         },
+         {
+          "type_id": 3520,
+          "reason": "upgrade"
+         },
+         {
+          "type_id": 3057,
+          "charge_type_id": 12826,
+          "reason": "situation",
+          "note": "long range"
+         }
+        ]
+       },
+       {
+        "id": "cap",
+        "name": "Capacitor",
+        "options": [
+         {
+          "type_id": 35659
+         },
+         {
+          "type_id": 2032,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "drone",
+        "options": [
+         {
+          "type_id": 2488,
+          "quantity": 5
+         },
+         {
+          "type_id": 2446,
+          "quantity": 2,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "ammo",
+        "options": [
+         {
+          "type_id": 12820,
+          "quantity": 3
+         },
+         {
+          "type_id": 12826
+         }
+        ]
+       },
+       {
+        "id": "implant",
+        "list": "implants",
+        "options": [
+         {
+          "type_id": 33525
+         },
+         {
+          "type_id": 33516,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "pill",
+        "list": "boosters",
+        "options": [
+         {
+          "type_id": 28674,
+          "side_effects": [
+           1
+          ]
+         },
+         {
+          "type_id": 28670,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "unused",
+        "options": [
+         {
+          "type_id": 1
+         },
+         {
+          "type_id": 2
+         }
+        ]
+       }
+      ],
+      "branches": [
+       {
+        "id": "cheap",
+        "name": "Cheap",
+        "picks": {
+         "cap": 1,
+         "implant": 1
+        }
+       }
+      ],
+      "history": [],
+      "notes": "Armor DPS",
+      "warning": "Needs five reps",
+      "i18n": {
+       "zh": {
+        "name": "火力帕拉丁"
+       },
+       "zh-TW": {
+        "notes": "裝甲輸出"
+       }
+      },
+      "main": {
+       "notes": "Bastion on"
+      },
+      "versions": [
+       {
+        "id": "v1",
+        "name": "V1",
+        "at": "2026-12-28T12:00:00.000Z",
+        "notes": "first",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3057,
+           "slot": "high",
+           "state": "active"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [],
+        "branches": []
+       }
+      ],
+      "variants": [
+       {
+        "id": "navy",
+        "name": "Navy Bastion",
+        "notes": "More range",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3520,
+           "slot": "high",
+           "state": "active",
+           "alt_id": "x"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [
+         {
+          "id": "x",
+          "options": [
+           {
+            "type_id": 3520
+           },
+           {
+            "type_id": 3057
+           }
+          ]
+         }
+        ],
+        "branches": [
+         {
+          "id": "t2",
+          "name": "T2",
+          "picks": {
+           "x": 1
+          }
+         }
+        ],
+        "history": [],
+        "versions": [
+         {
+          "id": "n1",
+          "name": "V1",
+          "at": "2026-12-28T12:00:00.000Z",
+          "fit": {
+           "ship": {
+            "type_id": 28659
+           },
+           "modules": [
+            {
+             "type_id": 3057,
+             "slot": "high",
+             "state": "active"
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "projected": [],
+           "fleet_buffs": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "options": {
+            "factor_reload": false,
+            "spool": 1,
+            "rah": "adapt"
+           }
+          },
+          "alternatives": [],
+          "branches": []
+         }
+        ]
+       },
+       {
+        "id": "bare",
+        "name": "Bare",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [],
+        "branches": [],
+        "history": []
+       }
+      ]
+     },
+     "wrong": {
+      "format": "exfa/fit@1",
+      "id": "wrong",
+      "name": " ",
+      "fit": {
+       "ship": {
+        "type_id": 0
+       },
+       "modules": [
+        {
+         "type_id": 3057,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 12820,
+         "alt_id": "gun",
+         "group": 1
+        },
+        {
+         "type_id": 3057,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 12820,
+         "alt_id": "gun",
+         "group": 1
+        },
+        {
+         "type_id": 35659,
+         "slot": "mid",
+         "state": "online",
+         "alt_id": "cap"
+        },
+        {
+         "type_id": 1541,
+         "slot": "low",
+         "state": "online"
+        }
+       ],
+       "drones": [
+        {
+         "id": "x",
+         "type_id": 2488,
+         "quantity": 5,
+         "active": 6
+        }
+       ],
+       "fighters": [
+        {
+         "type_id": 23055,
+         "quantity": 0,
+         "active": true
+        }
+       ],
+       "implants": [
+        0
+       ],
+       "boosters": [
+        {
+         "type_id": 0
+        }
+       ],
+       "cargo": [
+        {
+         "id": "x",
+         "type_id": 0,
+         "quantity": 0,
+         "alt_id": "lost"
+        }
+       ],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "who",
+       "damage_pattern_id": "sde:12",
+       "target_profile_id": "uniform-50",
+       "scenario_ids": [
+        "orbit-10k",
+        "nothing"
+       ]
+      },
+      "links": {
+       "booster_fit_ids": [
+        "gone",
+        "p"
+       ],
+       "projected_fits": [
+        {
+         "fit_id": "p",
+         "variant_id": "gone",
+         "amount": 1,
+         "distance_m": 0
+        },
+        {
+         "fit_id": "gone",
+         "amount": 1,
+         "distance_m": 0
+        }
+       ]
+      },
+      "alternatives": [
+       {
+        "id": "gun",
+        "options": [
+         {
+          "type_id": 3057,
+          "charge_type_id": 12820
+         },
+         {
+          "type_id": 3520,
+          "reason": "upgrade"
+         },
+         {
+          "type_id": 3057,
+          "charge_type_id": 12826,
+          "reason": "situation",
+          "note": "long range"
+         }
+        ]
+       },
+       {
+        "id": "cap",
+        "name": "Capacitor",
+        "options": [
+         {
+          "type_id": 35659
+         },
+         {
+          "type_id": 2032,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "drone",
+        "options": [
+         {
+          "type_id": 2488,
+          "quantity": 5
+         },
+         {
+          "type_id": 2446,
+          "quantity": 2,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "ammo",
+        "options": [
+         {
+          "type_id": 12820,
+          "quantity": 3
+         },
+         {
+          "type_id": 12826
+         }
+        ]
+       },
+       {
+        "id": "implant",
+        "list": "implants",
+        "options": [
+         {
+          "type_id": 33525
+         },
+         {
+          "type_id": 33516,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "pill",
+        "list": "boosters",
+        "options": [
+         {
+          "type_id": 28674,
+          "side_effects": [
+           1
+          ]
+         },
+         {
+          "type_id": 28670,
+          "reason": "budget"
+         }
+        ]
+       },
+       {
+        "id": "unused",
+        "options": [
+         {
+          "type_id": 1
+         },
+         {
+          "type_id": 2
+         }
+        ]
+       },
+       {
+        "id": "gun",
+        "options": [
+         {
+          "type_id": 0,
+          "quantity": 0
+         }
+        ]
+       }
+      ],
+      "branches": [
+       {
+        "id": "q",
+        "name": "Q",
+        "picks": {
+         "gun": 3,
+         "cap": 1,
+         "lost": 0
+        },
+        "i18n": {
+         "cn": {}
+        }
+       },
+       {
+        "id": "q",
+        "name": "",
+        "picks": {}
+       }
+      ],
+      "history": [
+       {
+        "at": "2026-12-28T12:00:00.000Z",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "i18n": {
+         "cn": {}
+        }
+       }
+      ],
+      "notes": "Armor DPS",
+      "warning": "Needs five reps",
+      "i18n": {
+       "zh-CN": {},
+       "jp": {},
+       "chinese": {},
+       "en-": {}
+      },
+      "main": {
+       "notes": "Bastion on"
+      },
+      "versions": [
+       {
+        "id": "v1",
+        "name": "V1",
+        "at": "2026-12-28T12:00:00.000Z",
+        "notes": "first",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3057,
+           "slot": "high",
+           "state": "active"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [],
+        "branches": []
+       },
+       {
+        "id": "v1",
+        "name": "",
+        "at": "2026-12-28T12:00:00.000Z",
+        "notes": "first",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3057,
+           "slot": "high",
+           "state": "active"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [
+         {
+          "id": "one",
+          "options": [
+           {
+            "type_id": 1
+           }
+          ]
+         }
+        ],
+        "branches": []
+       }
+      ],
+      "variants": [
+       {
+        "id": "navy",
+        "name": "Navy Bastion",
+        "notes": "More range",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3520,
+           "slot": "high",
+           "state": "active",
+           "alt_id": "x"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [
+         {
+          "id": "x",
+          "options": [
+           {
+            "type_id": 3520
+           },
+           {
+            "type_id": 3057
+           }
+          ]
+         }
+        ],
+        "branches": [
+         {
+          "id": "t2",
+          "name": "T2",
+          "picks": {
+           "x": 1
+          }
+         }
+        ],
+        "history": [],
+        "versions": [
+         {
+          "id": "n1",
+          "name": "V1",
+          "at": "2026-12-28T12:00:00.000Z",
+          "fit": {
+           "ship": {
+            "type_id": 28659
+           },
+           "modules": [
+            {
+             "type_id": 3057,
+             "slot": "high",
+             "state": "active"
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "projected": [],
+           "fleet_buffs": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "options": {
+            "factor_reload": false,
+            "spool": 1,
+            "rah": "adapt"
+           }
+          },
+          "alternatives": [],
+          "branches": []
+         }
+        ]
+       },
+       {
+        "id": "navy",
+        "name": "Navy Bastion",
+        "notes": "More range",
+        "fit": {
+         "ship": {
+          "type_id": 28659
+         },
+         "modules": [
+          {
+           "type_id": 3520,
+           "slot": "high",
+           "state": "active",
+           "alt_id": "x"
+          }
+         ],
+         "drones": [],
+         "fighters": [],
+         "implants": [],
+         "boosters": [],
+         "cargo": [],
+         "projected": [],
+         "fleet_buffs": [],
+         "environment": {
+          "effect_type_ids": [],
+          "system_security": null
+         },
+         "options": {
+          "factor_reload": false,
+          "spool": 1,
+          "rah": "adapt"
+         }
+        },
+        "alternatives": [
+         {
+          "id": "x",
+          "options": [
+           {
+            "type_id": 3520
+           },
+           {
+            "type_id": 3057
+           }
+          ]
+         }
+        ],
+        "branches": [
+         {
+          "id": "t2",
+          "name": "T2",
+          "picks": {
+           "x": 1
+          }
+         }
+        ],
+        "history": [],
+        "versions": [
+         {
+          "id": "n1",
+          "name": "V1",
+          "at": "2026-12-28T12:00:00.000Z",
+          "fit": {
+           "ship": {
+            "type_id": 28659
+           },
+           "modules": [
+            {
+             "type_id": 3057,
+             "slot": "high",
+             "state": "active"
+            }
+           ],
+           "drones": [],
+           "fighters": [],
+           "implants": [],
+           "boosters": [],
+           "cargo": [],
+           "projected": [],
+           "fleet_buffs": [],
+           "environment": {
+            "effect_type_ids": [],
+            "system_security": null
+           },
+           "options": {
+            "factor_reload": false,
+            "spool": 1,
+            "rah": "adapt"
+           }
+          },
+          "alternatives": [],
+          "branches": []
+         }
+        ]
+       }
+      ],
+      "language": "cn",
+      "active_branch": "nope",
+      "ui": {
+       "language": "x",
+       "i18n": {
+        "x": 1
+       }
+      },
+      "relations": [
+       {
+        "id": "r",
+        "kind": "supports",
+        "target": {
+         "kind": "fit",
+         "id": "gone"
+        }
+       },
+       {
+        "id": "r",
+        "kind": "supports",
+        "target": {
+         "kind": "fit",
+         "id": "p"
+        },
+        "i18n": {
+         "cn": {
+          "note": "x"
+         }
+        }
+       }
+      ]
+     }
+    },
+    "characters": {},
+    "damage_patterns": {
+     "d": {
+      "id": "d",
+      "name": "D",
+      "em": 1,
+      "thermal": 0,
+      "kinetic": 0,
+      "explosive": 0,
+      "i18n": {
+       "cn": {}
+      }
+     }
+    },
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {},
+    "groups": {
+     "g": {
+      "format": "exfa/group@1",
+      "id": "g",
+      "name": "",
+      "i18n": {
+       "zh": {
+        "name": "队"
+       }
+      },
+      "actors": [
+       {
+        "id": "a",
+        "fit_id": "p",
+        "count": 0,
+        "i18n": {
+         "cn": {}
+        }
+       },
+       {
+        "id": "a",
+        "fit_id": "gone"
+       },
+       {
+        "id": "b",
+        "fit_id": "p",
+        "variant_id": "navy",
+        "count": 2
+       }
+      ],
+      "relations": [
+       {
+        "id": "r",
+        "kind": "attack",
+        "source": "z",
+        "targets": [
+         "a",
+         "y"
+        ]
+       },
+       {
+        "id": "r",
+        "kind": "attack",
+        "source": "a",
+        "targets": [
+         "b"
+        ]
+       }
+      ]
+     }
+    },
+    "folder_info": {
+     "A": {
+      "format": "exfa/folder@1",
+      "language": "zh",
+      "i18n": {
+       "cn": {
+        "name": "x"
+       }
+      }
+     }
+    }
+   },
+   "expected": [
+    {
+     "code": "NO_NAME",
+     "path": "fits.wrong.name"
+    },
+    {
+     "code": "NO_ITEM",
+     "path": "fits.wrong.fit.ship.type_id"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "fits.wrong.alternatives[7].id"
+    },
+    {
+     "code": "BAD_QUANTITY",
+     "path": "fits.wrong.fit.drones[0].active"
+    },
+    {
+     "code": "BAD_QUANTITY",
+     "path": "fits.wrong.fit.fighters[0].quantity"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "fits.wrong.fit.cargo[0].id"
+    },
+    {
+     "code": "NO_ITEM",
+     "path": "fits.wrong.fit.cargo[0].type_id"
+    },
+    {
+     "code": "BAD_QUANTITY",
+     "path": "fits.wrong.fit.cargo[0].quantity"
+    },
+    {
+     "code": "UNKNOWN_ALTERNATIVE",
+     "path": "fits.wrong.fit.cargo[0].alt_id"
+    },
+    {
+     "code": "NO_ITEM",
+     "path": "fits.wrong.fit.implants[0]"
+    },
+    {
+     "code": "NO_ITEM",
+     "path": "fits.wrong.fit.boosters[0].type_id"
+    },
+    {
+     "code": "TOO_FEW_OPTIONS",
+     "path": "fits.wrong.alternatives[7].options"
+    },
+    {
+     "code": "NO_ITEM",
+     "path": "fits.wrong.alternatives[7].options[0].type_id"
+    },
+    {
+     "code": "BAD_QUANTITY",
+     "path": "fits.wrong.alternatives[7].options[0].quantity"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "fits.wrong.branches[1].id"
+    },
+    {
+     "code": "BAD_PICK",
+     "path": "fits.wrong.branches[0].picks.gun"
+    },
+    {
+     "code": "BAD_PICK",
+     "path": "fits.wrong.branches[0].picks.lost"
+    },
+    {
+     "code": "NO_NAME",
+     "path": "fits.wrong.branches[1].name"
+    },
+    {
+     "code": "UNKNOWN_BRANCH",
+     "path": "fits.wrong.active_branch"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "fits.wrong.versions[1].id"
+    },
+    {
+     "code": "NO_NAME",
+     "path": "fits.wrong.versions[1].name"
+    },
+    {
+     "code": "TOO_FEW_OPTIONS",
+     "path": "fits.wrong.versions[1].alternatives[0].options"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "fits.wrong.variants[1].id"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "fits.wrong.relations[1].id"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "fits.wrong.refs.character_id"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "fits.wrong.refs.scenario_ids[1]"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "fits.wrong.links.booster_fit_ids[0]"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "fits.wrong.links.projected_fits[0].variant_id"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "fits.wrong.links.projected_fits[1].fit_id"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "fits.wrong.language"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "fits.wrong.branches[0].i18n.cn"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "fits.wrong.i18n.chinese"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "fits.wrong.i18n.en-"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "fits.wrong.i18n.jp"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "fits.wrong.relations[1].i18n.cn"
+    },
+    {
+     "code": "NO_NAME",
+     "path": "groups.g.name"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "groups.g.actors[1].id"
+    },
+    {
+     "code": "BAD_QUANTITY",
+     "path": "groups.g.actors[0].count"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "groups.g.actors[1].fit_id"
+    },
+    {
+     "code": "DUPLICATE_ID",
+     "path": "groups.g.relations[1].id"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "groups.g.relations[0].source"
+    },
+    {
+     "code": "MISSING_RECORD",
+     "path": "groups.g.relations[0].targets[1]"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "groups.g.actors[0].i18n.cn"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "folder_info.A.i18n.cn"
+    },
+    {
+     "code": "BAD_LANGUAGE",
+     "path": "damage_patterns.d.i18n.cn"
+    }
+   ]
+  },
+  {
+   "name": "empty",
+   "library": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {},
+    "characters": {},
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {},
+    "groups": {}
+   },
+   "expected": []
   }
  ]
 }

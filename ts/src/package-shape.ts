@@ -13,7 +13,7 @@ const records = (shape: Shape, most: number): Shape => ({ records: [shape, most]
 const STATE: Shape = { enum: ['offline', 'online', 'active', 'overheated'] };
 const RESIST_MODE: Shape = { enum: ['auto', 'shield', 'armor', 'hull', 'weighted_average'] };
 const NAME: Shape = { text: 200 }, NOTES: Shape = { text: 20000 }, SHORT: Shape = { text: 64 };
-const I18N: Shape = { map: [fields({ 'name?': NAME, 'notes?': NOTES, 'warning?': NOTES, 'note?': NOTES }), 20] };
+const I18N: Shape = { map: [fields({ 'name?': NAME, 'notes?': NOTES, 'warning?': NOTES, 'note?': NOTES, 'label?': NAME, 'role?': NAME, 'tag_names?': { map: [NAME, 64] } }), 20] };
 const FOLDER: Shape = { text: 400 };
 const mutation = fields({ base_type_id: 'int', mutaplasmid_type_id: 'int', attributes: { map: ['num', 100] } });
 const damage = { em: 'num', thermal: 'num', kinetic: 'num', explosive: 'num' } as const;
@@ -50,11 +50,11 @@ const ALTERNATIVES = list(fields({
     type_id: 'int', 'charge_type_id?': 'int', 'quantity?': 'int', 'state?': STATE, 'mutation?': mutation, 'side_effects?': list('int', 20), 'reason?': SHORT, 'note?': NOTES, 'i18n?': I18N,
   }), 100),
 }), 200);
-const BRANCHES = list(fields({ id: 'id', name: NAME, 'note?': NOTES, picks: { map: ['int', 200] } }), 50);
+const BRANCHES = list(fields({ id: 'id', name: NAME, 'note?': NOTES, 'i18n?': I18N, picks: { map: ['int', 200] } }), 50);
 const VERSIONS = list(fields({ id: 'id', name: NAME, at: SHORT, 'notes?': NOTES, 'i18n?': I18N, fit: FIT, 'alternatives?': ALTERNATIVES, 'branches?': BRANCHES }), 100);
 
 const FIT_DOCUMENT = fields({
-  format: { enum: ['exfa/fit@1'] }, id: 'id', name: NAME, 'notes?': NOTES, 'warning?': NOTES, 'i18n?': I18N, 'tags?': list(SHORT, 64), 'folder?': FOLDER,
+  format: { enum: ['exfa/fit@1'] }, id: 'id', name: NAME, 'notes?': NOTES, 'warning?': NOTES, 'language?': SHORT, 'i18n?': I18N, 'tags?': list(SHORT, 64), 'folder?': FOLDER, 'order?': 'num',
   'main?': fields({ 'name?': NAME, 'notes?': NOTES, 'warning?': NOTES, 'i18n?': I18N }),
   'sde?': fields({ build: 'int', 'dataset_revision?': 'int' }),
   fit: FIT,
@@ -71,14 +71,14 @@ const FIT_DOCUMENT = fields({
 });
 
 const GROUP = fields({
-  format: { enum: ['exfa/group@1'] }, id: 'id', name: NAME, 'notes?': NOTES, 'tags?': list(SHORT, 64), 'folder?': FOLDER,
+  format: { enum: ['exfa/group@1'] }, id: 'id', name: NAME, 'notes?': NOTES, 'warning?': NOTES, 'language?': SHORT, 'i18n?': I18N, 'tags?': list(SHORT, 64), 'folder?': FOLDER, 'order?': 'num',
   actors: list(fields({
-    id: 'id', fit_id: 'id', 'variant_id?': 'id', 'label?': NAME, 'role?': NAME, 'side?': { enum: ['friendly', 'hostile'] }, 'count?': 'num',
+    id: 'id', fit_id: 'id', 'variant_id?': 'id', 'label?': NAME, 'role?': NAME, 'side?': { enum: ['friendly', 'hostile'] }, 'count?': 'num', 'i18n?': I18N,
   }), 200),
   relations: list(fields({
     id: 'id', kind: { enum: ['project', 'command', 'attack'] }, source: 'id', targets: list('id', 200), 'source_item_ids?': list('id', 500),
     'amount?': 'num', 'distance_m?': 'num', 'enabled?': 'bool', 'area?': 'bool', 'params?': 'object', 'settings?': 'object',
-    'resist_mode?': RESIST_MODE, 'notes?': NOTES,
+    'resist_mode?': RESIST_MODE, 'notes?': NOTES, 'i18n?': I18N,
   }), 1000),
   'origin?': ORIGIN,
 });
@@ -90,16 +90,16 @@ export const PACKAGE_SHAPE: Shape = fields({
     'groups?': records(GROUP, 20),
     'characters?': records(fields({
       id: 'id', name: NAME, default_level: { level: 5 }, levels: { map: [{ level: 5 }, 2000] }, 'security_status?': 'num',
-      'alpha_clone?': 'bool', 'builtin?': 'bool',
+      'alpha_clone?': 'bool', 'builtin?': 'bool', 'i18n?': I18N,
     }), 200),
-    'damage_patterns?': records(fields({ id: 'id', name: NAME, ...damage, 'builtin?': 'bool' }), 200),
-    'target_profiles?': records(fields({ id: 'id', name: NAME, ...damage, ...ranges, 'builtin?': 'bool' }), 200),
+    'damage_patterns?': records(fields({ id: 'id', name: NAME, ...damage, 'builtin?': 'bool', 'i18n?': I18N }), 200),
+    'target_profiles?': records(fields({ id: 'id', name: NAME, ...damage, ...ranges, 'builtin?': 'bool', 'i18n?': I18N }), 200),
     'scenarios?': records(fields({
-      id: 'id', name: NAME, 'builtin?': 'bool',
+      id: 'id', name: NAME, 'builtin?': 'bool', 'i18n?': I18N,
       target: fields({ 'profile_id?': 'id', 'fit_id?': 'id', 'variant_id?': 'id', 'profile?': 'object', 'resist_mode?': RESIST_MODE }),
       params: 'object', 'settings?': 'object',
     }), 200),
-    'folder_info?': { map: [fields({ format: { enum: ['exfa/folder@1'] }, 'name?': NAME, 'notes?': NOTES, 'order?': 'num', 'i18n?': I18N }), 200] },
+    'folder_info?': { map: [fields({ format: { enum: ['exfa/folder@1'] }, 'name?': NAME, 'notes?': NOTES, 'order?': 'num', 'language?': SHORT, 'i18n?': I18N }), 200] },
   }),
   'publication?': fields({
     id: 'id', revision: 'int', 'url?': { text: 2048 }, 'package_url?': { text: 2048 }, 'author?': fields({ name: NAME }),

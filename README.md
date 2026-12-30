@@ -23,7 +23,8 @@ Collection            Incursion                     合集
     └ Alternative     navy cap recharger or T2      可替代
 ```
 
-Every level can have a description, also in several languages. [`docs/levels.md`](docs/levels.md) has the rules; `selectLoadout`, `releaseVersion`, `addAlternative`, `applyPicks`, `listCollections`
+Every level can have a description, and every text can be there in several languages, such as English and Chinese. [`docs/levels.md`](docs/levels.md) has the rules,
+the ids with a fixed meaning (`all5`, `uniform`, `none`) and the list of mistakes that `findMistakes` finds; `selectLoadout`, `releaseVersion`, `addAlternative`, `applyPicks`, `listCollections`
 and `moveFolder` (Rust: the same in `snake_case`) implement them.
 
 For example, a library with a fit in `PvP/Frigates` is stored as:
@@ -47,16 +48,20 @@ docs/levels.md                  collections, sets, fits, variants, versions, alt
 docs/library-folder.md          how a library is stored on a computer
 docs/sharing.md                 how fits are shared, published and installed
 schema/                         JSON Schema draft 2020-12
-  common.schema.json
-  fit-document.schema.json
-  folder.schema.json
-  library.schema.json
-  library-index.schema.json
+  fit-document.schema.json      a fit
+  group.schema.json             a fleet and its opponents
+  folder.schema.json            description of a collection or set
+  library.schema.json           all of them together
+  library-index.schema.json     library.exfa.json of a library folder
+  package.schema.json           a shared package
   scenario.schema.json
+  workspace.schema.json
+  series.schema.json            superseded
+  common.schema.json            what the others use
 ts/                             @exfa/format
 rust/                           exfa-format
 fixtures/                       shared TypeScript and Rust vectors
-  engine/                       vendored EXFA Engine v0.2.0 request schema
+  engine/                       vendored EXFA Engine request schema (unchanged from v0.2.0 to v0.2.4)
 ```
 
 ## Fit document example
@@ -66,6 +71,8 @@ fixtures/                       shared TypeScript and Rust vectors
   "format": "exfa/fit@1",
   "id": "fit-rifter",
   "name": "Rifter",
+  "language": "en",
+  "i18n": { "zh": { "name": "裂谷级" } },
   "fit": {
     "ship": { "type_id": 587, "mode_type_id": null },
     "modules": [],
@@ -92,16 +99,19 @@ fixtures/                       shared TypeScript and Rust vectors
 }
 ```
 
+Everything shown here is required, except `language`, `i18n` and `mode_type_id`. `all5`, `uniform` and `none` are [fixed ids](docs/levels.md#7-fixed-ids).
+
 ## Resolve a fit for the Engine
 
 `resolve(library, fitId, { variant, version, branch, picks })` produces the Engine contract 1.5 request for that fit; without options, for its main as it is. It follows character/profile/scenario references, resolves depth-one booster and projected fits, and applies the chosen alternatives without changing the library. Missing characters fall back to `all5`; dangling optional profile, scenario, booster, or projected-fit references are omitted. An unknown root fit, variant, version, selected branch, or explicit scenario target is reported as a `FormatError`. Nested fits do not recursively include their own projected fits or scenarios; a scenario's target fit keeps its boosters and what is projected on it.
 
 ```ts
-import { fromFiles, resolve } from '@exfa/format';
+import { addBuiltins, fromFiles, resolve } from '@exfa/format';
 
 const library = fromFiles(importedFiles);
+addBuiltins(library); // all5, uniform, none, …
 const request = resolve(library, 'fit-rifter', { branch: 'budget' });
-// Send request to the EXFA Engine v0.2.0 RPC/CLI.
+// Send request to the EXFA Engine RPC/CLI.
 ```
 
 Scenario requests use the Engine's `scenarios[]` contract, including the attacker-speed and angle parameters. `scenarioRequest(library, scenario)` is also available for ad-hoc scenarios that are not saved in the library.
@@ -142,7 +152,7 @@ The package also exports `applyBranch`, `captureBranch`, `addAlternative`, `remo
 
 ### Engine schema compatibility
 
-The vendored request schema is the exact EXFA-Engine `v0.2.0` schema. App `toRequest` emits explicit nulls for some optional fields and uses `hisec`/`wspace`; that schema rejects those nulls and expects `highsec`/`wormhole`. `resolve` preserves the App request shape rather than silently rewriting it. The validation suite checks raw requests against a narrowly widened compatibility schema and checks a normalized view against the unmodified Engine schema. See [`fixtures/engine/README.md`](fixtures/engine/README.md) for the affected fields and the precise deviation.
+The vendored request schema is the exact EXFA-Engine `v0.2.0` schema, which is the same in `v0.2.4`. App `toRequest` emits explicit nulls for some optional fields and uses `hisec`/`wspace`; that schema rejects those nulls and expects `highsec`/`wormhole`. `resolve` preserves the App request shape rather than silently rewriting it. The validation suite checks raw requests against a narrowly widened compatibility schema and checks a normalized view against the unmodified Engine schema. See [`fixtures/engine/README.md`](fixtures/engine/README.md) for the affected fields and the precise deviation.
 
 This is a schema mismatch only: this package does not alter the vendored contract or infer values for absent App fields. Consumers that require strict JSON Schema validation against the unmodified file should normalize the documented nulls and security aliases before validating.
 
@@ -171,7 +181,7 @@ For an App git dependency, the repository-root npm manifest delegates its `prepa
 ```json
 {
   "dependencies": {
-    "@exfa/format": "github:EX-CT/EXFA-Format#v1.6.0"
+    "@exfa/format": "github:EX-CT/EXFA-Format#v1.7.0"
   }
 }
 ```

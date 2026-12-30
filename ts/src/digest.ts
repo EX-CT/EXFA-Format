@@ -73,12 +73,12 @@ export function packageDigest(pkg: Package): string {
   return digest(rest);
 }
 
-/** Changes when somebody changes the record in their library; folder, tags, relations, the chosen character and the
+/** Changes when somebody changes the record in their library; folder, order, language, tags, relations, the chosen character and the
  *  chosen alternatives do not count. */
 export function recordDigest(record: FitDocument | Group): string {
   if (record.format === 'exfa/group@1') {
-    const { name, notes, actors, relations } = record as Group;
-    return digest({ name, notes, actors, relations });
+    const { name, notes, warning, i18n, actors, relations } = record as Group;
+    return digest({ name, notes, warning, i18n, actors, relations });
   }
   const own = ({ name, notes, warning, i18n, fit, alternatives, branches, versions }: FitDocument | Variant) =>
     ({ name, notes, warning, i18n, fit: defaultFit({ fit, alternatives }), alternatives, branches, versions });

@@ -132,7 +132,7 @@ pub fn record_digest<T: Serialize>(record: &T) -> String {
 
 pub(crate) fn record_value_digest(record: &Value) -> String {
     if record["format"] == "exfa/group@1" {
-        return digest(&json!({ "name": record["name"], "notes": record["notes"], "actors": record["actors"], "relations": record["relations"] }));
+        return digest(&json!({ "name": record["name"], "notes": record["notes"], "warning": record["warning"], "i18n": record["i18n"], "actors": record["actors"], "relations": record["relations"] }));
     }
     let mut refs = record["refs"].clone();
     if let Some(map) = refs.as_object_mut() {

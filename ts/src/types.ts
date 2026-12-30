@@ -32,7 +32,11 @@ export interface Fit {
 }
 
 /** The author's texts in other languages, by BCP 47 tag (docs/levels.md §6). */
-export type Translations = Record<string, { name?: string; notes?: string; warning?: string; note?: string; [key: string]: unknown }>;
+export type Translations = Record<string, {
+  name?: string; notes?: string; warning?: string; note?: string; label?: string; role?: string;
+  /** What the tags of the record are called: tag -> name. */
+  tag_names?: Record<string, string>; [key: string]: unknown;
+}>;
 /** Why one would switch to an option. Other words are kept and shown as they are. */
 export type AlternativeReason = 'budget' | 'skills' | 'upgrade' | 'situation' | (string & {});
 /** What an option leaves out is as in the first option; `mutation` and `side_effects` are not. */
@@ -46,9 +50,9 @@ export interface Alternative extends JsonObject {
   id: string; options: AlternativeOption[]; list?: 'implants' | 'boosters'; name?: string; note?: string; i18n?: Translations;
 }
 /** A named set of choices: alternative id -> position of the option. */
-export interface Branch extends JsonObject { id: string; name: string; note?: string; picks: Record<string, number> }
+export interface Branch extends JsonObject { id: string; name: string; note?: string; i18n?: Translations; picks: Record<string, number> }
 /** The fit before a round of changes: when they began and who made them (absent: the user). Newest last. */
-export interface HistoryEntry extends JsonObject { at: string; by?: string; fit: Fit; note?: string }
+export interface HistoryEntry extends JsonObject { at: string; by?: string; fit: Fit; note?: string; i18n?: Translations }
 
 /** Where an installed fit or group came from (docs/sharing.md §5). */
 export interface Origin extends JsonObject {
@@ -76,11 +80,11 @@ export type FitRelationKind = 'counters' | 'supports' | 'replaces' | 'related' |
 export interface FitRelation extends JsonObject {
   id: string; kind: FitRelationKind;
   target: { kind: 'fit' | 'group'; id: string; variant_id?: string; [key: string]: unknown };
-  note?: string;
+  note?: string; i18n?: Translations;
 }
 /** Describes a collection (`Incursion`) or a set in it (`Incursion/TLA`); the folder is its key in `folder_info`. */
 export interface FolderInfo extends JsonObject {
-  format: 'exfa/folder@1'; name?: string; notes?: string; order?: number; i18n?: Translations; created?: string; modified?: string;
+  format: 'exfa/folder@1'; name?: string; notes?: string; order?: number; language?: string; i18n?: Translations; created?: string; modified?: string;
 }
 /** `fit`, `alternatives`, `branches`, `history` and `versions` are the main; `variants` have their own (docs/levels.md). */
 export interface FitDocument extends JsonObject {
@@ -90,8 +94,12 @@ export interface FitDocument extends JsonObject {
   notes?: string;
   warning?: string;
   i18n?: Translations;
+  /** The language of the texts that are not in `i18n`, in the whole document. Since 1.7, like `order`. */
+  language?: string;
   tags?: string[];
   folder?: string;
+  /** Its place in the folder: lower ones come first, without it the name decides. */
+  order?: number;
   created?: string;
   modified?: string;
   sde?: SdeRef;
@@ -112,12 +120,12 @@ export interface FitDocument extends JsonObject {
 }
 
 export interface Character extends JsonObject {
-  id: string; name: string; default_level: number; levels: Record<string, number>;
+  id: string; name: string; i18n?: Translations; default_level: number; levels: Record<string, number>;
   security_status?: number | null; alpha_clone?: boolean; builtin?: boolean; esi?: Record<string, unknown>;
 }
-export interface DamagePattern extends JsonObject { id: string; name: string; em: number; thermal: number; kinetic: number; explosive: number; builtin?: boolean }
+export interface DamagePattern extends JsonObject { id: string; name: string; i18n?: Translations; em: number; thermal: number; kinetic: number; explosive: number; builtin?: boolean }
 export interface TargetProfile extends JsonObject {
-  id: string; name: string; em: number; thermal: number; kinetic: number; explosive: number;
+  id: string; name: string; i18n?: Translations; em: number; thermal: number; kinetic: number; explosive: number;
   signature_radius?: number | null; max_velocity?: number | null; radius?: number | null; hp?: number | null; builtin?: boolean;
 }
 export type ScenarioTarget =
@@ -125,7 +133,7 @@ export type ScenarioTarget =
   | { fit_id: string; variant_id?: string; resist_mode?: 'auto' | 'shield' | 'armor' | 'hull' | 'weighted_average'; [key: string]: unknown }
   | { profile: Omit<TargetProfile, 'id' | 'name' | 'builtin'>; [key: string]: unknown };
 export interface Scenario extends JsonObject {
-  id: string; name: string; builtin?: boolean; target: ScenarioTarget;
+  id: string; name: string; i18n?: Translations; builtin?: boolean; target: ScenarioTarget;
   params: {
     distance_m?: number | null; time_s?: number | null; tgt_speed_mps?: number | null; tgt_speed_pct?: number | null;
     tgt_sig_m?: number | null; atk_speed_mps?: number | null; atk_speed_pct?: number | null;
@@ -137,14 +145,14 @@ export interface Scenario extends JsonObject {
   };
 }
 export interface Fleet extends JsonObject {
-  id: string; name: string; folder?: string; notes?: string;
+  id: string; name: string; folder?: string; notes?: string; i18n?: Translations;
   members: { fit_id: string; role: 'command' | 'member'; [key: string]: unknown }[];
 }
 /** `project`: items act on the target; `command`: fleet boosts; `attack`: weapons fire at the target. */
 export type GroupRelationKind = 'project' | 'command' | 'attack';
 export type GroupSide = 'friendly' | 'hostile';
 export interface GroupActor extends JsonObject {
-  id: string; fit_id: string; variant_id?: string; label?: string; role?: string;
+  id: string; fit_id: string; variant_id?: string; label?: string; role?: string; i18n?: Translations;
   side?: GroupSide;           // default 'friendly'
   count?: number;             // identical ships, default 1
 }
@@ -154,14 +162,14 @@ export interface GroupRelation extends JsonObject {
   targets: string[];          // actor ids
   source_item_ids?: string[]; // ids of modules/drones/fighters inside the source fit document
   amount?: number;            // source ships per target ship; default: every ship of the source actor
-  distance_m?: number | null; enabled?: boolean; notes?: string;
+  distance_m?: number | null; enabled?: boolean; notes?: string; i18n?: Translations;
   area?: boolean;             // project: the items hit every target at once (burst projectors, smartbombs)
   // attack only: engine damage-scenario inputs
   params?: JsonObject; settings?: JsonObject; resist_mode?: string;
 }
 export interface Group extends JsonObject {
   format: 'exfa/group@1'; id: string; name: string;
-  folder?: string; notes?: string; tags?: string[];
+  folder?: string; order?: number; notes?: string; warning?: string; language?: string; i18n?: Translations; tags?: string[];
   created?: string; modified?: string; origin?: Origin;
   actors: GroupActor[]; relations: GroupRelation[];
 }
@@ -194,7 +202,7 @@ export interface Package extends JsonObject {
   publication?: Publication;
 }
 export interface Workspace extends JsonObject {
-  format: 'exfa/workspace@1'; id: string; name: string; notes?: string;
+  format: 'exfa/workspace@1'; id: string; name: string; notes?: string; i18n?: Translations;
   defaults: Record<string, unknown>;  // host-defined default scope keys
   library: Library;
 }

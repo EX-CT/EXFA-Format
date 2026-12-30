@@ -7,6 +7,7 @@ import {
   type FitDocument, type Library, type Package,
 } from '../src';
 import { sha256 } from '../src/digest';
+import { BUILTINS } from '../src/builtins';
 import { PACKAGE_SHAPE } from '../src/package-shape';
 import { loadFormatSchemas } from '../scripts/engine-schema.mjs';
 
@@ -59,7 +60,7 @@ describe('what leaves the computer', () => {
   it('holds nothing private', () => {
     for (const item of fixture.share) {
       const text = JSON.stringify(item.expected);
-      for (const secret of ['Real Name', '90000001', 'Secret op', 'alts', 'private', 'Not shared', '"modified"', '"relations":[{"id":"r","kind":"counters"', ...(item.root.kind === 'folder' ? [] : ['"folder"', '"at"'])]) expect(text, item.name).not.toContain(secret);
+      for (const secret of ['Real Name', '真名', '90000001', 'Secret op', 'alts', 'private', 'Not shared', '"modified"', '"relations":[{"id":"r","kind":"counters"', ...(item.root.kind === 'folder' ? [] : ['"folder"', '"order"', '"at"'])]) expect(text, item.name).not.toContain(secret);
       expect(text.includes('3301')).toBe(item.characters === 'skills');
     }
   });
@@ -93,14 +94,14 @@ describe('installing', () => {
   });
   it('puts a set where it was, with its description, and leaves both to the user afterwards', () => {
     const first = flow('a published set').library;
-    expect(first.fits.n2).toMatchObject({ name: 'Full', folder: 'Doctrine/TLA', variants: [{ id: 'navy', history: [] }], versions: [{ name: 'V1' }] });
+    expect(first.fits.n2).toMatchObject({ name: 'Full', folder: 'Doctrine/TLA', order: 3, language: 'en', i18n: { zh: { tag_names: { armor: '装甲' } } }, variants: [{ id: 'navy', history: [] }], versions: [{ name: 'V1' }] });
     expect(first.fits.n1).toMatchObject({ name: 'Booster' }); expect(first.fits.n1!.folder).toBeUndefined();
     expect(first.groups.n3).toMatchObject({ folder: 'doctrine/tla', actors: [{ fit_id: 'n2', variant_id: 'navy' }] });
-    expect(first.folder_info).toEqual({ 'Doctrine/TLA': { format: 'exfa/folder@1', notes: 'for all', order: 2 } });
+    expect(first.folder_info).toEqual({ 'Doctrine/TLA': { format: 'exfa/folder@1', notes: 'for all', order: 2, language: 'en', i18n: { zh: { notes: '给所有人' } } } });
     const { library, results } = flow('the next revision of a set I arranged my way'), fit = library.fits.n2!;
     expect(results[0].root).toEqual({ kind: 'folder', id: 'Doctrine/TLA' });
     expect(results[1].updated).toContainEqual({ kind: 'fit', id: 'n2' });
-    expect(fit).toMatchObject({ folder: 'Mine/Here', relations: [{ id: 'q' }], history: [], versions: [{ name: 'V1' }, { name: 'V2' }], variants: [{ id: 'navy' }, { id: 'new', history: [] }] });
+    expect(fit).toMatchObject({ folder: 'Mine/Here', order: 3, relations: [{ id: 'q' }], history: [], versions: [{ name: 'V1' }, { name: 'V2' }], variants: [{ id: 'navy' }, { id: 'new', history: [] }] });
     expect(fit.variants![0]!.history.map((entry) => entry.fit.implants)).toEqual([[]]);
     expect(library.folder_info!['Doctrine/TLA']!.notes).toBe('for all');
   });
@@ -108,6 +109,13 @@ describe('installing', () => {
     const shared = (name: string) => Object.keys(fixture.share.find((item: { name: string }) => item.name === name).expected.package.library.folder_info);
     expect(shared('a set')).toEqual(['Doctrine/TLA']);
     expect(shared('a collection, written differently')).toEqual(['Doctrine', 'Doctrine/TLA']);
+  });
+  it('shares a fleet in all its languages', () => {
+    const { package: pkg } = fixture.share.find((item: { name: string }) => item.name === 'a group').expected;
+    expect(pkg.library.groups.g).toMatchObject({ warning: 'needs three', language: 'en', i18n: { zh: { name: '小队' } }, actors: [{ i18n: { zh: { role: '抓人' } } }, {}], relations: [{ i18n: { zh: { notes: '先打' } } }] });
+    expect(pkg.library.damage_patterns.guristas.i18n.zh.name).toBe('古斯塔斯');
+    expect(flow('a translated name is content').results[1].kept).toEqual([{ kind: 'group', id: 'n4' }]);
+    expect(flow('a place in an order nobody asked for').library.fits.a!.order).toBeUndefined();
   });
   it('tells a choice from a change', () => {
     expect(flow('choosing an alternative is not a change').results[1]).toMatchObject({ kept: [], updated: [{ id: 'n2' }] });
@@ -156,6 +164,7 @@ describe('the tables agree', () => {
   let schemas: Awaited<ReturnType<typeof loadFormatSchemas>>;
   beforeAll(async () => { schemas = await loadFormatSchemas(); });
   it('Rust has the same shape table', () => { expect(JSON.parse(file('rust/src/package-shape.json'))).toEqual(PACKAGE_SHAPE); });
+  it('Rust has the same built-in records', () => { expect(JSON.parse(file('rust/src/builtins.json'))).toEqual(BUILTINS); });
   it('shared packages and installed libraries follow the schemas', () => {
     for (const item of fixture.share) if (item.expected.package) expect(schemas.validatePackage!(item.expected.package), JSON.stringify(schemas.validatePackage!.errors)).toBe(true);
     for (const item of fixture.install) for (const { install } of item.steps) if (install && !checkPackage(install).length) expect(schemas.validatePackage!(install), JSON.stringify(schemas.validatePackage!.errors)).toBe(true);

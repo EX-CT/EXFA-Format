@@ -40,13 +40,13 @@ The contents of `fit`, `main`, `actors` and the `relations` of a group stay whol
 
 | record | stays |
 |---|---|
-| fit | `format` `id` `name` `notes` `warning` `i18n` `tags` `sde` `main` `fit` `refs` `links` `alternatives` `branches` `active_branch` `versions` `variants` `origin`, and an empty `history` |
+| fit | `format` `id` `name` `notes` `warning` `language` `i18n` `tags` `sde` `main` `fit` `refs` `links` `alternatives` `branches` `active_branch` `versions` `variants` `origin`, and an empty `history` |
 | variant | `id` `name` `notes` `warning` `i18n` `fit` `alternatives` `branches` `active_branch` `versions`, and an empty `history` |
 | version | `id` `name` `at` `notes` `i18n` `fit` `alternatives` `branches` |
-| group | `format` `id` `name` `notes` `tags` `actors` `relations` `origin` |
+| group | `format` `id` `name` `notes` `warning` `language` `i18n` `tags` `actors` `relations` `origin` |
 | damage pattern, target profile, scenario | the fields of the schema |
 | character | see below |
-| `folder` of a fit or group, folder descriptions | only with a folder as root, and only of that folder and those below it: `format` `name` `notes` `order` `i18n` |
+| `folder` and `order` of a fit or group, folder descriptions | only with a folder as root, and only of that folder and those below it: `format` `name` `notes` `order` `language` `i18n` |
 | relations of a fit, library fleets, anything else in the library | nothing |
 
 **Characters** show who somebody is and what they can fly.
@@ -77,7 +77,7 @@ RFC 8785 (JSON Canonicalization Scheme). A digest is `sha256:` and the lower-cas
 - **Record digest**, to see whether somebody changed a record in their library (§5). Of a fit: the object of its `name`, `notes`, `warning`,
   `i18n`, `fit`, `alternatives`, `branches`, `versions`, `main`, `links`, `refs` without `character_id`, and `variants`; each variant is the object of its `id`, `name`,
   `notes`, `warning`, `i18n`, `fit`, `alternatives`, `branches` and `versions`. Every `fit` in it, except in versions, has the first option of each alternative
-  ([`levels.md`](levels.md) §4), so choosing another one is not a change. Of a group: `name`, `notes`, `actors` and `relations`. Folder, tags, relations and
+  ([`levels.md`](levels.md) §4), so choosing another one is not a change. Of a group: `name`, `notes`, `warning`, `i18n`, `actors` and `relations`. Folder, `order`, `language`, tags, relations and
   the chosen character are the user's own arrangement and do not count. The ids in it are local, so it means nothing elsewhere.
 - **Loadout key:** "the same ship with the same things fitted", to find duplicates and variants. It ignores order, ids, states,
   charges, cargo, implants and the rolled values of mutated items. It is the digest of these lines, sorted by bytes and

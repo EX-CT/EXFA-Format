@@ -9,6 +9,7 @@
     "name": { "type": "string" },
     "notes": { "type": "string" },
     "order": { "type": "number" },
+    "language": { "$ref": "common.schema.json#/$defs/language" },
     "i18n": { "$ref": "common.schema.json#/$defs/translations" },
     "created": { "type": "string" },
     "modified": { "type": "string" }
