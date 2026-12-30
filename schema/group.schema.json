@@ -9,7 +9,11 @@
     "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
     "name": { "type": "string" },
     "folder": { "type": "string" },
+    "order": { "type": "number" },
     "notes": { "type": "string" },
+    "warning": { "type": "string" },
+    "language": { "$ref": "common.schema.json#/$defs/language" },
+    "i18n": { "$ref": "common.schema.json#/$defs/translations" },
     "tags": { "type": "array", "items": { "type": "string" } },
     "created": { "type": "string" },
     "modified": { "type": "string" },
@@ -20,6 +24,7 @@
       "variant_id": { "$ref": "common.schema.json#/$defs/opaqueId" },
       "label": { "type": "string" },
       "role": { "type": "string" },
+      "i18n": { "$ref": "common.schema.json#/$defs/translations" },
       "side": { "enum": ["friendly", "hostile"] },
       "count": { "type": "integer", "minimum": 1 }
     }, "additionalProperties": true } },
@@ -36,7 +41,8 @@
       "params": { "type": "object" },
       "settings": { "type": "object" },
       "resist_mode": { "enum": ["auto", "shield", "armor", "hull", "weighted_average"] },
-      "notes": { "type": "string" }
+      "notes": { "type": "string" },
+      "i18n": { "$ref": "common.schema.json#/$defs/translations" }
     }, "additionalProperties": true } }
   },
   "additionalProperties": true

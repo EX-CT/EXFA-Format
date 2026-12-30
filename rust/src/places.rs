@@ -12,7 +12,7 @@ pub struct Place {
     pub name: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub info: Option<FolderInfo>,
-    /// Ids of what is directly in it, by name.
+    /// Ids of what is directly in it, by `order`, then by name.
     pub fits: Vec<String>,
     pub groups: Vec<String>,
 }
@@ -87,9 +87,13 @@ impl LibraryPlaces {
     }
 }
 
+fn rank(left: Option<f64>, right: Option<f64>) -> Ordering {
+    left.unwrap_or(f64::INFINITY).partial_cmp(&right.unwrap_or(f64::INFINITY)).unwrap_or(Ordering::Equal)
+}
+
 fn in_order(left: &Place, right: &Place) -> Ordering {
-    let order = |place: &Place| place.info.as_ref().and_then(|info| info.order).unwrap_or(f64::INFINITY);
-    order(left).partial_cmp(&order(right)).unwrap_or(Ordering::Equal)
+    let order = |place: &Place| place.info.as_ref().and_then(|info| info.order);
+    rank(order(left), order(right))
         .then_with(|| left.name.to_lowercase().cmp(&right.name.to_lowercase()))
         .then_with(|| left.folder.cmp(&right.folder))
 }
@@ -101,12 +105,14 @@ pub fn list_collections(library: &Library) -> LibraryPlaces {
         result.at(library, folder);
     }
     let mut fits = library.fits.values().collect::<Vec<_>>();
-    fits.sort_by_key(|document| (document.name.to_lowercase(), document.id.clone()));
+    fits.sort_by_cached_key(|document| (document.name.to_lowercase(), &document.id));
+    fits.sort_by(|left, right| rank(left.order, right.order));
     for document in fits {
         result.at(library, document.folder.as_deref().unwrap_or("")).0.push(document.id.clone());
     }
     let mut groups = library.groups.values().collect::<Vec<_>>();
-    groups.sort_by_key(|group| (group.name.to_lowercase(), group.id.clone()));
+    groups.sort_by_cached_key(|group| (group.name.to_lowercase(), &group.id));
+    groups.sort_by(|left, right| rank(left.order, right.order));
     for group in groups {
         result.at(library, group.folder.as_deref().unwrap_or("")).1.push(group.id.clone());
     }

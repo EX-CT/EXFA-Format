@@ -135,9 +135,15 @@ pub fn localized<T: Clone + Serialize + DeserializeOwned>(record: &T, language: 
     let Some(texts) = value.get("i18n").and_then(Value::as_object).cloned() else { return record.clone() };
     for tag in [language.split('-').next().unwrap_or_default(), language] {
         let found = texts.iter().find(|(key, _)| key.to_lowercase() == tag.to_lowercase());
-        for (key, text) in found.and_then(|(_, texts)| texts.as_object()).into_iter().flatten() {
+        for (key, text) in found.and_then(|(_, texts)| texts.as_object()).into_iter().flatten().filter(|(_, text)| !text.is_null() && text.as_str() != Some("")) {
             value[key.as_str()] = text.clone();
         }
     }
     serde_json::from_value(value).unwrap_or_else(|_| record.clone())
+}
+
+/// What a tag of a record with these translations is called in the language; the tag itself without a translation.
+pub fn tag_name(i18n: Option<&crate::types::Translations>, tag: &str, language: &str) -> String {
+    let texts = localized(&serde_json::json!({ "i18n": i18n }), language);
+    texts["tag_names"][tag].as_str().filter(|name| !name.is_empty()).unwrap_or(tag).to_owned()
 }

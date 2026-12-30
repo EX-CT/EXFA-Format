@@ -373,10 +373,18 @@
      }
     ],
     "folder": "Doctrine/TLA",
+    "order": 3,
+    "tags": [
+     "armor"
+    ],
+    "language": "en",
     "warning": "careful",
     "i18n": {
      "zh": {
-      "name": "完整"
+      "name": "完整",
+      "tag_names": {
+       "armor": "装甲"
+      }
      }
     },
     "main": {
@@ -566,6 +574,11 @@
    "me": {
     "id": "me",
     "name": "Real Name",
+    "i18n": {
+     "zh": {
+      "name": "真名"
+     }
+    },
     "default_level": 0,
     "levels": {
      "3300": 5,
@@ -585,7 +598,12 @@
     "em": 1,
     "thermal": 1,
     "kinetic": 0,
-    "explosive": 0.5
+    "explosive": 0.5,
+    "i18n": {
+     "zh": {
+      "name": "古斯塔斯"
+     }
+    }
    }
   },
   "target_profiles": {},
@@ -616,7 +634,15 @@
     "id": "g",
     "name": "Gang",
     "folder": "Secret op",
+    "order": 7,
     "notes": "n",
+    "warning": "needs three",
+    "language": "en",
+    "i18n": {
+     "zh": {
+      "name": "小队"
+     }
+    },
     "tags": [
      "small"
     ],
@@ -624,7 +650,15 @@
      {
       "id": "x",
       "fit_id": "a",
-      "count": 3
+      "count": 3,
+      "label": "Tackle",
+      "role": "tackle",
+      "i18n": {
+       "zh": {
+        "label": "拦截",
+        "role": "抓人"
+       }
+      }
      },
      {
       "id": "y",
@@ -639,7 +673,13 @@
       "source": "x",
       "targets": [
        "y"
-      ]
+      ],
+      "notes": "first",
+      "i18n": {
+       "zh": {
+        "notes": "先打"
+       }
+      }
      }
     ]
    },
@@ -692,6 +732,12 @@
     "format": "exfa/folder@1",
     "notes": "for all",
     "order": 2,
+    "language": "en",
+    "i18n": {
+     "zh": {
+      "notes": "给所有人"
+     }
+    },
     "modified": "2026-12-28T12:00:00.000Z",
     "private_field": "x"
    },
@@ -889,6 +935,11 @@
        "guristas": {
         "id": "guristas",
         "name": "Guristas",
+        "i18n": {
+         "zh": {
+          "name": "古斯塔斯"
+         }
+        },
         "em": 1,
         "thermal": 1,
         "kinetic": 0,
@@ -912,7 +963,7 @@
       "groups": {}
      }
     },
-    "digest": "sha256:377dc50bc5b87f2a69c3888834b7db19afa7e80e530564959d86b2e7cb7d8699"
+    "digest": "sha256:a9c38a8b9e0bb73be584f457c5f04be64d95e5c9f06762c0ebf7797a21785b99"
    }
   },
   {
@@ -1114,6 +1165,11 @@
        "guristas": {
         "id": "guristas",
         "name": "Guristas",
+        "i18n": {
+         "zh": {
+          "name": "古斯塔斯"
+         }
+        },
         "em": 1,
         "thermal": 1,
         "kinetic": 0,
@@ -1137,7 +1193,7 @@
       "groups": {}
      }
     },
-    "digest": "sha256:6264f0d67ddc00cecb03bb7bea3bf32725398ca9ec75c8f0549f40917601d84f"
+    "digest": "sha256:b3aac38289c2d681832013156d0ef69f06e83ab4b1921ee4681f59e1c7ba1632"
    }
   },
   {
@@ -1327,6 +1383,11 @@
        "guristas": {
         "id": "guristas",
         "name": "Guristas",
+        "i18n": {
+         "zh": {
+          "name": "古斯塔斯"
+         }
+        },
         "em": 1,
         "thermal": 1,
         "kinetic": 0,
@@ -1353,6 +1414,13 @@
         "id": "g",
         "name": "Gang",
         "notes": "n",
+        "warning": "needs three",
+        "language": "en",
+        "i18n": {
+         "zh": {
+          "name": "小队"
+         }
+        },
         "tags": [
          "small"
         ],
@@ -1360,7 +1428,15 @@
          {
           "id": "x",
           "fit_id": "a",
-          "count": 3
+          "count": 3,
+          "label": "Tackle",
+          "role": "tackle",
+          "i18n": {
+           "zh": {
+            "label": "拦截",
+            "role": "抓人"
+           }
+          }
          },
          {
           "id": "y",
@@ -1375,14 +1451,20 @@
           "source": "x",
           "targets": [
            "y"
-          ]
+          ],
+          "notes": "first",
+          "i18n": {
+           "zh": {
+            "notes": "先打"
+           }
+          }
          }
         ]
        }
       }
      }
     },
-    "digest": "sha256:52ff8a0921953c1cc2f264ad25de520808bef0590301881337120ecc13c81c6d"
+    "digest": "sha256:85a08ad6ecec20dc424f6953e2c21b66971d68c80caaca1d4e7990d5d3c56aed"
    }
   },
   {
@@ -1475,11 +1557,18 @@
         "id": "full",
         "name": "Full",
         "warning": "careful",
+        "language": "en",
         "i18n": {
          "zh": {
-          "name": "完整"
+          "name": "完整",
+          "tag_names": {
+           "armor": "装甲"
+          }
          }
         },
+        "tags": [
+         "armor"
+        ],
         "main": {
          "notes": "plain"
         },
@@ -1691,7 +1780,8 @@
          }
         ],
         "history": [],
-        "folder": "Doctrine/TLA"
+        "folder": "Doctrine/TLA",
+        "order": 3
        }
       },
       "characters": {
@@ -1727,12 +1817,18 @@
        "Doctrine/TLA": {
         "format": "exfa/folder@1",
         "notes": "for all",
-        "order": 2
+        "order": 2,
+        "language": "en",
+        "i18n": {
+         "zh": {
+          "notes": "给所有人"
+         }
+        }
        }
       }
      }
     },
-    "digest": "sha256:6944a242797fcda951a9e11800a4c5d9fd81dd0976e08caf413cc56727e67272"
+    "digest": "sha256:bd641be2f37ea8c828b1adbee99fb834fd7d12a01048df404219f8d0821df709"
    }
   },
   {
@@ -1805,11 +1901,18 @@
         "id": "full",
         "name": "Full",
         "warning": "careful",
+        "language": "en",
         "i18n": {
          "zh": {
-          "name": "完整"
+          "name": "完整",
+          "tag_names": {
+           "armor": "装甲"
+          }
          }
         },
+        "tags": [
+         "armor"
+        ],
         "main": {
          "notes": "plain"
         },
@@ -2021,7 +2124,8 @@
          }
         ],
         "history": [],
-        "folder": "Doctrine/TLA"
+        "folder": "Doctrine/TLA",
+        "order": 3
        }
       },
       "characters": {
@@ -2061,12 +2165,18 @@
        "Doctrine/TLA": {
         "format": "exfa/folder@1",
         "notes": "for all",
-        "order": 2
+        "order": 2,
+        "language": "en",
+        "i18n": {
+         "zh": {
+          "notes": "给所有人"
+         }
+        }
        }
       }
      }
     },
-    "digest": "sha256:e8b4a0797285e33bcaa2621a022566aca892ef5397c457b1307d937582912dd4"
+    "digest": "sha256:91dec3b92a590c6ee30144a692f10533f1920800c55ec124801f734cbc6c77b2"
    }
   },
   {
@@ -2273,6 +2383,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -2480,6 +2595,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -2506,6 +2626,13 @@
        "id": "g",
        "name": "Gang",
        "notes": "n",
+       "warning": "needs three",
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "name": "小队"
+        }
+       },
        "tags": [
         "small"
        ],
@@ -2513,7 +2640,15 @@
         {
          "id": "x",
          "fit_id": "a",
-         "count": 3
+         "count": 3,
+         "label": "Tackle",
+         "role": "tackle",
+         "i18n": {
+          "zh": {
+           "label": "拦截",
+           "role": "抓人"
+          }
+         }
         },
         {
          "id": "y",
@@ -2528,7 +2663,13 @@
          "source": "x",
          "targets": [
           "y"
-         ]
+         ],
+         "notes": "first",
+         "i18n": {
+          "zh": {
+           "notes": "先打"
+          }
+         }
         }
        ]
       }
@@ -5877,6 +6018,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -5903,6 +6049,13 @@
        "id": "g",
        "name": "Gang",
        "notes": "n",
+       "warning": "needs three",
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "name": "小队"
+        }
+       },
        "tags": [
         "small"
        ],
@@ -5910,7 +6063,15 @@
         {
          "id": "x",
          "fit_id": "x",
-         "count": 3
+         "count": 3,
+         "label": "Tackle",
+         "role": "tackle",
+         "i18n": {
+          "zh": {
+           "label": "拦截",
+           "role": "抓人"
+          }
+         }
         },
         {
          "id": "y",
@@ -5925,7 +6086,13 @@
          "source": "x",
          "targets": [
           "y"
-         ]
+         ],
+         "notes": "first",
+         "i18n": {
+          "zh": {
+           "notes": "先打"
+          }
+         }
         }
        ]
       }
@@ -6278,6 +6445,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -6499,6 +6671,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -6720,6 +6897,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -6941,6 +7123,11 @@
       "guristas": {
        "id": "guristas",
        "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
        "em": 1,
        "thermal": 1,
        "kinetic": 0,
@@ -7119,11 +7306,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -7335,7 +7529,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -7371,7 +7566,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -7443,11 +7644,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -7659,7 +7867,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -7695,7 +7904,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -7772,11 +7987,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -7988,7 +8210,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -8024,7 +8247,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -8101,11 +8330,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -8317,7 +8553,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -8353,7 +8590,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -8430,11 +8673,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -8646,7 +8896,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -8692,7 +8943,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -8769,11 +9026,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -8949,7 +9213,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -8985,7 +9250,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -9062,11 +9333,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -9278,7 +9556,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -9314,7 +9593,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -9391,11 +9676,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -13807,7 +14099,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -13843,7 +14136,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -13920,11 +14219,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -14132,7 +14438,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -14168,7 +14475,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -14245,11 +14558,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": "完整"
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -14461,7 +14781,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -14570,11 +14891,18 @@
        "id": "full",
        "name": "Full",
        "warning": "careful",
+       "language": "en",
        "i18n": {
         "zh": {
-         "name": 5
+         "name": 5,
+         "tag_names": {
+          "armor": "装甲"
+         }
         }
        },
+       "tags": [
+        "armor"
+       ],
        "main": {
         "notes": "plain"
        },
@@ -14786,7 +15114,8 @@
         }
        ],
        "history": [],
-       "folder": "Doctrine/TLA"
+       "folder": "Doctrine/TLA",
+       "order": 3
       }
      },
      "characters": {
@@ -14822,7 +15151,13 @@
       "Doctrine/TLA": {
        "format": "exfa/folder@1",
        "notes": "for all",
-       "order": 2
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
       }
      }
     }
@@ -14831,6 +15166,962 @@
     {
      "code": "WRONG_TYPE",
      "path": "library.fits.full.i18n.zh.name"
+    }
+   ]
+  },
+  {
+   "name": "a translated role that is no text",
+   "value": {
+    "format": "exfa/package@1",
+    "root": {
+     "kind": "group",
+     "id": "g"
+    },
+    "library": {
+     "format": "exfa/library@1",
+     "folders": [],
+     "fits": {
+      "a": {
+       "format": "exfa/fit@1",
+       "id": "a",
+       "name": "Rifter 裂谷",
+       "notes": "for friends",
+       "tags": [
+        "pvp"
+       ],
+       "sde": {
+        "build": 3857798,
+        "dataset_revision": 7
+       },
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "guristas",
+        "target_profile_id": "none",
+        "scenario_ids": [
+         "s1"
+        ]
+       },
+       "links": {
+        "booster_fit_ids": [
+         "boss"
+        ],
+        "projected_fits": []
+       },
+       "alternatives": [],
+       "branches": [],
+       "history": []
+      },
+      "boss": {
+       "format": "exfa/fit@1",
+       "id": "boss",
+       "name": "Booster",
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "uniform",
+        "target_profile_id": "none",
+        "scenario_ids": []
+       },
+       "links": {
+        "booster_fit_ids": [],
+        "projected_fits": []
+       },
+       "alternatives": [],
+       "branches": [],
+       "history": []
+      },
+      "target": {
+       "format": "exfa/fit@1",
+       "id": "target",
+       "name": "Target",
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "uniform",
+        "target_profile_id": "none",
+        "scenario_ids": []
+       },
+       "links": {
+        "booster_fit_ids": [],
+        "projected_fits": []
+       },
+       "alternatives": [],
+       "branches": [],
+       "history": []
+      }
+     },
+     "characters": {
+      "all5": {
+       "id": "all5",
+       "name": "All V",
+       "default_level": 5,
+       "levels": {},
+       "builtin": true
+      }
+     },
+     "damage_patterns": {
+      "guristas": {
+       "id": "guristas",
+       "name": "Guristas",
+       "i18n": {
+        "zh": {
+         "name": "古斯塔斯"
+        }
+       },
+       "em": 1,
+       "thermal": 1,
+       "kinetic": 0,
+       "explosive": 0.5
+      }
+     },
+     "target_profiles": {},
+     "scenarios": {
+      "s1": {
+       "id": "s1",
+       "name": "Against target",
+       "target": {
+        "fit_id": "target"
+       },
+       "params": {
+        "distance_m": 1000
+       }
+      }
+     },
+     "fleets": {},
+     "groups": {
+      "g": {
+       "format": "exfa/group@1",
+       "id": "g",
+       "name": "Gang",
+       "notes": "n",
+       "warning": "needs three",
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "name": "小队"
+        }
+       },
+       "tags": [
+        "small"
+       ],
+       "actors": [
+        {
+         "id": "x",
+         "fit_id": "a",
+         "count": 3,
+         "label": "Tackle",
+         "role": "tackle",
+         "i18n": {
+          "zh": {
+           "label": "拦截",
+           "role": 5
+          }
+         }
+        },
+        {
+         "id": "y",
+         "fit_id": "target",
+         "side": "hostile"
+        }
+       ],
+       "relations": [
+        {
+         "id": "r",
+         "kind": "attack",
+         "source": "x",
+         "targets": [
+          "y"
+         ],
+         "notes": "first",
+         "i18n": {
+          "zh": {
+           "notes": "先打"
+          }
+         }
+        }
+       ]
+      }
+     }
+    }
+   },
+   "problems": [
+    {
+     "code": "WRONG_TYPE",
+     "path": "library.groups.g.actors[0].i18n.zh.role"
+    }
+   ]
+  },
+  {
+   "name": "a tag name that is no text",
+   "value": {
+    "format": "exfa/package@1",
+    "root": {
+     "kind": "folder",
+     "id": "Doctrine/TLA"
+    },
+    "library": {
+     "format": "exfa/library@1",
+     "folders": [],
+     "fits": {
+      "boss": {
+       "format": "exfa/fit@1",
+       "id": "boss",
+       "name": "Booster",
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "uniform",
+        "target_profile_id": "none",
+        "scenario_ids": []
+       },
+       "links": {
+        "booster_fit_ids": [],
+        "projected_fits": []
+       },
+       "alternatives": [],
+       "branches": [],
+       "history": []
+      },
+      "full": {
+       "format": "exfa/fit@1",
+       "id": "full",
+       "name": "Full",
+       "warning": "careful",
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "name": "完整",
+         "tag_names": {
+          "armor": 5
+         }
+        }
+       },
+       "tags": [
+        "armor"
+       ],
+       "main": {
+        "notes": "plain"
+       },
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898,
+          "alt_id": "g"
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [
+         5
+        ],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "uniform",
+        "target_profile_id": "none",
+        "scenario_ids": []
+       },
+       "links": {
+        "booster_fit_ids": [
+         "boss"
+        ],
+        "projected_fits": [
+         {
+          "fit_id": "full",
+          "variant_id": "navy",
+          "amount": 1,
+          "distance_m": null
+         }
+        ]
+       },
+       "alternatives": [
+        {
+         "id": "g",
+         "options": [
+          {
+           "type_id": 2873,
+           "charge_type_id": 21898
+          },
+          {
+           "type_id": 2881,
+           "reason": "budget",
+           "note": "cheap"
+          }
+         ]
+        },
+        {
+         "id": "i",
+         "list": "implants",
+         "options": [
+          {
+           "type_id": 5
+          },
+          {
+           "type_id": 6
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "versions": [
+        {
+         "id": "v1",
+         "name": "V1",
+         "at": "2026-12-28T12:00:00.000Z",
+         "notes": "done",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "alternatives": [],
+         "branches": []
+        }
+       ],
+       "variants": [
+        {
+         "id": "navy",
+         "name": "Navy",
+         "notes": "other bastion",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           },
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "alternatives": [],
+         "branches": [],
+         "versions": [
+          {
+           "id": "n1",
+           "name": "V1",
+           "at": "2026-12-28T12:00:00.000Z",
+           "notes": "done",
+           "fit": {
+            "ship": {
+             "type_id": 587,
+             "mode_type_id": null
+            },
+            "modules": [
+             {
+              "type_id": 2873,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 21898
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "projected": [],
+            "fleet_buffs": [],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "options": {
+             "factor_reload": false,
+             "spool": 1,
+             "rah": "adapt"
+            }
+           },
+           "alternatives": [],
+           "branches": []
+          }
+         ],
+         "history": []
+        }
+       ],
+       "history": [],
+       "folder": "Doctrine/TLA",
+       "order": 3
+      }
+     },
+     "characters": {
+      "all5": {
+       "id": "all5",
+       "name": "All V",
+       "default_level": 5,
+       "levels": {},
+       "builtin": true
+      }
+     },
+     "damage_patterns": {},
+     "target_profiles": {},
+     "scenarios": {},
+     "fleets": {},
+     "groups": {
+      "wing": {
+       "format": "exfa/group@1",
+       "id": "wing",
+       "name": "Wing",
+       "actors": [
+        {
+         "id": "x",
+         "fit_id": "full",
+         "variant_id": "navy"
+        }
+       ],
+       "relations": [],
+       "folder": "doctrine/tla"
+      }
+     },
+     "folder_info": {
+      "Doctrine/TLA": {
+       "format": "exfa/folder@1",
+       "notes": "for all",
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
+      }
+     }
+    }
+   },
+   "problems": [
+    {
+     "code": "WRONG_TYPE",
+     "path": "library.fits.full.i18n.zh.tag_names.armor"
+    }
+   ]
+  },
+  {
+   "name": "an order that is no number",
+   "value": {
+    "format": "exfa/package@1",
+    "root": {
+     "kind": "folder",
+     "id": "Doctrine/TLA"
+    },
+    "library": {
+     "format": "exfa/library@1",
+     "folders": [],
+     "fits": {
+      "boss": {
+       "format": "exfa/fit@1",
+       "id": "boss",
+       "name": "Booster",
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "uniform",
+        "target_profile_id": "none",
+        "scenario_ids": []
+       },
+       "links": {
+        "booster_fit_ids": [],
+        "projected_fits": []
+       },
+       "alternatives": [],
+       "branches": [],
+       "history": []
+      },
+      "full": {
+       "format": "exfa/fit@1",
+       "id": "full",
+       "name": "Full",
+       "warning": "careful",
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "name": "完整",
+         "tag_names": {
+          "armor": "装甲"
+         }
+        }
+       },
+       "tags": [
+        "armor"
+       ],
+       "main": {
+        "notes": "plain"
+       },
+       "fit": {
+        "ship": {
+         "type_id": 587,
+         "mode_type_id": null
+        },
+        "modules": [
+         {
+          "type_id": 2873,
+          "slot": "high",
+          "state": "active",
+          "charge_type_id": 21898,
+          "alt_id": "g"
+         }
+        ],
+        "drones": [],
+        "fighters": [],
+        "implants": [
+         5
+        ],
+        "boosters": [],
+        "cargo": [],
+        "projected": [],
+        "fleet_buffs": [],
+        "environment": {
+         "effect_type_ids": [],
+         "system_security": null
+        },
+        "options": {
+         "factor_reload": false,
+         "spool": 1,
+         "rah": "adapt"
+        }
+       },
+       "refs": {
+        "character_id": "all5",
+        "damage_pattern_id": "uniform",
+        "target_profile_id": "none",
+        "scenario_ids": []
+       },
+       "links": {
+        "booster_fit_ids": [
+         "boss"
+        ],
+        "projected_fits": [
+         {
+          "fit_id": "full",
+          "variant_id": "navy",
+          "amount": 1,
+          "distance_m": null
+         }
+        ]
+       },
+       "alternatives": [
+        {
+         "id": "g",
+         "options": [
+          {
+           "type_id": 2873,
+           "charge_type_id": 21898
+          },
+          {
+           "type_id": 2881,
+           "reason": "budget",
+           "note": "cheap"
+          }
+         ]
+        },
+        {
+         "id": "i",
+         "list": "implants",
+         "options": [
+          {
+           "type_id": 5
+          },
+          {
+           "type_id": 6
+          }
+         ]
+        }
+       ],
+       "branches": [],
+       "versions": [
+        {
+         "id": "v1",
+         "name": "V1",
+         "at": "2026-12-28T12:00:00.000Z",
+         "notes": "done",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "alternatives": [],
+         "branches": []
+        }
+       ],
+       "variants": [
+        {
+         "id": "navy",
+         "name": "Navy",
+         "notes": "other bastion",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           },
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "alternatives": [],
+         "branches": [],
+         "versions": [
+          {
+           "id": "n1",
+           "name": "V1",
+           "at": "2026-12-28T12:00:00.000Z",
+           "notes": "done",
+           "fit": {
+            "ship": {
+             "type_id": 587,
+             "mode_type_id": null
+            },
+            "modules": [
+             {
+              "type_id": 2873,
+              "slot": "high",
+              "state": "active",
+              "charge_type_id": 21898
+             }
+            ],
+            "drones": [],
+            "fighters": [],
+            "implants": [],
+            "boosters": [],
+            "cargo": [],
+            "projected": [],
+            "fleet_buffs": [],
+            "environment": {
+             "effect_type_ids": [],
+             "system_security": null
+            },
+            "options": {
+             "factor_reload": false,
+             "spool": 1,
+             "rah": "adapt"
+            }
+           },
+           "alternatives": [],
+           "branches": []
+          }
+         ],
+         "history": []
+        }
+       ],
+       "history": [],
+       "folder": "Doctrine/TLA",
+       "order": "first"
+      }
+     },
+     "characters": {
+      "all5": {
+       "id": "all5",
+       "name": "All V",
+       "default_level": 5,
+       "levels": {},
+       "builtin": true
+      }
+     },
+     "damage_patterns": {},
+     "target_profiles": {},
+     "scenarios": {},
+     "fleets": {},
+     "groups": {
+      "wing": {
+       "format": "exfa/group@1",
+       "id": "wing",
+       "name": "Wing",
+       "actors": [
+        {
+         "id": "x",
+         "fit_id": "full",
+         "variant_id": "navy"
+        }
+       ],
+       "relations": [],
+       "folder": "doctrine/tla"
+      }
+     },
+     "folder_info": {
+      "Doctrine/TLA": {
+       "format": "exfa/folder@1",
+       "notes": "for all",
+       "order": 2,
+       "language": "en",
+       "i18n": {
+        "zh": {
+         "notes": "给所有人"
+        }
+       }
+      }
+     }
+    }
+   },
+   "problems": [
+    {
+     "code": "WRONG_TYPE",
+     "path": "library.fits.full.order"
     }
    ]
   },
@@ -15411,6 +16702,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -15680,6 +16976,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -15912,6 +17213,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -16126,6 +17432,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -16418,6 +17729,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -16650,6 +17966,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -16883,6 +18204,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -17218,6 +18544,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -17450,6 +18781,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -17679,6 +19015,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -17899,6 +19240,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -18296,6 +19642,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -18577,6 +19928,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -18894,6 +20250,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -19126,6 +20487,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -19340,6 +20706,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -19818,6 +21189,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -20060,6 +21436,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -20274,6 +21655,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -20566,6 +21952,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -20798,6 +22189,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -20824,6 +22220,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -20831,7 +22234,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -20846,7 +22257,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -21050,6 +22467,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -21076,6 +22498,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -21083,7 +22512,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -21098,7 +22535,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -21424,6 +22867,11 @@
      "n5": {
       "id": "n5",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -21450,6 +22898,13 @@
       "id": "n4",
       "name": "Gang",
       "notes": "n",
+      "warning": "needs three",
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "name": "小队"
+       }
+      },
       "tags": [
        "small"
       ],
@@ -21457,7 +22912,15 @@
        {
         "id": "x",
         "fit_id": "n1",
-        "count": 3
+        "count": 3,
+        "label": "Tackle",
+        "role": "tackle",
+        "i18n": {
+         "zh": {
+          "label": "拦截",
+          "role": "抓人"
+         }
+        }
        },
        {
         "id": "y",
@@ -21472,7 +22935,13 @@
         "source": "x",
         "targets": [
          "y"
-        ]
+        ],
+        "notes": "first",
+        "i18n": {
+         "zh": {
+          "notes": "先打"
+         }
+        }
        }
       ],
       "created": "2026-12-28T12:00:00.000Z",
@@ -21483,7 +22952,7 @@
        "record": "g",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:e10ae441a4404650188f5b882c0fc95cd5f66a5bc2fdadbcad5049e393053533"
+       "digest": "sha256:e87dd364a8c72a377d01f3626c1c50d0b217a24ebfe13a3e0b76adf05e5a2d06"
       }
      }
     }
@@ -21698,6 +23167,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -21724,6 +23198,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -21731,7 +23212,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -21746,7 +23235,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -21953,6 +23448,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -21979,6 +23479,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -21986,7 +23493,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -22001,7 +23516,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -22205,6 +23726,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -22231,6 +23757,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -22238,7 +23771,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -22253,7 +23794,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -22457,6 +24004,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -22483,6 +24035,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -22490,7 +24049,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -22505,7 +24072,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -22965,6 +24538,11 @@
      "n5": {
       "id": "n5",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -22991,6 +24569,13 @@
       "id": "n4",
       "name": "Gang",
       "notes": "n",
+      "warning": "needs three",
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "name": "小队"
+       }
+      },
       "tags": [
        "small"
       ],
@@ -22998,7 +24583,15 @@
        {
         "id": "x",
         "fit_id": "n1",
-        "count": 3
+        "count": 3,
+        "label": "Tackle",
+        "role": "tackle",
+        "i18n": {
+         "zh": {
+          "label": "拦截",
+          "role": "抓人"
+         }
+        }
        },
        {
         "id": "y",
@@ -23013,7 +24606,13 @@
         "source": "x",
         "targets": [
          "y"
-        ]
+        ],
+        "notes": "first",
+        "i18n": {
+         "zh": {
+          "notes": "先打"
+         }
+        }
        }
       ],
       "created": "2026-12-28T12:00:00.000Z",
@@ -23024,7 +24623,7 @@
        "record": "g",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:e10ae441a4404650188f5b882c0fc95cd5f66a5bc2fdadbcad5049e393053533"
+       "digest": "sha256:e87dd364a8c72a377d01f3626c1c50d0b217a24ebfe13a3e0b76adf05e5a2d06"
       }
      },
      "n8": {
@@ -23032,6 +24631,13 @@
       "id": "n8",
       "name": "Gang",
       "notes": "n",
+      "warning": "needs three",
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "name": "小队"
+       }
+      },
       "tags": [
        "small"
       ],
@@ -23039,7 +24645,15 @@
        {
         "id": "x",
         "fit_id": "n7",
-        "count": 3
+        "count": 3,
+        "label": "Tackle",
+        "role": "tackle",
+        "i18n": {
+         "zh": {
+          "label": "拦截",
+          "role": "抓人"
+         }
+        }
        },
        {
         "id": "y",
@@ -23054,7 +24668,13 @@
         "source": "x",
         "targets": [
          "y"
-        ]
+        ],
+        "notes": "first",
+        "i18n": {
+         "zh": {
+          "notes": "先打"
+         }
+        }
        }
       ],
       "created": "2026-12-29T12:00:00.000Z",
@@ -23065,7 +24685,7 @@
        "record": "g",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:64968fabbb86e7b563d7035f4c174853fc379c449966f26a36a18e0b5a7f868b"
+       "digest": "sha256:22f1f5eda6b8b27df5ea86753804d52fe6a951a8a6cd9ffbd993fb60bc01b905"
       }
      }
     }
@@ -23280,6 +24900,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -23306,6 +24931,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -23313,7 +24945,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -23328,7 +24968,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -23532,6 +25178,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -23558,6 +25209,13 @@
          "id": "g",
          "name": "Gang",
          "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
          "tags": [
           "small"
          ],
@@ -23565,7 +25223,15 @@
           {
            "id": "x",
            "fit_id": "a",
-           "count": 3
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
           },
           {
            "id": "y",
@@ -23580,7 +25246,13 @@
            "source": "x",
            "targets": [
             "y"
-           ]
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
           }
          ]
         }
@@ -23866,6 +25538,11 @@
      "n5": {
       "id": "n5",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -23902,6 +25579,13 @@
       "id": "n4",
       "name": "Gang",
       "notes": "n",
+      "warning": "needs three",
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "name": "小队"
+       }
+      },
       "tags": [
        "small"
       ],
@@ -23909,7 +25593,15 @@
        {
         "id": "x",
         "fit_id": "n1",
-        "count": 3
+        "count": 3,
+        "label": "Tackle",
+        "role": "tackle",
+        "i18n": {
+         "zh": {
+          "label": "拦截",
+          "role": "抓人"
+         }
+        }
        },
        {
         "id": "y",
@@ -23924,7 +25616,13 @@
         "source": "x",
         "targets": [
          "y"
-        ]
+        ],
+        "notes": "first",
+        "i18n": {
+         "zh": {
+          "notes": "先打"
+         }
+        }
        }
       ],
       "created": "2026-12-28T12:00:00.000Z",
@@ -23935,7 +25633,7 @@
        "record": "g",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:3c06890432b5d788feacfbb743d0f40fadaba066fe1c25052e4904ac1782b7e8"
+       "digest": "sha256:bf72e9259f13d7aa6756c120ed8f4a3991917f6f4fa2b739b4576e8bb2ba2f61"
       }
      }
     }
@@ -24150,6 +25848,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -24355,6 +26058,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -24614,6 +26322,11 @@
      "n1": {
       "id": "n1",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -24846,6 +26559,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -25060,6 +26778,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -25432,6 +27155,11 @@
      "n1": {
       "id": "n1",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -25673,6 +27401,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -25780,10 +27513,10 @@
       },
       "refs": {
        "character_id": "all5",
-       "damage_pattern_id": "p",
+       "damage_pattern_id": "n4",
        "target_profile_id": "none",
        "scenario_ids": [
-        "n4"
+        "n5"
        ]
       },
       "links": {
@@ -25803,7 +27536,7 @@
        "record": "a",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:17ded2d75e59b78d9886820d358b0552c3182dc83b9433ae01c2a23ebae846af"
+       "digest": "sha256:69ed985eb218724e236cc516f92c2832b000b52a3c10a94700ac23ce904eadef"
       }
      },
      "n2": {
@@ -25946,12 +27679,25 @@
       "thermal": 1,
       "kinetic": 0,
       "explosive": 0.5
+     },
+     "n4": {
+      "id": "n4",
+      "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
+      "em": 1,
+      "thermal": 1,
+      "kinetic": 0,
+      "explosive": 0.5
      }
     },
     "target_profiles": {},
     "scenarios": {
-     "n4": {
-      "id": "n4",
+     "n5": {
+      "id": "n5",
       "name": "Against target",
       "target": {
        "fit_id": "n3"
@@ -26183,6 +27929,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -26460,6 +28211,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -26692,6 +28448,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,
@@ -26961,6 +28722,11 @@
      "n4": {
       "id": "n4",
       "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
       "em": 1,
       "thermal": 1,
       "kinetic": 0,
@@ -27076,11 +28842,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -27292,7 +29065,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 3
         }
        },
        "characters": {
@@ -27328,7 +29102,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "for all",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -27407,11 +29187,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -27623,7 +29410,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 3
         }
        },
        "characters": {
@@ -27659,7 +29447,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "for all",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -27790,11 +29584,18 @@
       "id": "n2",
       "name": "Full",
       "warning": "careful",
+      "language": "en",
       "i18n": {
        "zh": {
-        "name": "完整"
+        "name": "完整",
+        "tag_names": {
+         "armor": "装甲"
+        }
        }
       },
+      "tags": [
+       "armor"
+      ],
       "main": {
        "notes": "plain"
       },
@@ -28007,6 +29808,7 @@
       ],
       "history": [],
       "folder": "Doctrine/TLA",
+      "order": 3,
       "created": "2026-12-28T12:00:00.000Z",
       "modified": "2026-12-28T12:00:00.000Z",
       "origin": {
@@ -28015,7 +29817,7 @@
        "record": "full",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:302c3eafea36bd324c43274d9fda584629d871b29dc84564042ee6a6b333c837"
+       "digest": "sha256:8c034b5939213bd95648eef27d4c06b9d4867707b9f6963fec44f7339b637bd2"
       }
      }
     },
@@ -28068,7 +29870,13 @@
      "Doctrine/TLA": {
       "format": "exfa/folder@1",
       "notes": "for all",
-      "order": 2
+      "order": 2,
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "notes": "给所有人"
+       }
+      }
      }
     }
    }
@@ -28165,11 +29973,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -28381,7 +30196,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 3
         }
        },
        "characters": {
@@ -28417,7 +30233,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "for all",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -28515,11 +30337,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -28857,7 +30686,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 9
         }
        },
        "characters": {
@@ -28893,7 +30723,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "changed",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -29025,11 +30861,18 @@
       "id": "n2",
       "name": "Full",
       "warning": "careful",
+      "language": "en",
       "i18n": {
        "zh": {
-        "name": "完整"
+        "name": "完整",
+        "tag_names": {
+         "armor": "装甲"
+        }
        }
       },
+      "tags": [
+       "armor"
+      ],
       "main": {
        "notes": "plain"
       },
@@ -29408,6 +31251,7 @@
       ],
       "history": [],
       "folder": "Mine/Here",
+      "order": 3,
       "created": "2026-12-28T12:00:00.000Z",
       "modified": "2026-12-29T12:00:00.000Z",
       "relations": [
@@ -29426,7 +31270,7 @@
        "record": "full",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:b241a988ef81fc183e85aa8d1c93c237ab15ed73dec35c75606ae1ed8a94f44e"
+       "digest": "sha256:cfda609b9cae4406d3c6a96c5f75b7f02252ae6d0932f4c05da87b07125930a7"
       }
      }
     },
@@ -29479,7 +31323,13 @@
      "Doctrine/TLA": {
       "format": "exfa/folder@1",
       "notes": "for all",
-      "order": 2
+      "order": 2,
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "notes": "给所有人"
+       }
+      }
      }
     }
    }
@@ -29576,11 +31426,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -29792,7 +31649,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 3
         }
        },
        "characters": {
@@ -29828,7 +31686,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "for all",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -29948,11 +31812,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -30290,7 +32161,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 9
         }
        },
        "characters": {
@@ -30326,7 +32198,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "changed",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -30458,11 +32336,18 @@
       "id": "n2",
       "name": "Full",
       "warning": "careful",
+      "language": "en",
       "i18n": {
        "zh": {
-        "name": "完整"
+        "name": "完整",
+        "tag_names": {
+         "armor": "装甲"
+        }
        }
       },
+      "tags": [
+       "armor"
+      ],
       "main": {
        "notes": "plain"
       },
@@ -30841,6 +32726,7 @@
       ],
       "history": [],
       "folder": "Doctrine/TLA",
+      "order": 3,
       "created": "2026-12-28T12:00:00.000Z",
       "modified": "2026-12-29T12:00:00.000Z",
       "origin": {
@@ -30849,7 +32735,7 @@
        "record": "full",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:b241a988ef81fc183e85aa8d1c93c237ab15ed73dec35c75606ae1ed8a94f44e"
+       "digest": "sha256:cfda609b9cae4406d3c6a96c5f75b7f02252ae6d0932f4c05da87b07125930a7"
       }
      }
     },
@@ -30902,7 +32788,13 @@
      "Doctrine/TLA": {
       "format": "exfa/folder@1",
       "notes": "for all",
-      "order": 2
+      "order": 2,
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "notes": "给所有人"
+       }
+      }
      }
     }
    }
@@ -30999,11 +32891,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -31215,7 +33114,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 3
         }
        },
        "characters": {
@@ -31251,7 +33151,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "for all",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -31424,11 +33330,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -31766,7 +33679,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 9
         }
        },
        "characters": {
@@ -31802,7 +33716,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "changed",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       },
@@ -31943,11 +33863,18 @@
       "id": "n2",
       "name": "Full",
       "warning": "careful",
+      "language": "en",
       "i18n": {
        "zh": {
-        "name": "完整"
+        "name": "完整",
+        "tag_names": {
+         "armor": "装甲"
+        }
        }
       },
+      "tags": [
+       "armor"
+      ],
       "main": {
        "notes": "plain"
       },
@@ -32160,6 +34087,7 @@
       ],
       "history": [],
       "folder": "Doctrine/TLA",
+      "order": 3,
       "created": "2026-12-28T12:00:00.000Z",
       "modified": "2026-12-28T12:00:00.000Z",
       "origin": {
@@ -32168,7 +34096,7 @@
        "record": "full",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:302c3eafea36bd324c43274d9fda584629d871b29dc84564042ee6a6b333c837"
+       "digest": "sha256:8c034b5939213bd95648eef27d4c06b9d4867707b9f6963fec44f7339b637bd2"
       }
      },
      "n4": {
@@ -32176,11 +34104,18 @@
       "id": "n4",
       "name": "Full",
       "warning": "careful",
+      "language": "en",
       "i18n": {
        "zh": {
-        "name": "完整"
+        "name": "完整",
+        "tag_names": {
+         "armor": "装甲"
+        }
        }
       },
+      "tags": [
+       "armor"
+      ],
       "main": {
        "notes": "plain"
       },
@@ -32519,6 +34454,7 @@
       ],
       "history": [],
       "folder": "Doctrine/TLA",
+      "order": 9,
       "created": "2026-12-29T12:00:00.000Z",
       "modified": "2026-12-29T12:00:00.000Z",
       "origin": {
@@ -32527,7 +34463,7 @@
        "record": "full",
        "url": "https://site.example/fits/k3v9",
        "package_url": "https://site.example/fits/k3v9.exfa.json",
-       "digest": "sha256:9c0fd01023c8c280cca35a60facd178abc20126d76d612f05bac3c481c04b571"
+       "digest": "sha256:967902f46991eec8cfe0fc72b889ebf1adac8169f952ae6d9e199f6c4a69a462"
       }
      }
     },
@@ -32604,7 +34540,13 @@
      "Doctrine/TLA": {
       "format": "exfa/folder@1",
       "notes": "for all",
-      "order": 2
+      "order": 2,
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "notes": "给所有人"
+       }
+      }
      }
     }
    }
@@ -32707,11 +34649,18 @@
          "id": "full",
          "name": "Full",
          "warning": "careful",
+         "language": "en",
          "i18n": {
           "zh": {
-           "name": "完整"
+           "name": "完整",
+           "tag_names": {
+            "armor": "装甲"
+           }
           }
          },
+         "tags": [
+          "armor"
+         ],
          "main": {
           "notes": "plain"
          },
@@ -32923,7 +34872,8 @@
           }
          ],
          "history": [],
-         "folder": "Doctrine/TLA"
+         "folder": "Doctrine/TLA",
+         "order": 3
         }
        },
        "characters": {
@@ -32959,7 +34909,13 @@
         "Doctrine/TLA": {
          "format": "exfa/folder@1",
          "notes": "for all",
-         "order": 2
+         "order": 2,
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "notes": "给所有人"
+          }
+         }
         }
        }
       }
@@ -33050,11 +35006,18 @@
       "id": "full",
       "name": "Full",
       "warning": "careful",
+      "language": "en",
       "i18n": {
        "zh": {
-        "name": "完整"
+        "name": "完整",
+        "tag_names": {
+         "armor": "装甲"
+        }
        }
       },
+      "tags": [
+       "armor"
+      ],
       "main": {
        "notes": "plain"
       },
@@ -33267,6 +35230,7 @@
       ],
       "history": [],
       "folder": "Doctrine/TLA",
+      "order": 3,
       "created": "2026-12-28T12:00:00.000Z",
       "modified": "2026-12-28T12:00:00.000Z"
      }
@@ -33312,6 +35276,1210 @@
      "doctrine/TLA": {
       "format": "exfa/folder@1",
       "notes": "mine"
+     }
+    }
+   }
+  },
+  {
+   "name": "a place in an order nobody asked for",
+   "library": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {},
+    "characters": {
+     "all5": {
+      "id": "all5",
+      "name": "All V",
+      "default_level": 5,
+      "levels": {},
+      "builtin": true
+     },
+     "pilot": {
+      "id": "pilot",
+      "name": "Pilot",
+      "default_level": 3,
+      "levels": {}
+     }
+    },
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {},
+    "groups": {}
+   },
+   "steps": [
+    {
+     "install": {
+      "format": "exfa/package@1",
+      "root": {
+       "kind": "fit",
+       "id": "a"
+      },
+      "library": {
+       "format": "exfa/library@1",
+       "folders": [],
+       "fits": {
+        "a": {
+         "format": "exfa/fit@1",
+         "id": "a",
+         "name": "A",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "uniform",
+          "target_profile_id": "none",
+          "scenario_ids": []
+         },
+         "links": {
+          "booster_fit_ids": [],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": [],
+         "order": 4
+        }
+       },
+       "characters": {},
+       "damage_patterns": {},
+       "target_profiles": {},
+       "scenarios": {},
+       "fleets": {},
+       "groups": {}
+      }
+     }
+    }
+   ],
+   "results": [
+    {
+     "root": {
+      "kind": "fit",
+      "id": "a"
+     },
+     "added": [
+      {
+       "kind": "fit",
+       "id": "a"
+      }
+     ],
+     "updated": [],
+     "unchanged": [],
+     "kept": []
+    }
+   ],
+   "expected": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {
+     "a": {
+      "format": "exfa/fit@1",
+      "id": "a",
+      "name": "A",
+      "fit": {
+       "ship": {
+        "type_id": 587,
+        "mode_type_id": null
+       },
+       "modules": [
+        {
+         "type_id": 2873,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 21898
+        }
+       ],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "created": "2026-12-28T12:00:00.000Z",
+      "modified": "2026-12-28T12:00:00.000Z"
+     }
+    },
+    "characters": {
+     "all5": {
+      "id": "all5",
+      "name": "All V",
+      "default_level": 5,
+      "levels": {},
+      "builtin": true
+     },
+     "pilot": {
+      "id": "pilot",
+      "name": "Pilot",
+      "default_level": 3,
+      "levels": {}
+     }
+    },
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {},
+    "groups": {}
+   }
+  },
+  {
+   "name": "a translated name is content",
+   "library": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {},
+    "characters": {
+     "all5": {
+      "id": "all5",
+      "name": "All V",
+      "default_level": 5,
+      "levels": {},
+      "builtin": true
+     },
+     "pilot": {
+      "id": "pilot",
+      "name": "Pilot",
+      "default_level": 3,
+      "levels": {}
+     }
+    },
+    "damage_patterns": {},
+    "target_profiles": {},
+    "scenarios": {},
+    "fleets": {},
+    "groups": {}
+   },
+   "steps": [
+    {
+     "install": {
+      "format": "exfa/package@1",
+      "root": {
+       "kind": "group",
+       "id": "g"
+      },
+      "library": {
+       "format": "exfa/library@1",
+       "folders": [],
+       "fits": {
+        "a": {
+         "format": "exfa/fit@1",
+         "id": "a",
+         "name": "Rifter 裂谷",
+         "notes": "for friends",
+         "tags": [
+          "pvp"
+         ],
+         "sde": {
+          "build": 3857798,
+          "dataset_revision": 7
+         },
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "guristas",
+          "target_profile_id": "none",
+          "scenario_ids": [
+           "s1"
+          ]
+         },
+         "links": {
+          "booster_fit_ids": [
+           "boss"
+          ],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": []
+        },
+        "boss": {
+         "format": "exfa/fit@1",
+         "id": "boss",
+         "name": "Booster",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "uniform",
+          "target_profile_id": "none",
+          "scenario_ids": []
+         },
+         "links": {
+          "booster_fit_ids": [],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": []
+        },
+        "target": {
+         "format": "exfa/fit@1",
+         "id": "target",
+         "name": "Target",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "uniform",
+          "target_profile_id": "none",
+          "scenario_ids": []
+         },
+         "links": {
+          "booster_fit_ids": [],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": []
+        }
+       },
+       "characters": {
+        "all5": {
+         "id": "all5",
+         "name": "All V",
+         "default_level": 5,
+         "levels": {},
+         "builtin": true
+        }
+       },
+       "damage_patterns": {
+        "guristas": {
+         "id": "guristas",
+         "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
+         "em": 1,
+         "thermal": 1,
+         "kinetic": 0,
+         "explosive": 0.5
+        }
+       },
+       "target_profiles": {},
+       "scenarios": {
+        "s1": {
+         "id": "s1",
+         "name": "Against target",
+         "target": {
+          "fit_id": "target"
+         },
+         "params": {
+          "distance_m": 1000
+         }
+        }
+       },
+       "fleets": {},
+       "groups": {
+        "g": {
+         "format": "exfa/group@1",
+         "id": "g",
+         "name": "Gang",
+         "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
+         "tags": [
+          "small"
+         ],
+         "actors": [
+          {
+           "id": "x",
+           "fit_id": "a",
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
+          },
+          {
+           "id": "y",
+           "fit_id": "target",
+           "side": "hostile"
+          }
+         ],
+         "relations": [
+          {
+           "id": "r",
+           "kind": "attack",
+           "source": "x",
+           "targets": [
+            "y"
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "publication": {
+       "id": "k3v9",
+       "revision": 1,
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "author": {
+        "name": "Somebody"
+       }
+      }
+     }
+    },
+    {
+     "set": {
+      "kind": "groups",
+      "id": "n4",
+      "values": {
+       "i18n": {
+        "zh": {
+         "name": "我的小队"
+        }
+       }
+      }
+     }
+    },
+    {
+     "install": {
+      "format": "exfa/package@1",
+      "root": {
+       "kind": "group",
+       "id": "g"
+      },
+      "library": {
+       "format": "exfa/library@1",
+       "folders": [],
+       "fits": {
+        "a": {
+         "format": "exfa/fit@1",
+         "id": "a",
+         "name": "Rifter 裂谷",
+         "notes": "for friends",
+         "tags": [
+          "pvp"
+         ],
+         "sde": {
+          "build": 3857798,
+          "dataset_revision": 7
+         },
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "guristas",
+          "target_profile_id": "none",
+          "scenario_ids": [
+           "s1"
+          ]
+         },
+         "links": {
+          "booster_fit_ids": [
+           "boss"
+          ],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": []
+        },
+        "boss": {
+         "format": "exfa/fit@1",
+         "id": "boss",
+         "name": "Booster",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "uniform",
+          "target_profile_id": "none",
+          "scenario_ids": []
+         },
+         "links": {
+          "booster_fit_ids": [],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": []
+        },
+        "target": {
+         "format": "exfa/fit@1",
+         "id": "target",
+         "name": "Target",
+         "fit": {
+          "ship": {
+           "type_id": 587,
+           "mode_type_id": null
+          },
+          "modules": [
+           {
+            "type_id": 2873,
+            "slot": "high",
+            "state": "active",
+            "charge_type_id": 21898
+           }
+          ],
+          "drones": [],
+          "fighters": [],
+          "implants": [],
+          "boosters": [],
+          "cargo": [],
+          "projected": [],
+          "fleet_buffs": [],
+          "environment": {
+           "effect_type_ids": [],
+           "system_security": null
+          },
+          "options": {
+           "factor_reload": false,
+           "spool": 1,
+           "rah": "adapt"
+          }
+         },
+         "refs": {
+          "character_id": "all5",
+          "damage_pattern_id": "uniform",
+          "target_profile_id": "none",
+          "scenario_ids": []
+         },
+         "links": {
+          "booster_fit_ids": [],
+          "projected_fits": []
+         },
+         "alternatives": [],
+         "branches": [],
+         "history": []
+        }
+       },
+       "characters": {
+        "all5": {
+         "id": "all5",
+         "name": "All V",
+         "default_level": 5,
+         "levels": {},
+         "builtin": true
+        }
+       },
+       "damage_patterns": {
+        "guristas": {
+         "id": "guristas",
+         "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
+         "em": 1,
+         "thermal": 1,
+         "kinetic": 0,
+         "explosive": 0.5
+        }
+       },
+       "target_profiles": {},
+       "scenarios": {
+        "s1": {
+         "id": "s1",
+         "name": "Against target",
+         "target": {
+          "fit_id": "target"
+         },
+         "params": {
+          "distance_m": 1000
+         }
+        }
+       },
+       "fleets": {},
+       "groups": {
+        "g": {
+         "format": "exfa/group@1",
+         "id": "g",
+         "name": "Gang",
+         "notes": "n",
+         "warning": "needs three",
+         "language": "en",
+         "i18n": {
+          "zh": {
+           "name": "小队"
+          }
+         },
+         "tags": [
+          "small"
+         ],
+         "actors": [
+          {
+           "id": "x",
+           "fit_id": "a",
+           "count": 3,
+           "label": "Tackle",
+           "role": "tackle",
+           "i18n": {
+            "zh": {
+             "label": "拦截",
+             "role": "抓人"
+            }
+           }
+          },
+          {
+           "id": "y",
+           "fit_id": "target",
+           "side": "hostile"
+          }
+         ],
+         "relations": [
+          {
+           "id": "r",
+           "kind": "attack",
+           "source": "x",
+           "targets": [
+            "y"
+           ],
+           "notes": "first",
+           "i18n": {
+            "zh": {
+             "notes": "先打"
+            }
+           }
+          }
+         ]
+        }
+       }
+      },
+      "publication": {
+       "id": "k3v9",
+       "revision": 2,
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "author": {
+        "name": "Somebody"
+       }
+      }
+     }
+    }
+   ],
+   "results": [
+    {
+     "root": {
+      "kind": "group",
+      "id": "n4"
+     },
+     "added": [
+      {
+       "kind": "fit",
+       "id": "n1"
+      },
+      {
+       "kind": "fit",
+       "id": "n2"
+      },
+      {
+       "kind": "fit",
+       "id": "n3"
+      },
+      {
+       "kind": "group",
+       "id": "n4"
+      }
+     ],
+     "updated": [],
+     "unchanged": [],
+     "kept": []
+    },
+    {
+     "root": {
+      "kind": "group",
+      "id": "n7"
+     },
+     "added": [
+      {
+       "kind": "group",
+       "id": "n7"
+      }
+     ],
+     "updated": [],
+     "unchanged": [
+      {
+       "kind": "fit",
+       "id": "n1"
+      },
+      {
+       "kind": "fit",
+       "id": "n2"
+      },
+      {
+       "kind": "fit",
+       "id": "n3"
+      }
+     ],
+     "kept": [
+      {
+       "kind": "group",
+       "id": "n4"
+      }
+     ]
+    }
+   ],
+   "expected": {
+    "format": "exfa/library@1",
+    "folders": [],
+    "fits": {
+     "n1": {
+      "format": "exfa/fit@1",
+      "id": "n1",
+      "name": "Rifter 裂谷",
+      "notes": "for friends",
+      "tags": [
+       "pvp"
+      ],
+      "sde": {
+       "build": 3857798,
+       "dataset_revision": 7
+      },
+      "fit": {
+       "ship": {
+        "type_id": 587,
+        "mode_type_id": null
+       },
+       "modules": [
+        {
+         "type_id": 2873,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 21898
+        }
+       ],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "n5",
+       "target_profile_id": "none",
+       "scenario_ids": [
+        "n6"
+       ]
+      },
+      "links": {
+       "booster_fit_ids": [
+        "n2"
+       ],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "created": "2026-12-28T12:00:00.000Z",
+      "modified": "2026-12-28T12:00:00.000Z",
+      "origin": {
+       "publication": "k3v9",
+       "revision": 2,
+       "record": "a",
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "digest": "sha256:4da9b3734bf58726f941e2f4f4568f6f264072dfdf5559e20660b0808f781bfc"
+      }
+     },
+     "n2": {
+      "format": "exfa/fit@1",
+      "id": "n2",
+      "name": "Booster",
+      "fit": {
+       "ship": {
+        "type_id": 587,
+        "mode_type_id": null
+       },
+       "modules": [
+        {
+         "type_id": 2873,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 21898
+        }
+       ],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "created": "2026-12-28T12:00:00.000Z",
+      "modified": "2026-12-28T12:00:00.000Z",
+      "origin": {
+       "publication": "k3v9",
+       "revision": 2,
+       "record": "boss",
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "digest": "sha256:a7ab888747ccb933200a29e744e2a42bd92a500ab9a569356289280c939190a5"
+      }
+     },
+     "n3": {
+      "format": "exfa/fit@1",
+      "id": "n3",
+      "name": "Target",
+      "fit": {
+       "ship": {
+        "type_id": 587,
+        "mode_type_id": null
+       },
+       "modules": [
+        {
+         "type_id": 2873,
+         "slot": "high",
+         "state": "active",
+         "charge_type_id": 21898
+        }
+       ],
+       "drones": [],
+       "fighters": [],
+       "implants": [],
+       "boosters": [],
+       "cargo": [],
+       "projected": [],
+       "fleet_buffs": [],
+       "environment": {
+        "effect_type_ids": [],
+        "system_security": null
+       },
+       "options": {
+        "factor_reload": false,
+        "spool": 1,
+        "rah": "adapt"
+       }
+      },
+      "refs": {
+       "character_id": "all5",
+       "damage_pattern_id": "uniform",
+       "target_profile_id": "none",
+       "scenario_ids": []
+      },
+      "links": {
+       "booster_fit_ids": [],
+       "projected_fits": []
+      },
+      "alternatives": [],
+      "branches": [],
+      "history": [],
+      "created": "2026-12-28T12:00:00.000Z",
+      "modified": "2026-12-28T12:00:00.000Z",
+      "origin": {
+       "publication": "k3v9",
+       "revision": 2,
+       "record": "target",
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "digest": "sha256:17b1eb867ec57d6d959db925c74544e0bb5d279ddfdd6e269788b6acc5583051"
+      }
+     }
+    },
+    "characters": {
+     "all5": {
+      "id": "all5",
+      "name": "All V",
+      "default_level": 5,
+      "levels": {},
+      "builtin": true
+     },
+     "pilot": {
+      "id": "pilot",
+      "name": "Pilot",
+      "default_level": 3,
+      "levels": {}
+     }
+    },
+    "damage_patterns": {
+     "n5": {
+      "id": "n5",
+      "name": "Guristas",
+      "i18n": {
+       "zh": {
+        "name": "古斯塔斯"
+       }
+      },
+      "em": 1,
+      "thermal": 1,
+      "kinetic": 0,
+      "explosive": 0.5
+     }
+    },
+    "target_profiles": {},
+    "scenarios": {
+     "n6": {
+      "id": "n6",
+      "name": "Against target",
+      "target": {
+       "fit_id": "n3"
+      },
+      "params": {
+       "distance_m": 1000
+      }
+     }
+    },
+    "fleets": {},
+    "groups": {
+     "n4": {
+      "format": "exfa/group@1",
+      "id": "n4",
+      "name": "Gang",
+      "notes": "n",
+      "warning": "needs three",
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "name": "我的小队"
+       }
+      },
+      "tags": [
+       "small"
+      ],
+      "actors": [
+       {
+        "id": "x",
+        "fit_id": "n1",
+        "count": 3,
+        "label": "Tackle",
+        "role": "tackle",
+        "i18n": {
+         "zh": {
+          "label": "拦截",
+          "role": "抓人"
+         }
+        }
+       },
+       {
+        "id": "y",
+        "fit_id": "n3",
+        "side": "hostile"
+       }
+      ],
+      "relations": [
+       {
+        "id": "r",
+        "kind": "attack",
+        "source": "x",
+        "targets": [
+         "y"
+        ],
+        "notes": "first",
+        "i18n": {
+         "zh": {
+          "notes": "先打"
+         }
+        }
+       }
+      ],
+      "created": "2026-12-28T12:00:00.000Z",
+      "modified": "2026-12-28T12:00:00.000Z",
+      "origin": {
+       "publication": "k3v9",
+       "revision": 1,
+       "record": "g",
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "digest": "sha256:e87dd364a8c72a377d01f3626c1c50d0b217a24ebfe13a3e0b76adf05e5a2d06"
+      }
+     },
+     "n7": {
+      "format": "exfa/group@1",
+      "id": "n7",
+      "name": "Gang",
+      "notes": "n",
+      "warning": "needs three",
+      "language": "en",
+      "i18n": {
+       "zh": {
+        "name": "小队"
+       }
+      },
+      "tags": [
+       "small"
+      ],
+      "actors": [
+       {
+        "id": "x",
+        "fit_id": "n1",
+        "count": 3,
+        "label": "Tackle",
+        "role": "tackle",
+        "i18n": {
+         "zh": {
+          "label": "拦截",
+          "role": "抓人"
+         }
+        }
+       },
+       {
+        "id": "y",
+        "fit_id": "n3",
+        "side": "hostile"
+       }
+      ],
+      "relations": [
+       {
+        "id": "r",
+        "kind": "attack",
+        "source": "x",
+        "targets": [
+         "y"
+        ],
+        "notes": "first",
+        "i18n": {
+         "zh": {
+          "notes": "先打"
+         }
+        }
+       }
+      ],
+      "created": "2026-12-29T12:00:00.000Z",
+      "modified": "2026-12-29T12:00:00.000Z",
+      "origin": {
+       "publication": "k3v9",
+       "revision": 2,
+       "record": "g",
+       "url": "https://site.example/fits/k3v9",
+       "package_url": "https://site.example/fits/k3v9.exfa.json",
+       "digest": "sha256:e87dd364a8c72a377d01f3626c1c50d0b217a24ebfe13a3e0b76adf05e5a2d06"
+      }
      }
     }
    }
@@ -33727,6 +36895,11 @@
         "guristas": {
          "id": "guristas",
          "name": "Guristas",
+         "i18n": {
+          "zh": {
+           "name": "古斯塔斯"
+          }
+         },
          "em": 1,
          "thermal": 1,
          "kinetic": 0,

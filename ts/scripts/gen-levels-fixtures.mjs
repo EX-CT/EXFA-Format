@@ -3,8 +3,8 @@
 // Run `npm run build` first. Objects are compared as canonical text (no null, [] or {} members).
 import { writeFile } from 'node:fs/promises';
 import {
-  addAlternative, addVariant, applyPicks, currentPicks, defaultFit, listCollections, localized, moveFolder, picksFor, putLoadout, recordDigest, recordHistory,
-  releaseVersion, removeOption, resolve, restoreVersion, selectLoadout,
+  addAlternative, addVariant, applyPicks, currentPicks, defaultFit, findMistakes, listCollections, localized, moveFolder, picksFor, putLoadout, recordDigest, recordHistory,
+  releaseVersion, removeOption, resolve, restoreVersion, selectLoadout, tagName,
 } from '../dist/index.js';
 
 const NOW = '2026-12-28T12:00:00.000Z';
@@ -90,9 +90,9 @@ const byId = (...items) => Object.fromEntries(items.map((item) => [item.id, item
 const info = (more) => ({ format: 'exfa/folder@1', ...more });
 const placed = {
   ...empty(), folders: ['Mining', 'Incursion/HQ'],
-  fits: byId(fit('1', 'paladin', { folder: 'Incursion/TLA' }), fit('2', 'Nestor', { folder: 'incursion/tla' }), fit('3', 'Loose'), fit('4', 'In the collection', { folder: 'Incursion' }),
+  fits: byId(fit('1', 'paladin', { folder: 'Incursion/TLA' }), fit('7', 'Zealot', { folder: 'Incursion/TLA', order: 1 }), fit('8', 'Absolution', { folder: 'Incursion/TLA', order: 2.5 }), fit('2', 'Nestor', { folder: 'incursion/tla' }), fit('3', 'Loose'), fit('4', 'In the collection', { folder: 'Incursion' }),
     fit('5', 'Deep', { folder: 'PvP/Frigates/Fast' }), fit('6', 'Level 4', { folder: 'PvE_ L4' })),
-  groups: byId({ format: 'exfa/group@1', id: 'g', name: 'Gang', folder: 'PvP', actors: [], relations: [] }),
+  groups: byId({ format: 'exfa/group@1', id: 'g', name: 'Gang', folder: 'PvP', actors: [], relations: [] }, { format: 'exfa/group@1', id: 'h', name: 'Wing', folder: 'PvP', order: -1, actors: [], relations: [] }),
   fleets: byId({ id: 'f', name: 'Fleet', folder: 'Incursion/TLA', members: [] }),
   folder_info: { 'Incursion/TLA': info({ order: 2, notes: 'TLA' }), 'Incursion/HQ': info({ order: 1 }), PvP: info({ name: 'Renamed since', order: 5 }), 'PvE_ L4': info({ name: 'PvE: L4' }), Transport: info({ notes: 'still empty' }) },
 };
@@ -110,10 +110,31 @@ const library = { ...empty(), fits: byId(paladin, fit('user', 'User', { links: {
 const requests = [['p', {}], ['p', { variant: 'navy' }], ['p', { variant: 'navy', version: 'n1' }], ['p', { variant: 'navy', branch: 't2' }], ['p', { picks: { cap: 1 } }], ['p', { variant: 'gone' }], ['user', {}], ['shooter', {}], ['lost', {}]]
   .map(([id, options]) => ({ id, options, expected: attempt(() => resolve(library, id, options)) }));
 
-const texts = [['zh', paladin], ['zh-CN', paladin], ['zh-TW', paladin], ['ZH', paladin], ['de', paladin], ['zh', small]].map(([language, record]) => {
+const blank = fit('b', 'Blank', { notes: 'text', i18n: { zh: { name: '', notes: '说明' }, 'zh-CN': { name: null } } });
+const texts = [['zh', paladin], ['zh-CN', blank], ['zh-CN', paladin], ['zh-TW', paladin], ['ZH', paladin], ['de', paladin], ['zh', small]].map(([language, record]) => {
   const { name, notes = '' } = localized(record, language);
   return { language, record, name, notes };
 });
 
-await writeFile(new URL('../../fixtures/levels.json', import.meta.url), JSON.stringify({ select, choices, steps, places, moves, library, requests, texts }, null, 1) + '\n');
-console.log(`${select.length + choices.length + steps.length + places.length + moves.length + requests.length + texts.length} cases`);
+const tagged = { i18n: { zh: { tag_names: { armor: '装甲', shield: '' } }, 'zh-TW': { tag_names: { armor: '裝甲' } } } };
+const tags = [[tagged, 'armor', 'zh'], [tagged, 'armor', 'zh-TW'], [tagged, 'armor', 'en'], [tagged, 'shield', 'zh'], [tagged, 'toString', 'zh'], [{}, 'armor', 'zh']]
+  .map(([record, tag, language]) => ({ record, tag, language, name: tagName(record, tag, language) }));
+
+/** Every mistake once, and things that are none. */
+const wrong = same(paladin);
+Object.assign(wrong, { id: 'wrong', name: ' ', language: 'cn', active_branch: 'nope', i18n: { 'zh-CN': {}, jp: {}, chinese: {}, 'en-': {} },
+  branches: [{ id: 'q', name: 'Q', picks: { gun: 3, cap: 1, lost: 0 }, i18n: { cn: {} } }, { id: 'q', name: '', picks: {} }], variants: [same(paladin.variants[0]), same(paladin.variants[0])],
+  versions: [paladin.versions[0], { ...same(paladin.versions[0]), name: '', alternatives: [{ id: 'one', options: [{ type_id: 1 }] }] }], ui: { language: 'x', i18n: { x: 1 } }, history: [{ at: NOW, fit: core(), i18n: { cn: {} } }],
+  relations: [{ id: 'r', kind: 'supports', target: { kind: 'fit', id: 'gone' } }, { id: 'r', kind: 'supports', target: { kind: 'fit', id: 'p' }, i18n: { cn: { note: 'x' } } }],
+  refs: { character_id: 'who', damage_pattern_id: 'sde:12', target_profile_id: 'uniform-50', scenario_ids: ['orbit-10k', 'nothing'] },
+  links: { booster_fit_ids: ['gone', 'p'], projected_fits: [{ fit_id: 'p', variant_id: 'gone', amount: 1, distance_m: 0 }, { fit_id: 'gone', amount: 1, distance_m: 0 }] } });
+wrong.alternatives.push({ id: 'gun', options: [{ type_id: 0, quantity: 0 }] });
+Object.assign(wrong.fit, { ship: { type_id: 0 }, implants: [0], boosters: [{ type_id: 0 }], drones: [{ id: 'x', type_id: 2488, quantity: 5, active: 6 }], cargo: [{ id: 'x', type_id: 0, quantity: 0, alt_id: 'lost' }], fighters: [{ type_id: 23055, quantity: 0, active: true }] });
+const sloppy = { ...empty(), fits: byId(paladin, wrong), folder_info: { A: info({ language: 'zh', i18n: { cn: { name: 'x' } } }) },
+  damage_patterns: byId({ id: 'd', name: 'D', em: 1, thermal: 0, kinetic: 0, explosive: 0, i18n: { cn: {} } }),
+  groups: byId({ format: 'exfa/group@1', id: 'g', name: '', i18n: { zh: { name: '队' } }, actors: [{ id: 'a', fit_id: 'p', count: 0, i18n: { cn: {} } }, { id: 'a', fit_id: 'gone' }, { id: 'b', fit_id: 'p', variant_id: 'navy', count: 2 }],
+    relations: [{ id: 'r', kind: 'attack', source: 'z', targets: ['a', 'y'] }, { id: 'r', kind: 'attack', source: 'a', targets: ['b'] }] }) };
+const mistakes = [['one reference that leads nowhere', library], ['everything wrong', sloppy], ['empty', empty()]].map(([name, item]) => ({ name, library: item, expected: findMistakes(item) }));
+
+await writeFile(new URL('../../fixtures/levels.json', import.meta.url), JSON.stringify({ select, choices, steps, places, moves, library, requests, texts, tags, mistakes }, null, 1) + '\n');
+console.log(`${select.length + choices.length + steps.length + places.length + moves.length + requests.length + texts.length + tags.length + mistakes.length} cases`);

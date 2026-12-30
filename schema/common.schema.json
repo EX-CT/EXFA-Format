@@ -8,9 +8,11 @@
       "description": "The author's texts in other languages, by BCP 47 tag (docs/levels.md §6).",
       "type": "object",
       "additionalProperties": { "type": "object", "properties": {
-        "name": { "type": "string" }, "notes": { "type": "string" }, "warning": { "type": "string" }, "note": { "type": "string" }
+        "name": { "type": "string" }, "notes": { "type": "string" }, "warning": { "type": "string" }, "note": { "type": "string" },
+        "label": { "type": "string" }, "role": { "type": "string" }, "tag_names": { "type": "object", "additionalProperties": { "type": "string" } }
       }, "additionalProperties": true }
     },
+    "language": { "description": "BCP 47 tag of the texts that are not in i18n (docs/levels.md §6).", "type": "string" },
     "unknownObject": { "type": "object", "additionalProperties": true },
     "origin": {
       "description": "Where an installed record came from (docs/sharing.md §5).",

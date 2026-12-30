@@ -7,7 +7,7 @@ export interface Place {
   folder: string;
   name: string;
   info?: FolderInfo;
-  /** Ids of what is directly in it, by name. */
+  /** Ids of what is directly in it, by `order`, then by name. */
   fits: string[];
   groups: string[];
 }
@@ -15,7 +15,7 @@ export interface Collection extends Place { sets: Place[] }
 /** `fits` and `groups` are the unsorted ones. */
 export interface LibraryPlaces { fits: string[]; groups: string[]; collections: Collection[] }
 
-const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
+const compare = <T extends string | number>(a: T, b: T) => (a < b ? -1 : a > b ? 1 : 0);
 const inside = (folder: string, parent: string) => folder.toLowerCase() === parent.toLowerCase() || folder.toLowerCase().startsWith(`${parent.toLowerCase()}/`);
 const depth = (folder: string) => (folder ? folder.split('/').length : 0);
 
@@ -42,11 +42,12 @@ export function listCollections(library: Library): LibraryPlaces {
     return place;
   };
   for (const folder of [...(library.folders ?? []), ...Object.keys(library.folder_info ?? {}).sort()]) at(folder);
-  const sorted = <T extends { id: string; name: string }>(records: Record<string, T> | undefined) =>
-    Object.values(records ?? {}).sort((a, b) => compare(a.name.toLowerCase(), b.name.toLowerCase()) || compare(a.id, b.id));
+  const rank = (a: { order?: number } | undefined, b: { order?: number } | undefined) => compare(a?.order ?? Infinity, b?.order ?? Infinity);
+  const sorted = <T extends { id: string; name: string; order?: number }>(records: Record<string, T> | undefined) =>
+    Object.values(records ?? {}).sort((a, b) => rank(a, b) || compare(a.name.toLowerCase(), b.name.toLowerCase()) || compare(a.id, b.id));
   for (const doc of sorted(library.fits)) at(doc.folder).fits.push(doc.id);
   for (const group of sorted(library.groups)) at(group.folder).groups.push(group.id);
-  const order = (a: Place, b: Place) => (a.info?.order ?? Infinity) - (b.info?.order ?? Infinity) || compare(a.name.toLowerCase(), b.name.toLowerCase()) || compare(a.folder, b.folder);
+  const order = (a: Place, b: Place) => rank(a.info, b.info) || compare(a.name.toLowerCase(), b.name.toLowerCase()) || compare(a.folder, b.folder);
   result.collections.sort(order);
   for (const collection of result.collections) collection.sets.sort(order);
   return result;

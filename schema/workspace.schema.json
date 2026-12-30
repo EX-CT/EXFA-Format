@@ -9,6 +9,7 @@
     "id": { "$ref": "common.schema.json#/$defs/opaqueId" },
     "name": { "type": "string" },
     "notes": { "type": "string" },
+    "i18n": { "$ref": "common.schema.json#/$defs/translations" },
     "defaults": { "type": "object", "additionalProperties": true },
     "library": { "$ref": "library.schema.json" }
   },

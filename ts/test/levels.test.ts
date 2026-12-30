@@ -1,9 +1,9 @@
 // The shared cases are in fixtures/levels.json (docs/levels.md); this file also says what their results have to mean.
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
-  addAlternative, addVariant, applyPicks, branchDiverged, canonicalText, currentPicks, defaultFit, fromFiles, listCollections, localized, moveFolder, nextVersionName,
-  picksFor, putLoadout, recordDigest, recordHistory, releaseVersion, removeOption, resolve, restoreVersion, selectLoadout, toFiles, type FitDocument, type Library,
+  addAlternative, addBuiltins, addVariant, applyPicks, branchDiverged, canonicalText, currentPicks, defaultFit, findMistakes, fromFiles, listCollections, localized, moveFolder, nextVersionName,
+  picksFor, putLoadout, recordDigest, recordHistory, releaseVersion, removeOption, resolve, restoreVersion, selectLoadout, tagName, toFiles, type FitDocument, type Library,
 } from '../src';
 import { loadFormatSchemas } from '../scripts/engine-schema.mjs';
 
@@ -44,6 +44,36 @@ describe('shared cases', () => {
   });
   for (const item of fixture.requests) it(`request: ${item.id} ${JSON.stringify(item.options)}`, () => same(attempt(() => resolve(fixture.library, item.id, item.options)), item.expected));
   for (const item of fixture.texts) it(`text in ${item.language}`, () => { const { name, notes = '' } = localized(item.record as FitDocument, item.language); expect([name, notes]).toEqual([item.name, item.notes]); });
+  for (const item of fixture.tags) it(`tag ${item.tag} in ${item.language}`, () => expect(tagName(item.record, item.tag, item.language)).toBe(item.name));
+  for (const item of fixture.mistakes) it(`mistakes: ${item.name}`, () => expect(findMistakes(item.library)).toEqual(item.expected));
+});
+
+describe('languages', () => {
+  it('has a place for a second language wherever the format has words', () => {
+    const missing: string[] = [];
+    let seen = 0;
+    const look = (schema: any, path: string): void => {
+      if (!schema || typeof schema !== 'object') return;
+      const words = schema.properties && ['name', 'notes', 'note', 'warning', 'label', 'role'].filter((key) => schema.properties[key]?.type === 'string');
+      if (words?.length) { seen++; if (!schema.properties.i18n) missing.push(path); }
+      for (const [key, value] of Object.entries(schema)) if (key !== 'translations') look(value, `${path}/${key}`);
+    };
+    // Series are superseded, and the author in a publication is a proper name.
+    for (const name of readdirSync(new URL('../../schema/', import.meta.url))) {
+      if (name !== 'series.schema.json') look(JSON.parse(readFileSync(new URL(`../../schema/${name}`, import.meta.url), 'utf8')), name);
+    }
+    expect(missing.filter((path) => !path.includes('/author'))).toEqual([]);
+    expect(seen).toBeGreaterThan(15);
+  });
+  it('has names in English and Chinese for what is built in, and leaves records of the user alone', () => {
+    const library = structuredClone(fixture.places[0].library) as Library;
+    library.damage_patterns.em = { id: 'em', name: 'mine', em: 1, thermal: 0, kinetic: 0, explosive: 0 };
+    addBuiltins(library);
+    expect(library.damage_patterns.em.name).toBe('mine');
+    const records = [library.characters, library.damage_patterns, library.target_profiles, library.scenarios].flatMap((map) => Object.values(map)).filter(({ builtin }) => builtin);
+    expect(records).toHaveLength(13);
+    for (const record of records) expect(localized(record, 'zh').name).toMatch(/[\u4e00-\u9fff]/);
+  });
 });
 
 describe('variants and versions', () => {

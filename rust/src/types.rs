@@ -265,7 +265,7 @@ pub struct Fit {
     pub extra: BTreeMap<String, Value>,
 }
 
-/// The author's texts in other languages: BCP 47 tag -> `name`, `notes`, `warning`, `note` (docs/levels.md §6).
+/// The author's texts in other languages: BCP 47 tag -> `name`, `notes`, `warning`, `note`, `label`, `role`, `tag_names` (docs/levels.md §6).
 pub type Translations = BTreeMap<String, BTreeMap<String, Value>>;
 
 /// What an option leaves out is as in the first option; `mutation` and `side_effects` are not.
@@ -322,6 +322,8 @@ pub struct Branch {
     pub note: Option<String>,
     #[serde(default)]
     pub picks: BTreeMap<String, usize>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -335,6 +337,8 @@ pub struct HistoryEntry {
     pub fit: Fit,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -471,6 +475,8 @@ pub struct FitRelation {
     pub target: FitRelationTarget,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub note: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -486,6 +492,8 @@ pub struct FolderInfo {
     /// Lower ones come first; without it the name decides.
     #[serde(default, skip_serializing_if = "Option::is_none", serialize_with = "whole_number")]
     pub order: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub i18n: Option<Translations>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -508,10 +516,16 @@ pub struct FitDocument {
     pub warning: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub i18n: Option<Translations>,
+    /// The language of the texts that are not in `i18n`, in the whole document. Since 1.7, like `order`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tags: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub folder: Option<String>,
+    /// Its place in the folder: lower ones come first, without it the name decides.
+    #[serde(default, skip_serializing_if = "Option::is_none", serialize_with = "whole_number")]
+    pub order: Option<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub created: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -562,6 +576,8 @@ pub struct Character {
     pub builtin: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub esi: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -576,6 +592,8 @@ pub struct DamagePattern {
     pub explosive: f64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub builtin: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -598,6 +616,8 @@ pub struct TargetProfile {
     pub hp: Presence<f64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub builtin: Option<bool>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -613,6 +633,8 @@ pub struct Scenario {
     pub params: Value,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub settings: Option<Value>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -635,6 +657,8 @@ pub struct Fleet {
     pub notes: Option<String>,
     #[serde(default)]
     pub members: Vec<FleetMember>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -679,6 +703,8 @@ pub struct GroupActor {
     /// Identical ships, default 1. Kept as a number so an invalid count is reported, not a parse error.
     #[serde(default, skip_serializing_if = "Option::is_none", serialize_with = "whole_number")]
     pub count: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -722,6 +748,8 @@ pub struct GroupRelation {
     pub resist_mode: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -739,6 +767,15 @@ pub struct Group {
     pub actors: Vec<GroupActor>,
     #[serde(default)]
     pub relations: Vec<GroupRelation>,
+    /// Since 1.7, like the ones below. Its place in the folder.
+    #[serde(default, skip_serializing_if = "Option::is_none", serialize_with = "whole_number")]
+    pub order: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub warning: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub language: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }
@@ -789,6 +826,8 @@ pub struct Workspace {
     pub defaults: BTreeMap<String, Value>,
     #[serde(default)]
     pub library: Library,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub i18n: Option<Translations>,
     #[serde(flatten)]
     pub extra: BTreeMap<String, Value>,
 }

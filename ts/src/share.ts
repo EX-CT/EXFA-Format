@@ -14,15 +14,15 @@ const has = (value: object | undefined, key: string) => value !== undefined && O
 // ---------------------------------------------------------------- leaving the library
 
 const KEEP = {
-  fits: ['format', 'id', 'name', 'notes', 'warning', 'i18n', 'tags', 'sde', 'main', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'versions', 'variants', 'origin'],
+  fits: ['format', 'id', 'name', 'notes', 'warning', 'language', 'i18n', 'tags', 'sde', 'main', 'fit', 'refs', 'links', 'alternatives', 'branches', 'active_branch', 'versions', 'variants', 'origin'],
   variants: ['id', 'name', 'notes', 'warning', 'i18n', 'fit', 'alternatives', 'branches', 'active_branch', 'versions'],
   versions: ['id', 'name', 'at', 'notes', 'i18n', 'fit', 'alternatives', 'branches'],
-  folder_info: ['format', 'name', 'notes', 'order', 'i18n'],
-  groups: ['format', 'id', 'name', 'notes', 'tags', 'actors', 'relations', 'origin'],
+  folder_info: ['format', 'name', 'notes', 'order', 'language', 'i18n'],
+  groups: ['format', 'id', 'name', 'notes', 'warning', 'language', 'i18n', 'tags', 'actors', 'relations', 'origin'],
   characters: ['id', 'name', 'default_level', 'levels', 'security_status', 'alpha_clone', 'builtin'],
-  damage_patterns: ['id', 'name', 'em', 'thermal', 'kinetic', 'explosive', 'builtin'],
-  target_profiles: ['id', 'name', 'em', 'thermal', 'kinetic', 'explosive', 'signature_radius', 'max_velocity', 'radius', 'hp', 'builtin'],
-  scenarios: ['id', 'name', 'builtin', 'target', 'params', 'settings'],
+  damage_patterns: ['id', 'name', 'i18n', 'em', 'thermal', 'kinetic', 'explosive', 'builtin'],
+  target_profiles: ['id', 'name', 'i18n', 'em', 'thermal', 'kinetic', 'explosive', 'signature_radius', 'max_velocity', 'radius', 'hp', 'builtin'],
+  scenarios: ['id', 'name', 'i18n', 'builtin', 'target', 'params', 'settings'],
   refs: ['character_id', 'damage_pattern_id', 'target_profile_id', 'scenario_ids'],
   links: ['booster_fit_ids', 'projected_fits'],
 };
@@ -36,6 +36,7 @@ export interface ShareOptions {
   characters?: 'none' | 'skills';
 }
 
+type Placed = { folder?: string; order?: number };
 const folderHasRecords = (library: Library, root: string): boolean =>
   [...Object.values(library.fits), ...Object.values(library.groups ?? {})].some(({ folder }) => inFolder(folder, root));
 /** Whether the fit, and the variant if one is named, is there. */
@@ -84,8 +85,11 @@ export function cleanPackage(pkg: Package, options: ShareOptions = {}): Package 
   // Where things are is the user's business, unless a place is what they share.
   const infos: Library['folder_info'] = {};
   if (root.kind === 'folder') {
-    for (const [own, map] of [[from.fits, fits], [from.groups ?? {}, groups]] as [Record<string, { folder?: string }>, Record<string, { folder?: string }>][]) {
-      for (const [id, record] of Object.entries(map)) if (inFolder(own[id]!.folder, root.id)) record.folder = safeFolder(own[id]!.folder);
+    for (const [own, map] of [[from.fits, fits], [from.groups ?? {}, groups]] as [Record<string, Placed>, Record<string, Placed>][]) {
+      for (const [id, record] of Object.entries(map)) {
+        const { folder, order } = own[id]!;
+        if (inFolder(folder, root.id)) Object.assign(record, { folder: safeFolder(folder), ...(typeof order === 'number' ? { order } : {}) });
+      }
     }
     for (const folder of Object.keys(from.folder_info ?? {}).sort()) if (inFolder(folder, root.id) && !Object.keys(infos).some((item) => item.toLowerCase() === safeFolder(folder).toLowerCase())) infos[safeFolder(folder)] = pick(from.folder_info![folder]!, 'folder_info');
   }
@@ -368,12 +372,12 @@ export function installPackage(library: Library, pkg: Package, options: InstallO
       continue;
     }
     const record = moved(plan, true), folder = folderRoot ? safeFolder(record.folder) : '';
-    if (folder) record.folder = folder; else delete record.folder;
+    if (folder) record.folder = folder; else { delete record.folder; delete record.order; }
     if (map === 'fits') { const doc = record as FitDocument; doc.history = []; for (const variant of doc.variants ?? []) variant.history = []; delete doc.ui; }
     record.created = now;
     record.modified = now;
     if (mine) {
-      for (const key of ['folder', 'created', 'ui']) { if (mine[key] === undefined) delete record[key]; else record[key] = mine[key]; }
+      for (const key of ['folder', 'order', 'created', 'ui']) { if (mine[key] === undefined) delete record[key]; else record[key] = mine[key]; }
       const tags = [...new Set([...(mine.tags ?? []), ...(record.tags ?? [])])];
       if (tags.length) record.tags = tags;
       if (map === 'fits') {

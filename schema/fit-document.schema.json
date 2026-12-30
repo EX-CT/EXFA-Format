@@ -11,8 +11,10 @@
     "notes": { "type": "string" },
     "warning": { "type": "string" },
     "i18n": { "$ref": "common.schema.json#/$defs/translations" },
+    "language": { "$ref": "common.schema.json#/$defs/language" },
     "tags": { "type": "array", "items": { "type": "string" } },
     "folder": { "type": "string" },
+    "order": { "type": "number" },
     "origin": { "$ref": "common.schema.json#/$defs/origin" },
     "created": { "type": "string" },
     "modified": { "type": "string" },
@@ -137,7 +139,7 @@
       "active_branch": { "type": ["string", "null"] }, "versions": { "$ref": "#/$defs/versions" }, "history": { "$ref": "#/$defs/history" }
     }, "additionalProperties": true } },
     "relations": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "target"], "properties": {
-      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "kind": { "type": "string" }, "note": { "type": "string" },
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "kind": { "type": "string" }, "note": { "type": "string" }, "i18n": { "$ref": "common.schema.json#/$defs/translations" },
       "target": { "type": "object", "required": ["kind", "id"], "properties": {
         "kind": { "type": "string" }, "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "variant_id": { "$ref": "common.schema.json#/$defs/opaqueId" }
       }, "additionalProperties": true }
@@ -156,11 +158,11 @@
       }, "additionalProperties": true } }
     }, "additionalProperties": true } },
     "branches": { "type": "array", "items": { "type": "object", "required": ["id", "name", "picks"], "properties": {
-      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "name": { "type": "string" }, "note": { "type": "string" },
+      "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "name": { "type": "string" }, "note": { "type": "string" }, "i18n": { "$ref": "common.schema.json#/$defs/translations" },
       "picks": { "type": "object", "additionalProperties": { "type": "integer", "minimum": 0 } }
     }, "additionalProperties": true } },
     "history": { "type": "array", "maxItems": 50, "items": { "type": "object", "required": ["at", "fit"], "properties": {
-      "at": { "type": "string" }, "by": { "type": "string" }, "fit": { "$ref": "#/properties/fit" }, "note": { "type": "string" }
+      "at": { "type": "string" }, "by": { "type": "string" }, "fit": { "$ref": "#/properties/fit" }, "note": { "type": "string" }, "i18n": { "$ref": "common.schema.json#/$defs/translations" }
     }, "additionalProperties": true } },
     "versions": { "type": "array", "items": { "type": "object", "required": ["id", "name", "at", "fit", "alternatives", "branches"], "properties": {
       "id": { "$ref": "common.schema.json#/$defs/opaqueId" }, "name": { "type": "string" }, "at": { "type": "string" }, "by": { "type": "string" }, "notes": { "type": "string" },

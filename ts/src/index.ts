@@ -1,5 +1,6 @@
 export * from './types.js';
 export * from './branches.js';
+export { addBuiltins, BUILTINS } from './builtins.js';
 export { canonicalText, digest, loadoutKey, loadoutText, packageDigest, recordDigest } from './digest.js';
 export { fromFiles, toFiles, type FormatFile } from './files.js';
 export * from './folder.js';
@@ -7,6 +8,7 @@ export * from './group.js';
 export * from './history.js';
 export * from './loadout.js';
 export * from './migrate.js';
+export * from './mistakes.js';
 export * from './package.js';
 export * from './places.js';
 export * from './resolve.js';

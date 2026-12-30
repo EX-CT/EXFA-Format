@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.0 — every text in several languages
+
+- `i18n` everywhere the author writes something: now also on groups, their actors (`label`, `role`) and relations, named choices, relations of fits, history entries, damage patterns, target profiles, scenarios, characters, library fleets and workspaces.
+- New: `language` on fits, groups and folders says what language the texts outside of `i18n` are in. `tag_names` in `i18n` translates tags; `tagName` / `tag_name` reads it.
+- `localized` takes an empty translation for a missing one and shows the author's text.
+- New: `order` on fits and groups, their place in the folder. `listCollections` sorts by it, then by name. It is shared with a collection or set and stays the user's on updates.
+- Groups take `warning`.
+- New: `BUILTINS` and `addBuiltins` / `add_builtins`, the records behind the ids `all5`, `uniform`, `none` and the rest, with names in English and Chinese. They were known to the apps only.
+- New: `findMistakes` / `find_mistakes` lists what an author probably did not mean: ids used twice, quantities of 0, choices that lead nowhere, `cn` for `zh`. Nothing is refused because of it.
+- `docs/levels.md` has the fixed ids, the mistakes and the Chinese terms for words with a fixed meaning.
+- `recordDigest` of a group contains `warning` and `i18n`. Nothing changes for groups without them.
+- Rust: the types have more fields, so a struct literal needs `..Default::default()`.
+
 ## 1.6.0 — collections, variants, versions, alternatives
 
 - New: [`docs/levels.md`](docs/levels.md), how a library is organised: collection, set, fit, main and variants, versions, alternatives, with a description on every level.
